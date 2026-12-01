@@ -237,7 +237,8 @@ def page(rel, title, description, body, current="", crumbs=None, ld=None, script
 def band(inner, cls="", label_id=None):
     """A full-width section with the content kept inside the page width."""
     a = ' aria-labelledby="%s"' % label_id if label_id else ""
-    return '<section class="band%s"%s><div class="wrap">%s</div></section>' % (" " + cls if cls else "", a, inner)
+    tag = "section" if label_id else "div"   # a section needs a heading; a band without one is a plain div
+    return '<%s class="band%s"%s><div class="wrap">%s</div></%s>' % (tag, " " + cls if cls else "", a, inner, tag)
 
 
 def page_hero(title, lede="", img=None, pfx="", kicker="", extra="", compact=False):
@@ -495,38 +496,48 @@ def hhmm(m):
 
 
 def timetable_html():
-    """One real table per day: rows are 30-minute slots, columns are the venues, a session is a cell that spans its slots."""
+    """One real table per day. Rows are 5-minute slots (10 px each), columns are the venues, a session is a cell that spans its slots.
+    The time axis is drawn by CSS (it is decoration: every cell carries its own start and end time as text)."""
     venues = D["venues"]
     out = ""
     for d in D["days"]:
         its = [i for i in ITEMS if i["dayId"] == d["id"]]
-        spans = {}
-        for i in its:
-            spans[i["id"]] = (minutes(i["start"], d["date"]), minutes(i["end"], d["date"]))
+        spans = {i["id"]: (minutes(i["start"], d["date"]), minutes(i["end"], d["date"])) for i in its}
         t0 = min(a for a, b in spans.values()) // 30 * 30
         t1 = -(-max(b for a, b in spans.values()) // 30) * 30
-        starts = {}
-        for i in its:
-            a, b = spans[i["id"]]
-            starts[(i["venueId"], (a - t0) // 30)] = (i, max(1, -(-(b - a) // 30)))
-        covered = set()
+        total = (t1 - t0) // 5
+        seg = {}
+        for v in venues:
+            cur, col = 0, {}
+            for i in sorted([x for x in its if x["venueId"] == v["id"]], key=lambda x: spans[x["id"]][0]):
+                a, b = spans[i["id"]]
+                assert (a - t0) % 5 == 0 and (b - a) % 5 == 0, "times must be multiples of 5 minutes: " + i["id"]
+                r0, n = (a - t0) // 5, (b - a) // 5
+                assert r0 >= cur, "overlap in venue " + v["id"]
+                if r0 > cur:
+                    col[cur] = ("e", r0 - cur)
+                col[r0] = ("s", i, n)
+                cur = r0 + n
+            if cur < total:
+                col[cur] = ("e", total - cur)
+            seg[v["id"]] = col
         rows = ""
-        for r in range((t1 - t0) // 30):
-            cells = '<th scope="row" class="tt-time%s"><span>%s</span></th>' % (" hour" if (t0 + r * 30) % 60 == 0 else "", hhmm(t0 + r * 30))
+        for r in range(total):
+            m = t0 + r * 5
+            axis = ' class="tt-axis%s" data-t="%s"' % (" hour" if m % 60 == 0 else "", hhmm(m)) if m % 30 == 0 else ' class="tt-axis"'
+            cells = "<td%s aria-hidden=\"true\"></td>" % axis
             for v in venues:
-                if (v["id"], r) in covered:
+                sg = seg[v["id"]].get(r)
+                if not sg:
                     continue
-                hit = starts.get((v["id"], r))
-                if not hit:
-                    cells += '<td class="tt-empty"></td>'
+                if sg[0] == "e":
+                    cells += '<td class="tt-empty" rowspan="%d"></td>' % sg[1]
                     continue
-                i, n = hit
-                for k in range(1, n):
-                    covered.add((v["id"], r + k))
-                cells += ('<td rowspan="%d" class="tt-cell type-%s%s" data-id="%s" data-day="%s" data-venue="%s" data-type="%s" data-level="%s" data-role="%s" data-daypart="%s">'
+                i, n = sg[1], sg[2]
+                cells += ('<td rowspan="%d" class="tt-cell type-%s%s" data-id="%s" data-day="%s" data-venue="%s" data-type="%s" data-level="%s" data-role="%s" data-daypart="%s"><div class="tt-in">'
                           '<span class="tt-type">%s</span><a class="tt-title" href="sessions/%s.html">%s</a><span class="tt-when"><time datetime="%s">%s</time>–<time datetime="%s">%s</time></span>'
-                          '<span class="tt-meta">%s · %s</span><button class="btn btn-2 tt-save" type="button" data-compact data-save="%s" data-title="%s" aria-pressed="false" aria-label="Save %s to My Programme" hidden>+</button></td>') % (
-                    n, i["type"], " tall" if n >= 3 else "", i["id"], i["dayId"], i["venueId"], i["type"], i["level"], i["roleFocus"], i["dayPart"], esc(label("types", i["type"])), i["slug"], esc(i["title"]),
+                          '<span class="tt-meta">%s · %s</span><button class="btn btn-2 tt-save" type="button" data-compact data-save="%s" data-title="%s" aria-pressed="false" aria-label="Save %s to My Programme" hidden>+</button></div></td>') % (
+                    n, i["type"], " tall" if n >= 12 else "", i["id"], i["dayId"], i["venueId"], i["type"], i["level"], i["roleFocus"], i["dayPart"], esc(label("types", i["type"])), i["slug"], esc(i["title"]),
                     esc(i["start"]), i["start"][11:16], esc(i["end"]), i["end"][11:16], esc(label("levels", i["level"])), esc(label("roleFocus", i["roleFocus"])), i["id"], esc(i["title"]), esc(i["title"]))
             rows += "<tr>%s</tr>" % cells
         head = '<th scope="col"><span class="vh">Time</span></th>' + "".join('<th scope="col">%s</th>' % esc(v["name"]) for v in venues)

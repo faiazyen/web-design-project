@@ -1,8 +1,8 @@
 # Project Specification — Atardecer Bachata Festival
 
-CZU Web Design course, Seminar 2 submission. Fictional festival.
+CZU Web Design course. Fictional festival. This file is sent with the website in `web/` for the Seminar 5 cross-review.
 **Team:** Faiaz Hossain Mazumder Yen (A), Oscar Muz (B), Sebastian Betancur (C).
-**Status:** DRAFT for Seminar 2. After Seminar 2 only about 15% may change, each change with a written justification.
+**Status:** updated for Seminar 5 (2026-12): this specification matches the review-ready website in `web/`. After Seminar 2 only about 15% may change, each change with a written justification (see section 8 and `documentation.md`).
 
 ## 1. Festival Identity
 
@@ -55,25 +55,23 @@ CZU Web Design course, Seminar 2 submission. Fictional festival.
 
 ### Sitemap (nested list)
 
-All pages are static HTML files in `web/`. Detail pages are one template each, filled from the URL query `?slug=` using `web/js/data.js`.
-
-> **Changed in Seminar 4 (2026-11-17):** in the real site every session, performer and venue has its own static HTML file (`sessions/<slug>.html`, `performers/<slug>.html`, `venues/<slug>.html`), written from `data.json` by `scripts/build-site.py`, instead of one template filled from `?slug=`. The sitemap, the entities and the scenarios do not change. Reason and record: section 8 and `documentation.md`.
+All pages are static HTML files in `web/`. Every session, performer and venue has its own file (`sessions/<slug>.html`, `performers/<slug>.html`, `venues/<slug>.html`), written from `data.json` by `scripts/build-site.py`, so the content is in the HTML itself. JavaScript only improves the pages (filters, search, My Programme, checkout). Reason for one file per entity: search engines, AI tools and HTML validators read the content without running scripts (see section 8).
 
 - **Home** (`index.html`) — first impression, dates, Sea/Night mood, next steps.
   - **Programme** (`programme.html`) — all sessions with filters by day, venue, type, level, role focus and Day/Night.
-    - **Programme item detail** (`programme-item.html?slug=`) — one session: time, venue, level, role focus, performers, save button.
+    - **Programme item detail** (`sessions/<slug>.html`) — one session: time, venue, level, role focus, performers, save button.
   - **Performers** (`performers.html`) — all artists with filter by type (instructor, DJ, band, show team).
-    - **Performer detail** (`performer.html?slug=`) — one artist: bio and all their sessions.
+    - **Performer detail** (`performers/<slug>.html`) — one artist: bio and all their sessions.
   - **Venues** (`venues.html`) — the three venues with an interactive map.
-    - **Venue detail** (`venue.html?slug=`) — address, access details, sessions held there.
+    - **Venue detail** (`venues/<slug>.html`) — address, access details, sessions held there.
   - **Roots** (`roots.html`) — story of bachata dominicana: origins, instruments, timeline.
   - **Practical info** (`practical.html`) — one page with five sections, reached from an anchor menu at the top: Travel (including the sustainability note), Accommodation, Accessibility, FAQ and Code of conduct.
-    - **Tickets** (`tickets.html`) — passes, prices, what is included, group information.
+    - **Tickets** (`tickets.html`) — passes, prices, what is included, group information and a simulated checkout (function 9).
   - **My Programme** (`my-programme.html`) — the logged-in visitor's personal schedule with clash warnings.
   - **Log in / Sign up** (`login.html`) — simulated account for My Programme: a sign-up form (name, email, demo password) and a log-in form (email, demo password).
   - **Search results** (`search.html?q=`) — results for a query, grouped by type.
 
-13 page files in total. Travel, Accommodation, Accessibility, FAQ and Code of conduct are sections of the Practical info page, not separate pages. Search field and the main navigation appear on every page.
+13 page types in total (142 files: 10 pages plus 65 session, 64 performer and 3 venue pages). Travel, Accommodation, Accessibility, FAQ and Code of conduct are sections of the Practical info page, not separate pages. Search field and the main navigation appear on every page.
 
 ### Main navigation
 
@@ -116,20 +114,22 @@ This is a front-end simulation. There is no backend, and the browser's `localSto
 8. The page states: "Demo only. Nothing leaves your browser. Do not use a real password."
 9. Every field has a label. Errors (empty field, bad email) appear next to the field in text.
 
-## 5. Interactive Functions (planned)
+## 5. Interactive Functions (all built)
 
 All work in the browser from `file://`, with data from `web/js/data.js`.
 
 | # | Function | Target group need it serves |
 |---|---|---|
-| 1 | **Programme filters:** day, venue, type (workshop, show, social), level, role focus, Day/Night. Shows a result count and a clear-all button. | Beginners need to find workshops at their level and role. Experienced dancers need to find tonight's socials. |
+| 1 | **Programme filters:** day, venue, type (workshop, show, social), level, role focus, Day/Night. Shows a result count and a clear-all button. On wide screens a **Timetable** view shows the same sessions as a grid of venues and times, with the same filters. | Beginners need to find workshops at their level and role. Experienced dancers need to find tonight's socials. |
 | 2 | **Search** with a field on every page and a results page, grouped by Sessions, Performers, Venues, Roots, FAQ. Accent- and case-insensitive. | Returning visitors need to find an artist by name and see all their sessions. |
 | 3 | **My Programme:** save and remove sessions, clash warning when two saved sessions overlap, saved per logged-in user in the browser's `localStorage`, download as a calendar file (`.ics`). | Beginners and travelling dancers need a schedule with no clashes they can take with them. |
 | 4 | **Day/Night theme:** a toggle (and the system setting) switches the whole site between a light "Sea" look and a dark "Club" look. | Experienced night dancers and everyone with light or glare sensitivity. Supports the festival's two-mood identity. |
 | 5 | **"Which level am I?" quiz:** five questions, result links to the beginner, intermediate or advanced workshops. | First-timers need confidence about their level. |
-| 6 | **Interactive venue map:** an SVG map of the three venues. Selecting a zone shows the venue's name, access facts and today's sessions. | Visitors with access needs and visitors planning their route between venues. |
+| 6 | **Interactive venue map:** an SVG map of the three venues. Selecting a venue shows its name, access facts and its sessions for the day the visitor picks, and the map lists the walking times between venues. | Visitors with access needs and visitors planning their route between venues. |
 | 7 | **FAQ accordion** using native `<details>`. | Visitors in all groups need fast answers. |
 | 8 | **Simulated sign-up and login:** a sign-up and a log-in form, a header status with Log out, and a redirect back to the page the visitor came from. Accounts and saved programmes stay in the browser (`localStorage`). | Beginners and travelling dancers need a personal programme that is kept when they come back. |
+| 9 | **Simulated ticket checkout** on the Tickets page: choose a pass, set the number, enter name and email, tick that this is a demonstration, place a demo order. A confirmation shows an order number and demo tickets (not valid for entry). Orders stay in the browser (`localStorage`) and appear in My Programme under My tickets. No payment details are asked for and nothing is sent. | Groups and travelling dancers need to see what buying a pass would feel like and keep their choice. |
+| 10 | **Small site features:** a countdown to the festival on the home page, a demo newsletter sign-up in the footer (the address stays in the browser), a Tickets button that stays on phones after the first screen, and a per-session Add to calendar and Share. | Visitors planning the trip need the date at a glance and a quick way to keep or share a session. |
 
 ## 6. User Scenarios
 
@@ -177,6 +177,13 @@ Scenarios 1, 2 and 3 are the **KEY** scenarios. Scenario 6 was added after the S
 - **Expected outcome:** She opens My Programme and sees the prompt to log in. She logs in with her email and a demo password, returns to My Programme, and sees her two saved workshops with no clash warning.
 - **Data needed:** her account record and saved session ids in `localStorage`; every saved id resolves to a `programmeItems.id`.
 
+### Scenario 7: Ordering passes for the group (not a key scenario)
+- **User type:** Group 2, one of the four friends from Scenario 5.
+- **Goal:** Order four Group Full Passes.
+- **Initial situation:** They compared the passes and chose the group price.
+- **Expected outcome:** On Tickets she presses Choose this pass on the Group Full Pass, the number of passes is already 4, she enters her name and email, ticks the demonstration box and places the order. The page shows an order number and four demo tickets. When she is logged in, My Programme lists the order under My tickets.
+- **Data needed:** `festival.tickets`. In the browser: the order (`atardecer.orders.<userId>`).
+
 ## 7. Data Model
 
 `data.json` is the single source of truth. `data.xml` is generated from it by `scripts/json-to-xml.py` for the Seminar 2 submission, because the assignment accepts XML or JSON and the submission list names both. `scripts/json-to-xml.py` also checks that both files hold the same ids, counts and relations. Entity fields below. The full schema with one example record per entity is in `docs/data-schema.md`.
@@ -186,7 +193,7 @@ Top-level keys: `festival`, `days`, `categories`, `venues`, `performers`, `progr
 **Common rules:** ids are stable strings (`ven-001`, `perf-014`, `item-037`). Every detail page has a unique `slug`. All dates and times are ISO 8601 with offset, timezone `Europe/Madrid` (UTC+02:00 in June 2027). Images carry `alt`, `credit` and `source`. All people, venues and organisations are fictional.
 
 ### festival
-`id`, `slug`, `name`, `edition`, `editionLabel`, `year`, `startDate`, `endDate`, `timezone`, `city`, `country`, `countryCode`, `tagline`, `description`, `themes[]`, `genres[]`, `language`, `currency`, `contact{email}`, `tickets[]`, `accommodation[]`, `travel[]`, `faq[]`, `codeOfConduct{}`, `accessibility{}`, `sustainability{}`, `roots{}`.
+`id`, `slug`, `name`, `edition`, `editionLabel`, `year`, `startDate`, `endDate`, `timezone`, `city`, `country`, `countryCode`, `tagline`, `description`, `themes[]`, `genres[]`, `language`, `currency`, `contact{email}`, `tickets[]`, `accommodation[]`, `travel[]`, `faq[]`, `codeOfConduct{}`, `accessibility{}`, `sustainability{}`, `roots{intro, story[], timeline[], instruments[], listening{}}`, `story{}` (home page text), `weather{}`, `privacy{}`. Added with the photographs: `hero{day, night}` and `gallery[]` (image objects with `src`, `alt`, `credit`, `source`), and an optional `image` on each root instrument.
 
 ### days
 `id` (`day-fri`, `day-sat`, `day-sun`), `date`, `label`, `theme`.
@@ -213,7 +220,7 @@ A **programme day runs from 06:00 to 06:00**. A set that starts at 01:30 on Satu
 - Rules checked by `scripts/validate-data.py`: every performer appears in at least one item; no venue has overlapping items; no performer is in two places at once; all referenced ids exist; no duplicate ids or slugs; every item belongs to a programme day of 25–27 June 2027 (06:00 to 06:00) and ends by 06:00 the next morning at the latest; `dayId` and `dayPart` match `start`; workshops start between 09:00 and 21:00, and beginner workshops start before 19:00.
 
 ### Browser data (not in data.json)
-The simulated accounts and saved programmes are created in the browser at runtime, so they are not part of `data.json` or `data.xml`. They use `localStorage` keys `atardecer.users` (list of id, name, email), `atardecer.session` (id of the logged-in user) and `atardecer.programme.<userId>` (list of saved `programmeItems` ids). No password is stored.
+The simulated accounts and saved programmes are created in the browser at runtime, so they are not part of `data.json` or `data.xml`. They use `localStorage` keys `atardecer.users` (list of id, name, email), `atardecer.session` (id of the logged-in user) and `atardecer.programme.<userId>` (list of saved `programmeItems` ids). No password is stored. Ticket orders are kept in `atardecer.orders.<userId>` (or `atardecer.orders.guest`), the newsletter sign-up in `atardecer.newsletter`, and the chosen theme in `atardecer.theme`. A save that is waiting for the login is kept in the browser's `sessionStorage` under `atardecer.pending`. Nothing leaves the browser.
 
 ## 8. Use of AI and Verification
 

@@ -26,6 +26,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack, self.ids, self.links, self.assets, self.ld, self.text = [], set(), [], [], [], []
+        self.imgs = []
         self.title, self.desc, self._t, self._ld, self.h1 = "", "", False, False, 0
 
     def handle_starttag(self, tag, attrs):
@@ -40,6 +41,11 @@ class Page(HTMLParser):
             self.links.append(a["href"])
         if tag in ("img", "script") and a.get("src"):
             self.assets.append(a["src"])
+        if tag == "img":
+            self.imgs.append(a)
+            for cand in (a.get("srcset") or "").split(","):
+                if cand.strip():
+                    self.assets.append(cand.strip().split()[0])
         if tag == "link" and a.get("href") and a.get("rel") in ("stylesheet", "icon"):
             self.assets.append(a["href"])
         if tag == "meta" and a.get("name") == "description":
@@ -117,6 +123,39 @@ for rel, p in pages.items():
             tr = target.relative_to(WEB.resolve()).as_posix()
             if frag not in pages[tr].ids:
                 err("%s: missing anchor %s" % (rel, href))
+
+n_img = 0
+for rel, p in pages.items():
+    for a in p.imgs:
+        n_img += 1
+        if "alt" not in a:
+            err("%s: image without alt attribute: %s" % (rel, a.get("src")))
+        if not a.get("width") or not a.get("height"):
+            err("%s: image without width and height (layout shift): %s" % (rel, a.get("src")))
+        if "/photos/" in a.get("src", "") and not a.get("srcset"):
+            err("%s: photo without srcset: %s" % (rel, a.get("src")))
+photos = WEB / "images" / "photos"
+budget_hits = 0
+for f in sorted(photos.glob("*.webp")) if photos.exists() else []:
+    m = re.search(r"-(\d+)\.webp$", f.name)
+    w = int(m.group(1)) if m else 0
+    limit = 230 if w >= 1600 else (130 if w >= 1000 else 75)
+    if f.stat().st_size > limit * 1024:
+        err("image too heavy: %s is %d KB, budget %d KB" % (f.name, f.stat().st_size // 1024, limit))
+    budget_hits += 1
+notfound = WEB.parent / "404.html"
+if not notfound.exists():
+    err("404.html missing at the repository root")
+else:
+    q = Page()
+    q.feed(notfound.read_text(encoding="utf-8"))
+    for href in q.links + q.assets:
+        if href.startswith("https://faiazyen.github.io/web-design-project/web/"):
+            tgt = WEB / href.split("/web-design-project/web/", 1)[1].split("#")[0].split("?")[0]
+            if not tgt.is_file() and tgt != WEB:
+                err("404.html: reference does not exist locally: %s" % href)
+        elif href and not href.startswith("#") and not re.match(r"^(mailto:|https?://)", href):
+            err("404.html: relative reference (it is served from any address): %s" % href)
 
 n_ld = 0
 for rel, p in pages.items():
@@ -201,7 +240,7 @@ for name, th in (("Day", day), ("Night", night)):
         if r < need:
             err("contrast %s %s on %s = %.2f (needs %.1f)" % (name, a, b, r, need))
 
-print("pages: %d | internal links checked: %d | assets: %d | JSON-LD blocks: %d | sitemap URLs: %d" % (len(pages), n_links, n_assets, n_ld, len(locs)))
+print("pages: %d | internal links checked: %d | assets: %d | images: %d | photo files within budget: %d | JSON-LD blocks: %d | sitemap URLs: %d" % (len(pages), n_links, n_assets, n_img, budget_hits, n_ld, len(locs)))
 lo = min(contrast, key=lambda x: x[3])
 print("contrast pairs: %d, lowest %.2f:1 (%s %s on %s)" % (len(contrast), lo[3], lo[0], lo[1], lo[2]))
 if errors:

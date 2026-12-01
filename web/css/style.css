@@ -369,21 +369,25 @@ td ul { margin: 0; padding-left: var(--s4); }
 .tt-day { margin-bottom: var(--s8); }
 .timetable { table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 0; background: transparent; }
 .timetable th, .timetable td { padding: 0; border: 0; text-align: left; vertical-align: top; }
-.timetable thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: var(--s3) var(--s3); font-family: var(--font-head); border-bottom: 2px solid var(--border-strong); }
+.timetable thead th { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: var(--s3); font-family: var(--font-head); border-bottom: 2px solid var(--border-strong); }
 .timetable thead th:first-child { width: 4.5rem; }
-.timetable tbody tr { height: 3.5rem; }
-.timetable th.tt-time { padding: 0 var(--s3) 0 0; text-align: right; font-size: var(--fs-s); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-.timetable th.tt-time.hour { color: var(--text); font-weight: 700; }
-.timetable th.tt-time span { position: relative; top: -0.55em; }
-.timetable td.tt-cell { --c: var(--sea); position: relative; padding: var(--s2) 3.25rem var(--s2) var(--s3); background: color-mix(in srgb, var(--c) 14%, var(--surface)); background-clip: padding-box; border: 3px solid var(--bg); border-left: 5px solid var(--c); border-radius: 10px; overflow: hidden; }
+.timetable tbody tr, .timetable tbody td { height: 10px; }
+.timetable td.tt-axis { position: relative; }
+.timetable td.tt-axis[data-t]::before { content: attr(data-t); position: absolute; right: var(--s3); top: -0.65em; font-size: var(--fs-s); line-height: 1.3; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.timetable td.tt-axis.hour::before { color: var(--text); font-weight: 700; }
+.timetable td.tt-cell { --c: var(--sea); position: relative; }
 .timetable td.tt-cell.type-show { --c: var(--primary); }
 .timetable td.tt-cell.type-social { --c: var(--highlight); }
 .timetable td.tt-cell.dim { opacity: 0.25; }
-.tt-type { display: block; font-size: var(--fs-s); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.tt-title { display: block; font-family: var(--font-head); font-weight: 700; line-height: 1.25; margin: 2px 0; }
-.tt-when, .tt-meta { display: block; font-size: var(--fs-s); }
+.tt-in { position: absolute; inset: 2px 3px; overflow: hidden; padding: var(--s2) 3.25rem var(--s2) var(--s3); background: color-mix(in srgb, var(--c) 14%, var(--surface)); border-left: 5px solid var(--c); border-radius: 10px; }
+.tt-type { display: block; font-size: var(--fs-s); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); line-height: 1.3; }
+.tt-title { display: block; font-family: var(--font-head); font-weight: 700; line-height: 1.25; margin: 2px 0; color: var(--text); text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+.tt-when, .tt-meta { display: block; font-size: var(--fs-s); line-height: 1.35; }
 .tt-meta { display: none; color: var(--muted); }
 .tt-cell.tall .tt-meta { display: block; }
+.timetable td.tt-cell:not(.tall) .tt-in { padding-top: var(--s1); padding-bottom: var(--s1); }
+.timetable td.tt-cell:not(.tall) .tt-type { display: none; }
+.timetable td.tt-cell:not(.tall) .tt-title { font-size: var(--fs-s); line-height: 1.2; margin: 0; }
 .tt-save { position: absolute; top: var(--s1); right: var(--s1); min-width: 44px; padding: 0; font-weight: 700; }
 .layout-programme.is-timetable { grid-template-columns: 1fr; }
 .layout-programme.is-timetable > aside { position: static; }
