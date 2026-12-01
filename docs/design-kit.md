@@ -102,3 +102,10 @@ Generating 56 portraits is a lot. My recommendation: **12 illustrated avatars** 
 2. Fonts: **Fraunces + Source Sans 3**, bundled locally in `web/fonts/`.
 3. Performer images: **12 illustrated avatars** (4 types x 3 colour variants) for the 56 non-featured performers. The 8 featured performers get individual images. This changes the image paths of those 56 performers in `data.json` later, as a small logged change.
 4. First images to generate: 1, 3, 4 and 5 from the Priority 1 table (hero by day, and the three venues).
+
+## 6. Decisions (team, 2026-12-01, Seminar 5)
+1. Goal: a review-ready site that feels real. Photographic hero, venues, featured artists, gallery and Roots images made in Google Flow (Nano Banana), recorded in `docs/image-prompts.md`; prompts in `docs/flow-prompt-pack.md`.
+2. People: hybrid. Fictional AI faces only for the 8 featured performers, labelled as AI in the credits. All other people are seen from behind, in silhouette or out of focus (this replaces the rule in section 4 for those 8 images only).
+3. Type: keep Fraunces + Source Sans 3 and refine (soft and wonky Fraunces for display, an italic for key words, fluid display size). No replacement.
+4. Extras in the review version: simulated ticket checkout, timetable grid, countdown, demo newsletter, sticky Tickets button on phones, optional hero loop video.
+

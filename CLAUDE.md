@@ -31,6 +31,15 @@ Repo and folder name stay **web-design-project**.
   12 illustrated avatars for the 56 non-featured performers. Details and hex values: docs/design-kit.md.
 - The Seminar 3 prototype (prototype/) is mid-fidelity grayscale and frozen after Seminar 3.
 
+## Design decisions (team, 2026-12-01, Seminar 5)
+- Goal: a review-ready site that feels real (Seminar 4 feedback: "still a prototype"). Plan: ~1 week, Flow photos, new home page, richer content,
+  simulated ticket checkout, timetable grid, countdown + demo newsletter + sticky Tickets button, optional hero loop video.
+- People in photos: hybrid. Fictional AI faces only for the 8 featured performers (labelled AI in the credits). Everywhere else people are seen
+  from behind, in silhouette or out of focus. This replaces the "nobody identifiable" rule of 2026-11-03 for those 8 images only.
+- Type: keep Fraunces + Source Sans 3 and refine (soft/wonky Fraunces, italic accents). Not replaced.
+- Large image originals stay out of git (`assets-src/`); the site ships optimised WebP made by `scripts/optimize-images.py`.
+- After the `seminar-5` tag, no changes to site files on main until the review session is over (fixes go to a branch).
+
 ## Scope lock
 - project-specification.md is binding (max ~15% change). If a task would change the
   sitemap, entities or scenarios, STOP and ask. Do not silently diverge.
