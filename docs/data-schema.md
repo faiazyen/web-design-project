@@ -45,11 +45,16 @@ Source of truth: `data.json` at the repo root. `scripts/build-data.py` converts 
 | `tickets[]` | object[] | yes | `id`, `name`, `price`, `currency`, `includes[]`, `notes` |
 | `accommodation[]` | object[] | yes | `id`, `name`, `type`, `distanceToVenuesKm`, `priceFromPerNight`, `notes` |
 | `travel[]` | object[] | yes | `id`, `mode`, `title`, `text` |
-| `faq[]` | object[] | yes | `id`, `topic`, `question`, `answer` |
+| `faq[]` | object[] | yes | `id`, `topic`, `question`, `answer` (12 or more) |
 | `codeOfConduct` | object | yes | `summary`, `principles[]`, `reportContact` |
 | `accessibility` | object | yes | `summary`, `features[]` |
 | `sustainability` | object | yes | `summary`, `commitments[]` |
-| `roots` | object | yes | `intro`, `timeline[{year, text}]`, `instruments[{name, text}]` |
+| `roots` | object | yes | `intro`, `story[]` (3 paragraphs), `timeline[{year, text}]` (8 or more), `instruments[{name, text}]`, `listening{title, points[]}` |
+| `story` | object | yes | Home page text: `title`, `text[]`, `points[{title, text}]` |
+| `weather` | object | yes | `summary` |
+| `privacy` | object | yes | `summary`, `points[]` (Practical info, section Privacy and cookies) |
+| `hero` | object | no | Added with the photos: `day` and `night`, each an image object (`src`, `alt`, `credit`, `source`) |
+| `gallery[]` | object[] | no | Added with the photos: `id`, `src`, `alt`, `credit`, `source` |
 
 ## day
 

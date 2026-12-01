@@ -12,6 +12,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+WEB = ROOT / "web"
 PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data.json"
 
 MIN_DAYS, MIN_VENUES, MIN_PERFORMERS, MIN_ITEMS = 3, 2, 64, 65
@@ -75,6 +76,8 @@ def check_images(obj, where):
     for f in ("src", "alt", "credit", "source"):
         if not img.get(f):
             err("%s: image.%s missing" % (where, f))
+    if img.get("src") and not (WEB / img["src"]).exists():
+        err("%s: image file web/%s does not exist" % (where, img["src"]))
 
 
 def check_unique(rows, entity, id_prefix):
@@ -128,7 +131,18 @@ def main():
     need(fest, ["id", "slug", "name", "edition", "editionLabel", "year", "startDate", "endDate", "timezone",
                 "city", "country", "countryCode", "tagline", "description", "themes", "genres", "language",
                 "currency", "contact", "tickets", "accommodation", "travel", "faq", "codeOfConduct",
-                "accessibility", "sustainability", "roots"], "festival")
+                "accessibility", "sustainability", "roots", "story", "weather", "privacy"], "festival")
+    if len(fest.get("faq", [])) < 12:
+        err("festival.faq: expected at least 12 questions, found %d" % len(fest.get("faq", [])))
+    roots = fest.get("roots", {})
+    need(roots, ["intro", "timeline", "instruments", "story", "listening"], "festival.roots")
+    if len(roots.get("timeline", [])) < 8:
+        err("festival.roots.timeline: expected at least 8 entries")
+    for key in ("hero",):
+        for mode, img in (fest.get(key) or {}).items():
+            check_images({"image": img}, "festival.%s.%s" % (key, mode))
+    for g in fest.get("gallery", []):
+        check_images({"image": g}, "festival.gallery %r" % g.get("id"))
     if fest.get("startDate") != FEST_START or fest.get("endDate") != FEST_END:
         err("festival: dates must be %s to %s" % (FEST_START, FEST_END))
     if fest.get("timezone") != "Europe/Madrid":
@@ -186,7 +200,7 @@ def main():
 
     # ---- performers
     perf_ids = check_unique(performers, "performer", "perf")
-    names = set()
+    names, bios = set(), {}
     for p in performers:
         w = "performer %r" % p.get("id")
         need(p, ["name", "type", "country", "styles", "bio"], w)
@@ -199,6 +213,13 @@ def main():
             err("%s: featured must be true or false" % w)
         if p.get("type") == "instructor" and len(p.get("members", [])) not in (0, 2):
             err("%s: an instructor has 0 members (solo) or 2 (couple)" % w)
+        bio = str(p.get("bio", ""))
+        lo = 280 if p.get("featured") else 140
+        if not (lo <= len(bio) <= 560):
+            err("%s: bio has %d characters, expected %d to 560" % (w, len(bio), lo))
+        if bio in bios.values() or bio[:45] in bios:
+            err("%s: bio is a duplicate or starts like another bio" % w)
+        bios[bio[:45]] = bio
         name_l = str(p.get("name", "")).lower()
         if name_l in names:
             err("performer: duplicate name %r" % p.get("name"))
@@ -214,6 +235,7 @@ def main():
     start_lo = datetime.fromisoformat(FEST_START + "T06:00:00")
     start_hi = datetime.fromisoformat(FEST_END + "T05:59:59") + timedelta(days=1)
     by_venue, by_perf = {}, {}
+    descs = set()
     used_perf = set()
     type_counts, level_counts = {}, {}
     for it in items:
@@ -226,6 +248,12 @@ def main():
                           ("dayPart", "dayPart")):
             if it.get(key) not in ENUMS[enum]:
                 err("%s: invalid %s %r" % (w, key, it.get(key)))
+        desc = str(it.get("description", ""))
+        if not (100 <= len(desc) <= 280):
+            err("%s: description has %d characters, expected 100 to 280" % (w, len(desc)))
+        if desc in descs:
+            err("%s: description is a duplicate" % w)
+        descs.add(desc)
         type_counts[it.get("type")] = type_counts.get(it.get("type"), 0) + 1
         level_counts[it.get("level")] = level_counts.get(it.get("level"), 0) + 1
 
