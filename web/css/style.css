@@ -3,7 +3,8 @@
    Mobile first: base rules are for 320 px and up, min-width queries add the larger layouts.
    One spacing grid (4 px steps), one radius scale, seven font sizes. No framework, no build step. */
 
-@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-display-latin.woff2") format("woff2"); font-weight: 500 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-display-italic-latin.woff2") format("woff2"); font-weight: 500 800; font-style: italic; font-display: swap; }
 @font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3-latin.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
 
 /* ---------------------------------------------------------------- tokens */

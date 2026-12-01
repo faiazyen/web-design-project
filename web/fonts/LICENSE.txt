@@ -1,5 +1,6 @@
 Fonts bundled in this folder
-- Fraunces (variable: optical size and weight), latin subset. Copyright The Fraunces Project Authors.
+- Fraunces (variable: optical size and weight; SOFT axis pinned to 50 and WONK axis pinned to 1), latin subset, normal and italic. Copyright The Fraunces Project Authors.
+  Made by scripts/make-fonts.py from the Google Fonts latin files (fonts.gstatic.com, 2026-12-01).
 - Source Sans 3 (variable: weight), latin subset. Copyright Adobe. Source is a trademark of Adobe.
-Both are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
-Downloaded on 2026-11-17 from fonts.gstatic.com (Google Fonts), using the latin subset files.
+Both are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Modified versions (subset, pinned axes) are renamed by file name only and ship under the same licence.
+Source Sans 3 downloaded on 2026-11-17 from fonts.gstatic.com (Google Fonts), using the latin subset file.
