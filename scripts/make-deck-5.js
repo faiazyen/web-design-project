@@ -125,6 +125,26 @@ function build() {
     s.addNotes("Faiaz, about 40 seconds. This is the review version of our festival website. Since Seminar 4 we changed three things. The look: a full-width hero, a lineup poster, page headers and a better footer. The content: new bios for all 64 artists, new texts for all 65 sessions, more FAQ and a longer Roots timeline. And new functions: a timetable grid, a ticket checkout that is a demo, a countdown and a newsletter sign-up. It has 142 pages, ten functions and three key scenarios you can complete. We checked it in two browser engines and with two standard checkers. The live link is on this slide.");
   }
 
+  // 1b. The teacher's feedback and what we changed
+  {
+    const s = base(false, "Your feedback, and what we changed", "Faiaz");
+    const hd = (t) => ({ text: t, options: { bold: true, color: C.white, fill: { color: C.sea }, fontFace: BF, fontSize: 11 } });
+    const rows = [
+      [hd("Remark on Seminar 4"), hd("What we changed"), hd("See it")],
+      ["Still a prototype, needs to feel real", "25 photographs, new home page and headers, timetable, ticket checkout, richer texts", "Home"],
+      ["Home leaves out the Opening Show", "Friday starts with Opening Show, 20:30, then the other shows and the club night", "Home, Friday"],
+      ["Generated cards show times as plain text", "Search and My Programme cards use <time>, like the static cards", "Search, My Programme"],
+      ["Pages lack the clash checker's data", "Cards and Save buttons carry start, end and venue", "Programme, sessions"],
+      ["First session 1,700 px down; no venue comparison", "First session at 665 px on a phone; Timetable view works on phones", "Programme, 390 px"],
+      ["Clash only shows later on My Programme", "Saving an overlapping session warns at once, naming the other session", "Programme, Save"],
+      ["Tickets has no Buy or Select action", "Each pass has Choose this pass, opening a demo checkout", "Tickets"],
+    ];
+    s.addTable(rows, { x: 0.45, y: 1.0, w: 9.1, colW: [3.0, 4.3, 1.8], fontFace: BF, fontSize: 11, color: C.text, valign: "middle",
+      border: { type: "solid", color: "D9C9AF", pt: 0.75 }, fill: { color: C.white }, rowH: [0.34, 0.5, 0.5, 0.5, 0.5, 0.55, 0.5, 0.5], margin: [0.03, 0.08, 0.03, 0.08] });
+    s.addText("Checked on the live site on 2026-12-01: every row above works there.", { x: 0.45, y: 4.85, w: 9.1, h: 0.3, fontFace: BF, fontSize: 12, bold: true, color: C.coral, margin: 0 });
+    s.addNotes("Faiaz, about 45 seconds. These are the points from your feedback on Seminar 4 and what we did. To feel real, we added photographs, a new home page, a timetable and a ticket checkout. The home page now starts Friday with the Opening Show. Search and My Programme cards use proper time markup, and every card carries its start, end and venue. On a phone the first session now starts at about 665 pixels instead of 1,700, and the timetable lets you compare venues. If you save two overlapping sessions you are warned at once, for example Welcome Sea Social and Your first bachata. And every pass on Tickets has a Choose button that opens a demo checkout. We checked each point on the live site.");
+  }
+
   // 2. How to review it
   {
     const s = base(false, "How to review it", "Faiaz");
