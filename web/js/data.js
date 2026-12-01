@@ -298,23 +298,53 @@ window.FESTIVAL_DATA = {
       "instruments": [
         {
           "name": "Requinto guitar",
-          "text": "A lead guitar that plays the melody lines and gives bachata its bright, twanging sound."
+          "text": "A lead guitar that plays the melody lines and gives bachata its bright, twanging sound.",
+          "image": {
+            "src": "images/photos/roots-requinto-720.webp",
+            "alt": "A requinto guitar resting on a wooden table in warm window light",
+            "credit": "AI-generated with Google Flow (Nano Banana)",
+            "source": "docs/flow-prompt-pack.md, prompt R1"
+          }
         },
         {
           "name": "Segunda guitar",
-          "text": "A rhythm guitar that supports the lead guitar."
+          "text": "A rhythm guitar that supports the lead guitar.",
+          "image": {
+            "src": "images/photos/roots-segunda-720.webp",
+            "alt": "A segunda guitar leaning against a whitewashed wall next to an open shutter",
+            "credit": "AI-generated with Google Flow (Nano Banana)",
+            "source": "docs/flow-prompt-pack.md, prompt R2"
+          }
         },
         {
           "name": "Bongo",
-          "text": "A pair of small drums that mark the steady pulse the dancers follow."
+          "text": "A pair of small drums that mark the steady pulse the dancers follow.",
+          "image": {
+            "src": "images/photos/roots-bongo-720.webp",
+            "alt": "A pair of bongo drums on a wooden crate",
+            "credit": "AI-generated with Google Flow (Nano Banana)",
+            "source": "docs/flow-prompt-pack.md, prompt R3"
+          }
         },
         {
           "name": "Güira",
-          "text": "A metal scraper that gives the rhythm its fine, scratchy texture."
+          "text": "A metal scraper that gives the rhythm its fine, scratchy texture.",
+          "image": {
+            "src": "images/photos/roots-guira-720.webp",
+            "alt": "A güira, a ridged metal cylinder, with its metal scraper on a wooden table",
+            "credit": "AI-generated with Google Flow (Nano Banana)",
+            "source": "docs/flow-prompt-pack.md, prompt R4"
+          }
         },
         {
           "name": "Bass",
-          "text": "A bass guitar that plays a simple repeating line under the guitars."
+          "text": "A bass guitar that plays a simple repeating line under the guitars.",
+          "image": {
+            "src": "images/photos/roots-bass-720.webp",
+            "alt": "A four-string bass guitar leaning on a wooden stool",
+            "credit": "AI-generated with Google Flow (Nano Banana)",
+            "source": "docs/flow-prompt-pack.md, prompt R5"
+          }
         }
       ],
       "story": [
@@ -329,6 +359,12 @@ window.FESTIVAL_DATA = {
           "Find the güira next. Its steady scratch carries the rhythm, and the bongo marks the beat you step on.",
           "Then follow the bass, which plays a simple line under everything. When the guitar and the bass leave a gap, that is where dancers pause."
         ]
+      },
+      "header": {
+        "src": "images/photos/roots-barrio-dusk-1280.webp",
+        "alt": "A narrow street in an old Caribbean neighbourhood at dusk, with a man playing guitar on a doorstep",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt R0"
       }
     },
     "story": {
@@ -364,7 +400,65 @@ window.FESTIVAL_DATA = {
         "The site loads no fonts, scripts or images from other websites.",
         "If you write to info@atardecer.example, we use your message only to answer it."
       ]
-    }
+    },
+    "hero": {
+      "day": {
+        "src": "images/photos/hero-day-1280.webp",
+        "alt": "Dancers seen from behind on a sand dance floor at sunset, with a calm turquoise sea and a timber canopy",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt H1"
+      },
+      "night": {
+        "src": "images/photos/hero-night-1280.webp",
+        "alt": "Couples dancing in silhouette on a club dance floor lit by amber and turquoise lights",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt H2"
+      }
+    },
+    "gallery": [
+      {
+        "src": "images/photos/g-workshop-circle-960.webp",
+        "alt": "A bachata workshop on the sand, about fifteen people in a circle learning the basic step",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt G1",
+        "id": "g-workshop-circle"
+      },
+      {
+        "src": "images/photos/g-footwork-detail-960.webp",
+        "alt": "Close-up of the bare feet of two dancers doing the bachata side step on sand",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt G2",
+        "id": "g-footwork-detail"
+      },
+      {
+        "src": "images/photos/g-sunset-social-960.webp",
+        "alt": "Couples dancing in silhouette on a beach under strings of warm lights after sunset",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt G3",
+        "id": "g-sunset-social"
+      },
+      {
+        "src": "images/photos/g-club-crowd-960.webp",
+        "alt": "A crowd of dancers seen from behind in a club, lit by amber and turquoise light through haze",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt G4",
+        "id": "g-club-crowd"
+      },
+      {
+        "src": "images/photos/g-promenade-960.webp",
+        "alt": "Friends walking along a palm-lined seafront promenade at sunset, seen from behind",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt G5",
+        "id": "g-promenade"
+      },
+      {
+        "src": "images/photos/g-stage-show-960.webp",
+        "alt": "Six dancers in silhouette in a lifted pose against a coral spotlight on a stage",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt G6",
+        "id": "g-stage-show"
+      }
+    ]
   },
   "days": [
     {
@@ -533,10 +627,10 @@ window.FESTIVAL_DATA = {
       },
       "mapZone": "zone-arena",
       "image": {
-        "src": "images/venues/arena-stage.svg",
-        "alt": "Illustration of a sand dance floor with a canopy stage at sunset",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/venue-arena-stage-800.webp",
+        "alt": "Arena Stage: a timber beach stage with string lights and a sand dance floor at sunset",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt V1"
       }
     },
     {
@@ -566,10 +660,10 @@ window.FESTIVAL_DATA = {
       },
       "mapZone": "zone-pavilion",
       "image": {
-        "src": "images/venues/pabellon-brisa.svg",
-        "alt": "Illustration of a bright seaside pavilion with sea-view windows and a wooden floor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/venue-pabellon-brisa-800.webp",
+        "alt": "Pabellón Brisa: a bright seaside pavilion with a wooden floor and sea-view windows, with a workshop in progress",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt V2"
       }
     },
     {
@@ -599,10 +693,10 @@ window.FESTIVAL_DATA = {
       },
       "mapZone": "zone-club",
       "image": {
-        "src": "images/venues/marea-club.svg",
-        "alt": "Illustration of a night club floor with spotlights and a DJ booth",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/venue-marea-club-800.webp",
+        "alt": "Marea Club: a dance floor with a small stage and a DJ booth under amber and turquoise lights",
+        "credit": "AI-generated with Google Flow (Nano Banana)",
+        "source": "docs/flow-prompt-pack.md, prompt V3"
       }
     }
   ],
@@ -624,10 +718,10 @@ window.FESTIVAL_DATA = {
       "bio": "Marisol Vega and Tavo Reyes grew up two streets apart in Santo Domingo and have taught bachata together for fifteen years. Their classes go back to the side step, the tap and the small hip movement of traditional Dominican bachata, and they count every step out loud until the whole room does it too. They teach three beginner classes across the weekend, so you can start on Friday and repeat the basics on Sunday. Expect a lot of laughing, very little theory and a room that is dancing by the end of the first hour.",
       "featured": true,
       "image": {
-        "src": "images/avatars/instructor-a.svg",
-        "alt": "Illustrated avatar for Marisol & Tavo, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/marisol-and-tavo-720.webp",
+        "alt": "Marisol and Tavo, dance teachers from Santo Domingo, smiling side by side with joined hands on the sand",
+        "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
+        "source": "docs/flow-prompt-pack.md, prompt P1"
       }
     },
     {
@@ -670,10 +764,10 @@ window.FESTIVAL_DATA = {
       "bio": "Noelia Ferrer and Bruno Salas both learned to dance on the Valencia beachfront, the same stretch of sand that hosts the festival. They teach partner communication: how to ask a question with the frame and listen for the answer, borrowing from salsa whenever it helps. In Valencia they run a weekly social where the first dance is always with a newcomer. Join the cross-body class on Friday, or the follower's turns refresher on Sunday.",
       "featured": true,
       "image": {
-        "src": "images/avatars/instructor-c.svg",
-        "alt": "Illustrated avatar for Noelia & Bruno, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/noelia-and-bruno-720.webp",
+        "alt": "Noelia and Bruno, dance teachers from Valencia, laughing as they walk along the seafront promenade",
+        "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
+        "source": "docs/flow-prompt-pack.md, prompt P2"
       }
     },
     {
@@ -692,10 +786,10 @@ window.FESTIVAL_DATA = {
       "bio": "Yara Montero and Elías Brito come from Santiago de los Caballeros, where bachata was played on the porch long before it was danced in a club. Elías plays the requinto and brings his guitar to every class, so the footwork is always taught to a live sound. Yara teaches the follower's side of the story: how to hear the guitar and let the hips answer. They give two sand classes and the Saturday roots lab, a favourite with anyone who wants to know where the dance comes from.",
       "featured": true,
       "image": {
-        "src": "images/avatars/instructor-a.svg",
-        "alt": "Illustrated avatar for Yara & Elías, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/yara-and-elias-720.webp",
+        "alt": "Yara and Elías, dance teachers from Santiago de los Caballeros, on a terrace with Elías holding a guitar",
+        "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
+        "source": "docs/flow-prompt-pack.md, prompt P3"
       }
     },
     {
@@ -1232,10 +1326,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Soledad Rey from Santo Domingo collects old cassettes at record markets and plays the guitar-led bachata that was recorded on them, with the crackle left in. Her sets are a short course in the sound of traditional Dominican bachata. She plays the Saturday práctica in the pavilion, the best place to hear where the dance comes from.",
       "featured": true,
       "image": {
-        "src": "images/avatars/dj-b.svg",
-        "alt": "Illustrated avatar for DJ Soledad Rey, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/dj-soledad-rey-720.webp",
+        "alt": "DJ Soledad Rey behind a vintage DJ booth with a stack of cassette tapes",
+        "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
+        "source": "docs/flow-prompt-pack.md, prompt P4"
       }
     },
     {
@@ -1293,10 +1387,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Hugo Tamarit is the Valencia DJ who knows every beach bar on the coast, and which one has the best sunset. He plays beach-ready roots bachata at golden hour and a warmer, more modern set once the club fills. He takes over Marea Club just after midnight on Saturday night. Ask him for his favourite sunset spot and he will not need to think about the answer.",
       "featured": true,
       "image": {
-        "src": "images/avatars/dj-b.svg",
-        "alt": "Illustrated avatar for DJ Hugo Tamarit, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/dj-hugo-tamarit-720.webp",
+        "alt": "DJ Hugo Tamarit at a beach bar DJ booth at sunset",
+        "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
+        "source": "docs/flow-prompt-pack.md, prompt P5"
       }
     },
     {
@@ -1372,10 +1466,10 @@ window.FESTIVAL_DATA = {
       "bio": "Cuarteto Salitre is a four-piece from Santo Domingo with guitar, bongo, güira and bass. They play traditional bachata the way it sounded in the barrios: small, close and a little rough. The band is built around the guitar line, with the bongo and the güira keeping the dancers honest. They play live with the dance companies at the opening show on Friday evening, the first band set of the festival.",
       "featured": true,
       "image": {
-        "src": "images/avatars/music-a.svg",
-        "alt": "Illustrated avatar for Cuarteto Salitre, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/cuarteto-salitre-720.webp",
+        "alt": "Cuarteto Salitre, four musicians with guitar, bongo, güira and bass on a small stage at dusk",
+        "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
+        "source": "docs/flow-prompt-pack.md, prompt P6"
       }
     },
     {
@@ -1606,10 +1700,10 @@ window.FESTIVAL_DATA = {
       "bio": "Ola Brava Dance Company is an eight-dancer company from Valencia that builds stage pieces out of ordinary social dance moves: a turn from a Friday night, a hug from a slow song. They open the festival's stage shows on the Arena Stage on Friday evening, with live music from Cuarteto Salitre. Their pieces are short, full of colour and made to be watched standing up with a drink in hand.",
       "featured": true,
       "image": {
-        "src": "images/avatars/team-a.svg",
-        "alt": "Illustrated avatar for Ola Brava Dance Company, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/ola-brava-dance-company-720.webp",
+        "alt": "Eight dancers of Ola Brava Dance Company in a stage pose, in silhouette against coral light",
+        "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
+        "source": "docs/flow-prompt-pack.md, prompt P7"
       }
     },
     {
@@ -1702,10 +1796,10 @@ window.FESTIVAL_DATA = {
       "bio": "Raíz Viva Ensemble is a ten-dancer ensemble from Santo Domingo whose show traces bachata from the barrios to the world, from the porch guitar to the packed club. Their costumes and music are built around the roots of the dance, and they stay in a circle for most of the piece. They appear at the midnight show at Marea Club on Friday, with Cuerpo & Mar and live music from Trío Güira y Sal.",
       "featured": true,
       "image": {
-        "src": "images/avatars/team-c.svg",
-        "alt": "Illustrated avatar for Raíz Viva Ensemble, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/photos/raiz-viva-ensemble-720.webp",
+        "alt": "About ten dancers of Raíz Viva Ensemble in a circle on a stage, seen from above",
+        "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
+        "source": "docs/flow-prompt-pack.md, prompt P8"
       }
     },
     {

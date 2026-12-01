@@ -1,0 +1,14 @@
+{
+ "base": "http://127.0.0.1:8765/web/",
+ "date": "2026-12-01T05:37:53.080Z",
+ "scans": 449,
+ "tags": [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa",
+  "wcag22aa",
+  "best-practice"
+ ],
+ "violations": []
+}

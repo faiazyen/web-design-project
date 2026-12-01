@@ -17,3 +17,17 @@ AI photos (hero stills, venues, featured artists) may be added if time allows. L
 
 ## Fonts
 Fraunces and Source Sans 3 (SIL Open Font License), see `web/fonts/LICENSE.txt`.
+
+## Photographs from Google Flow (2026-12-01)
+25 photographs were made by the team in Google Flow (Nano Banana) from the prompts in `docs/flow-prompt-pack.md` (prompt IDs H1 to R5). The record of every file (prompt ID, pixel size, date, model note) is `assets-src/flow/LOG.csv`. The big originals stay out of git; the site ships WebP files made by `scripts/optimize-images.py` (`web/images/photos/`, with `manifest.json`).
+
+| Group | Files | Used on |
+|---|---|---|
+| Hero Day and Night (2752 x 1536) | `hero-day`, `hero-night` | home hero (by theme), share card |
+| Venues (2400 x 1792) | `venue-arena-stage`, `venue-pabellon-brisa`, `venue-marea-club` | home, Venues, venue pages |
+| 8 featured performers (1792 x 2400) | `marisol-and-tavo`, `noelia-and-bruno`, `yara-and-elias`, `dj-soledad-rey`, `dj-hugo-tamarit`, `cuarteto-salitre`, `ola-brava-dance-company`, `raiz-viva-ensemble` | lineup poster, performer pages |
+| Gallery (1792 x 2400, cropped to 3:2) | `g-workshop-circle`, `g-footwork-detail`, `g-sunset-social`, `g-club-crowd`, `g-promenade`, `g-stage-show` | page headers, story mosaic |
+| Roots (2752 x 1536 and 2048 x 2048) | `roots-barrio-dusk`, `roots-requinto`, `roots-segunda`, `roots-bongo`, `roots-guira`, `roots-bass` | Roots page |
+
+**People policy:** fictional AI faces appear only in the 8 featured-performer photos (credited as AI-generated). The other photographs show people from behind, in silhouette or out of focus. All people are fictional.
+**Checked by a person (2026-12-01):** every image was looked at on a contact sheet and in the page: hands and faces, instruments (guitar, bass, bongos, güira), no readable lettering, no watermark, same light direction. Known flaws: see `progress-04.md`, section 2.

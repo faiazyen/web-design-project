@@ -509,7 +509,7 @@ Format per entry: **Prompt → What AI did → How I checked → Accepted / Reje
 - Accepted: WebP only, one crop per image, the illustrations as the fallback.
 - Modified (what and why): none yet.
 - Rejected (what and why): AVIF files next to the WebP files. The plan names WebP only, which keeps the list of files and the checks short.
-- Errors/limitations found: not yet run on real Flow output. The data update step has not run on real images. A 16:9 original of 1365 px width gives no 1920 px file, so a full-width hero from such a file would be enlarged on big screens. [[FILL: first real run, date and result]]
+- Errors/limitations found: not yet run on real Flow output. The data update step has not run on real images. A 16:9 original of 1365 px width gives no 1920 px file, so a full-width hero from such a file would be enlarged on big screens. First real run on 2026-12-01 with 25 Flow photographs: all processed, one portrait (a dancer circle seen from above) exceeded the size budget and got a lower quality setting; the six gallery photos arrived as 3:4 portraits and are cropped to 3:2.
 
 ## 2026-12-01 – New visual layer and home page – Claude Code
 - Tool/model: Claude Code (Sonnet 5.5), the app's built-in browser, headless Chrome, Lighthouse
@@ -519,7 +519,7 @@ Format per entry: **Prompt → What AI did → How I checked → Accepted / Reje
 - Accepted: the structure, the lineup poster and the dark layer over photos.
 - Modified (what and why): the hero text block was centred instead of left-aligned (fixed with a width rule); the Tickets button on phones now appears only after the hero, so it does not cover the text.
 - Rejected (what and why): the same card grid on every page. The plan named it as one reason the site still felt like a prototype, so the home page now mixes a poster, tiles, bands and columns.
-- Errors/limitations found: the contrast of the hero text over real photographs cannot be measured until the photographs exist. [[FILL: measured contrast of the hero text over the photo, Day and Night]]
+- Errors/limitations found: the contrast of the hero text over real photographs could not be measured before the photographs existed. With the 25 photographs in, a pixel-sampling script (text hidden, the area behind it photographed, the brightest 3 % of pixels compared with the text colour) flagged text in page headers and mood tiles, because stage lights sat under letters. The dark layers over page headers and tiles were made stronger (0.3 to 0.56 and 0.2 to 0.5 at the top) and the flags for headers and tiles disappeared. The script also flags chip borders and the countdown chip, which are false alarms (read by eye).
 
 ## 2026-12-01 – Timetable grid – Claude Code
 - Tool/model: Claude Code (Sonnet 5.5), the app's built-in browser, axe-core, Playwright
@@ -549,7 +549,7 @@ Format per entry: **Prompt → What AI did → How I checked → Accepted / Reje
 - Accepted: all of these as small additions, none changes the sitemap.
 - Modified (what and why): the Tickets button first stayed on screen over the home page text on phones, so it now waits until the hero is out of view.
 - Rejected (what and why): social media links in the footer (the festival is fictional, so there are no accounts to link) and a service worker (not in the plan; the manifest gives the name, icons and colours only).
-- Errors/limitations found: the share card for social media is still the old illustration until the hero photograph exists. [[FILL: new share card made from the hero photo]] The 404 page works only on the GitHub Pages address, not from `file://`. Share and Add to calendar were not tried on real phones.
+- Errors/limitations found: the share card was remade from the Day hero photograph by `scripts/make-social-card.sh` (1200 x 630, 0.8 MB, title in the site's own font). The 404 page works only on the GitHub Pages address, not from `file://`. Share and Add to calendar were not tried on real phones.
 
 ## 2026-12-01 – Search covers Roots and FAQ – Claude Code
 - Tool/model: Claude Code (Sonnet 5.5), the app's built-in browser, Playwright
@@ -565,11 +565,11 @@ Format per entry: **Prompt → What AI did → How I checked → Accepted / Reje
 - Tool/model: Claude Code (Sonnet 5.5), Playwright (Chrome and WebKit), axe-core, the W3C Nu validator (Java through Homebrew, `vnu-jar` from npm), all installed outside the repository
 - Prompt (short): test the review-ready version in real browser engines and with the official validators, and record what is found.
 - What AI produced: `scripts/e2e-scenarios.js` (three engines, two screen sizes; 12 shared steps, 1 or 2 more per size and a check for errors in the console and network), `scripts/axe-all.js` (axe-core on every page, in Day and Night, plus 8 interactive states) and the commands for the offline W3C validator on all 143 documents.
-- How we verified it: the scripts were run and their output read. In the first runs WebKit passed 25 of 25 steps and Chrome 24 of 25 (the script now has 29 checks per engine, so the final run replaces these counts). The first axe-core run (Chrome, 1280 px, Day only, 150 scans) found 1 problem: timetable title contrast of 4.17:1 (fixed). The W3C validator found 0 errors and 149 warnings "Section lacks heading" on the first run. It now reports 0 errors and 0 warnings after full-width bands without a heading became `div` elements.
+- How we verified it: the scripts were run and their output read. In the first runs WebKit passed 25 of 25 steps and Chrome 24 of 25 (the script now has 30 checks per engine, so the final run replaces these counts). The first axe-core run (Chrome, 1280 px, Day only, 150 scans) found 1 problem: timetable title contrast of 4.17:1 (fixed). The W3C validator found 0 errors and 149 warnings "Section lacks heading" on the first run. It now reports 0 errors and 0 warnings after full-width bands without a heading became `div` elements.
 - Accepted: the WebKit engine as the stand-in for Safari, and the offline W3C validator as the HTML check (the online one limits repeated use).
 - Modified (what and why): the one Chrome failure was a connection reset on `logo.svg` caused by our single-thread test server, so the test server is now multi-threaded; a test expected an empty name field after sign-up, but the account name is prefilled, so the test now checks the consent error.
 - Rejected (what and why): calling Firefox tested. Playwright's Firefox does not start on this Mac: it stops with "Could not find profile folder", also outside the sandbox and with another temporary folder. Firefox is a hand test for Sebastian.
-- Errors/limitations found: WebKit as built by Playwright is not Safari on a real Mac or iPhone. No screen reader was run by us. The runs used a local server. [[FILL: final axe result for both widths and themes, the final e2e run in both engines, and the run on the live site]]
+- Errors/limitations found: WebKit as built by Playwright is not Safari on a real Mac or iPhone. No screen reader was run by us. The runs used a local server. Final run (2026-12-01, build with photographs and the teacher-feedback fixes): axe 449 scans, 0 violations; page audit 142 pages at 4 widths, 0 problems; end-to-end 62 of 62 steps in Chrome and WebKit over http and 62 of 62 from file://; W3C 143 documents, 0 errors, 0 warnings. Not run on the live site by the time of this entry.
 
 ## 2026-12-01 – Quality gate, visual QA and content QA passes – Claude Code (three parallel forks)
 - Tool/model: Claude Code (Sonnet 5.5), `scripts/quality-gate.py`, two read-only review agents (visual, content) that worked in parallel with the main session, Playwright, headless Chrome
@@ -580,3 +580,13 @@ Format per entry: **Prompt → What AI did → How I checked → Accepted / Reje
 - Modified (what and why): one patch used a spacing token that does not exist (`--s10`), so it was changed to `--s8`; the id check of the fix script was loosened to "any parent has the id" for nested fields.
 - Rejected (what and why): trusting axe alone for contrast on images.
 - Errors/limitations found: the review agents did not run Firefox. The photographs are still missing, so the photo contrast must be measured again when they arrive.
+
+## 2026-12-01 – Teacher's remarks on Seminar 4 and the 25 photographs – Claude Code (two parallel forks)
+- Tool/model: Claude Code (Sonnet 5.5), `scripts/optimize-images.py`, Pillow, Playwright; two forks worked on separate files at the same time
+- Prompt (short): the team delivered the 25 Flow photographs; the user pasted the teacher's full remarks and asked to fix them as a senior web designer, with agents in parallel and a short deadline.
+- What AI produced: the photographs processed to 75 WebP files (3.8 MB) with credits in `data.json` and `assets-src/flow/LOG.csv`, a new share card; stronger dark layers over photos; Fork A: quiz and level guide moved below the session list on phones, filters folded, the Timetable usable on phones in a scrollable region (first session card at 665 px instead of about 1,700 px at 390 px); Fork B: `<time datetime>` in every generated card, `data-start`, `data-end`, `data-venue` on cards and Save buttons, a generated `web/js/times.js` (7 KB), and a clash warning at the moment of saving; one new end-to-end step.
+- How we verified it: the 25 images were read on a contact sheet and in the pages; the pipeline output was checked against size budgets (one image over budget got a lower quality); contrast over photos was sampled by pixels; Fork A measured the card position and scroll width at 320, 390 and 1280 px and read screenshots; Fork B ran a Playwright test that saves the two sessions from the teacher's example (Welcome Sea Social 12:00–13:00 and Your first bachata 12:30–13:45) on the programme and session pages and checks the toast; the main session re-ran data validation, the offline check, the quality gate, W3C, axe, the page audit, the end-to-end steps in two engines (http and file://) and Lighthouse.
+- Accepted: all of the above. Two of the teacher's remarks were already answered by earlier work (the Tickets passes have Choose buttons that open a checkout, and the home page lists the Opening Show); we checked them in the built pages instead of assuming.
+- Modified (what and why): the toast names the session saved earlier, not the new one, which is clear enough; the gallery photos came as portraits, so they are cropped to 3:2.
+- Rejected (what and why): rebuilding Search and My Programme as static pages, because their content depends on the query and the account.
+- Errors/limitations found: the images were checked at page size, not at 100 % zoom in every corner; Firefox, real phones and a screen reader are still hand tests.

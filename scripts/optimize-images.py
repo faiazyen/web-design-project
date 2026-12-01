@@ -32,6 +32,9 @@ KINDS = {
 }
 
 # slug, kind, prompt id, data target, alt text
+# Images with a lot of fine detail (a dancer circle seen from above) need a lower quality to stay inside the size budget.
+QUALITY_OVERRIDE = {"raiz-viva-ensemble": 60}
+
 SHOTS = [
     ("hero-day", "hero", "H1", ("hero", "day"), "Dancers seen from behind on a sand dance floor at sunset, with a calm turquoise sea and a timber canopy"),
     ("hero-night", "hero", "H2", ("hero", "night"), "Couples dancing in silhouette on a club dance floor lit by amber and turquoise lights"),
@@ -100,7 +103,7 @@ def process(src_path, slug, kind, out):
         h = round(w * spec["ratio"][1] / spec["ratio"][0])
         small = img.resize((w, h), Image.LANCZOS)
         dst = out / ("%s-%d.webp" % (slug, w))
-        small.save(dst, "WEBP", quality=spec["quality"], method=6)
+        small.save(dst, "WEBP", quality=QUALITY_OVERRIDE.get(slug, spec["quality"]), method=6)
         written.append((w, dst.stat().st_size))
     r, g, b = img.resize((1, 1), Image.LANCZOS).getpixel((0, 0))
     return {

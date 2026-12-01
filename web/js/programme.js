@@ -1,5 +1,5 @@
 /* Programme page: filters (day, venue, type, level, role focus, day or night) for the list and the timetable,
-   and the List / Timetable switch on wide screens. Everything is already in the HTML: without JavaScript the full list is still there. */
+   and the List / Timetable switch (the timetable scrolls sideways on a phone). Everything is already in the HTML: without JavaScript the full list is still there. */
 (function () {
   "use strict";
   Site.ready(function () {
@@ -29,7 +29,7 @@
     }
 
     function setView() {
-      var tt = view === "timetable" && wide.matches;
+      var tt = view === "timetable";
       listView.hidden = tt; ttView.hidden = !tt;
       btnList.setAttribute("aria-pressed", String(!tt)); btnTt.setAttribute("aria-pressed", String(tt));
       layout.classList.toggle("is-timetable", tt);
@@ -71,12 +71,12 @@
     btnTt.addEventListener("click", function () { view = "timetable"; setView(); render(); });
     if (wide.addEventListener) wide.addEventListener("change", function () { setView(); fit(); });
 
-    // wide screens: filters always open. Phones: folded when a link already set filters, so the results come first.
+    // wide screens: filters always open. Phones: folded, so the first session is near the top (the badge shows how many filters are active).
     var panel = document.getElementById("filters");
     function fit() { if (wide.matches) panel.open = true; }
     fit();
     setView();
     render();
-    if (!wide.matches && Object.keys(current()).some(function (k) { return current()[k]; })) panel.open = false;
+    if (!wide.matches) panel.open = false;
   });
 })();

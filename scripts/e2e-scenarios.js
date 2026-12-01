@@ -36,6 +36,7 @@ async function run() {
       page.on("response", (r) => { if (r.status() >= 400) problems.push("HTTP " + r.status() + ": " + r.url().slice(-80)); });
       const tag = name + "/" + sizeName;
       const go = (p) => page.goto(BASE + p, { waitUntil: "load" });
+      const openFilters = async () => { if (!(await page.$eval("#filters", (d) => d.open))) await page.click("#filters > summary"); };
       const shot = async (file) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + "-" + sizeName + "-" + file + ".jpg"), type: "jpeg", quality: 55 }); };
       async function step(label, fn) {
         const t0 = Date.now();
@@ -56,6 +57,7 @@ async function run() {
         await ctx.clearCookies();
         await page.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch (e) { /* ignore */ } });
         await go("programme.html");
+        await openFilters();   // on a phone the filter panel starts folded: a visitor taps "Filters" first
         await page.selectOption("#f-day", "day-sat"); await page.selectOption("#f-type", "workshop");
         await page.selectOption("#f-level", "beginner"); await page.selectOption("#f-role", "follow");
         expect((await text("#count")).startsWith("Showing 4 of"), "filter count: " + (await text("#count")));
@@ -173,6 +175,22 @@ async function run() {
         await page.waitForSelector("#content .order-card");
       });
 
+      await step("Saving an overlapping session warns at once; generated cards use <time>", async () => {
+        await go("programme.html?day=day-fri");
+        for (const id of ["item-001", "item-002"]) { const b = page.locator('article.session[data-id="' + id + '"] [data-save]'); if (await b.getAttribute("aria-pressed") === "true") await b.click(); }
+        await page.locator('article.session[data-id="item-001"] [data-save]').click();
+        await page.locator('article.session[data-id="item-002"] [data-save]').click();
+        const toast = await page.locator("#toast").textContent();
+        expect(/^Saved\. Clash: this overlaps .Welcome Sea Social: DJ Kiko Mar. \(12:00.13:00\)/.test(toast), "clash toast missing: " + toast);
+        expect(await page.locator("p.clash").count() === 2, "expected a clash note under both cards");
+        await page.locator('article.session[data-id="item-002"] [data-save]').click();
+        expect(await page.locator("p.clash").count() === 0, "removing one session should clear the clash note");
+        await page.locator('article.session[data-id="item-001"] [data-save]').click();
+        await go("search.html?q=guitar");
+        await page.waitForSelector("#results .session");
+        expect(await page.locator("#results .session .when time").count() >= 2, "generated cards should use <time>");
+      });
+
       await step("Day/Night switch keeps its choice after reload", async () => {
         await go("index.html");
         if (sizeName === "phone") await page.click(".menu-btn");
@@ -195,6 +213,7 @@ async function run() {
           await page.click("#view-tt");
           expect(await page.locator("#tt-view").isVisible(), "timetable not visible");
           expect(await page.locator(".tt-cell").count() === 65, "expected 65 cells");
+          await openFilters();
           await page.selectOption("#f-day", "day-fri");
           expect(await page.locator(".tt-day[data-day=day-sat]").isHidden(), "Saturday should be hidden");
           await shot("timetable");

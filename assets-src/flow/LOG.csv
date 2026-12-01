@@ -1,26 +1,26 @@
 id,file,who,flow_model,date,pixel_size,rounds,notes
-H1,hero-day.png,Faiaz,,,,,
-H2,hero-night.png,Faiaz,,,,,
-V1,venue-arena-stage.png,Faiaz,,,,,
-V2,venue-pabellon-brisa.png,Faiaz,,,,,
-V3,venue-marea-club.png,Faiaz,,,,,
-P1,marisol-and-tavo.png,Oscar,,,,,
-P2,noelia-and-bruno.png,Oscar,,,,,
-P3,yara-and-elias.png,Oscar,,,,,
-P4,dj-soledad-rey.png,Oscar,,,,,
-P5,dj-hugo-tamarit.png,Oscar,,,,,
-P6,cuarteto-salitre.png,Oscar,,,,,
-P7,ola-brava-dance-company.png,Oscar,,,,,
-P8,raiz-viva-ensemble.png,Oscar,,,,,
-G1,g-workshop-circle.png,Sebastian,,,,,
-G2,g-footwork-detail.png,Sebastian,,,,,
-G3,g-sunset-social.png,Sebastian,,,,,
-G4,g-club-crowd.png,Sebastian,,,,,
-G5,g-promenade.png,Sebastian,,,,,
-G6,g-stage-show.png,Sebastian,,,,,
-R0,roots-barrio-dusk.png,Sebastian,,,,,
-R1,roots-requinto.png,Sebastian,,,,,
-R2,roots-segunda.png,Sebastian,,,,,
-R3,roots-bongo.png,Sebastian,,,,,
-R4,roots-guira.png,Sebastian,,,,,
-R5,roots-bass.png,Sebastian,,,,,
+H1,hero-day.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2752x1536,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+H2,hero-night.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2752x1536,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+V1,venue-arena-stage.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2400x1792,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+V2,venue-pabellon-brisa.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2400x1792,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+V3,venue-marea-club.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2400x1792,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+P1,marisol-and-tavo.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+P2,noelia-and-bruno.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+P3,yara-and-elias.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+P4,dj-soledad-rey.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+P5,dj-hugo-tamarit.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+P6,cuarteto-salitre.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+P7,ola-brava-dance-company.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+P8,raiz-viva-ensemble.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+G1,g-workshop-circle.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,"Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py; planned 3:2, delivered 3:4, the crop keeps the centre"
+G2,g-footwork-detail.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,"Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py; planned 3:2, delivered 3:4, the crop keeps the centre"
+G3,g-sunset-social.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,"Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py; planned 3:2, delivered 3:4, the crop keeps the centre"
+G4,g-club-crowd.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,"Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py; planned 3:2, delivered 3:4, the crop keeps the centre"
+G5,g-promenade.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,"Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py; planned 3:2, delivered 3:4, the crop keeps the centre"
+G6,g-stage-show.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,1792x2400,not recorded,"Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py; planned 3:2, delivered 3:4, the crop keeps the centre"
+R0,roots-barrio-dusk.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2752x1536,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+R1,roots-requinto.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2048x2048,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+R2,roots-segunda.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2048x2048,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+R3,roots-bongo.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2048x2048,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+R4,roots-guira.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2048x2048,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py
+R5,roots-bass.jpg,"team (Faiaz, Oscar, Sebastian; split per pack: Faiaz H and V, Oscar P, Sebastian G and R)",Nano Banana in Google Flow (exact model name not recorded),2026-12-01,2048x2048,not recorded,Delivered as JPEG. Crop to the planned ratio is done by scripts/optimize-images.py

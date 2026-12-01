@@ -212,7 +212,8 @@ def page(rel, title, description, body, current="", crumbs=None, ld=None, script
     ld_all = list(ld or [])
     if crumbs and len(crumbs) > 1:
         ld_all.append(breadcrumb_ld(crumbs, rel))
-    scripts_html = ('<script src="%sjs/data.js"></script>' % pfx if data_js else "") + '<script src="%sjs/site.js"></script>' % pfx + "".join('<script src="%sjs/%s"></script>' % (pfx, s) for s in scripts)
+    times_js = (not data_js) and ("data-save=" in body)   # pages with Save buttons but without data.js get the small times.js (the clash check)
+    scripts_html = ('<script src="%sjs/data.js"></script>' % pfx if data_js else "") + ('<script src="%sjs/times.js"></script>' % pfx if times_js else "") + '<script src="%sjs/site.js"></script>' % pfx + "".join('<script src="%sjs/%s"></script>' % (pfx, s) for s in scripts)
     cta = ('<aside class="sticky-wrap" aria-label="Tickets shortcut"><a class="sticky-cta btn" href="%stickets.html">%s Tickets</a></aside>' % (pfx, icon("ticket"))) if sticky else ""
     doc = ('<!doctype html>\n<html lang="en" class="no-js" data-theme="day" data-root="%s">\n<head>\n<meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -264,15 +265,20 @@ def time_html(it):
             % (lead, esc(it["start"]), it["start"][11:16], esc(it["end"]), it["end"][11:16], ' <span class="late">(after midnight)</span>' if late else ""))
 
 
+def time_attrs(it):
+    """data attributes the clash check reads (ISO start and end, venue)."""
+    return 'data-start="%s" data-end="%s" data-venue="%s"' % (esc(it["start"]), esc(it["end"]), it["venueId"])
+
+
 def session_card(it, pfx, level="h3"):
     v = VEN[it["venueId"]]
     pl = ", ".join('<a href="%sperformers/%s.html">%s</a>' % (pfx, PER[p]["slug"], esc(PER[p]["name"])) for p in it["performerIds"])
-    return ('<article class="session" data-id="%s" data-day="%s" data-venue="%s" data-type="%s" data-level="%s" data-role="%s" data-daypart="%s">'
+    return ('<article class="session" data-id="%s" data-day="%s" data-venue="%s" data-type="%s" data-level="%s" data-role="%s" data-daypart="%s" data-start="%s" data-end="%s">'
             '%s<div class="session-main"><%s class="session-title"><a href="%ssessions/%s.html">%s</a></%s>%s'
             '<p class="meta"><a href="%svenues/%s.html">%s</a> · With %s</p></div>'
-            '<div class="session-actions"><button class="btn btn-2 btn-small" type="button" data-save="%s" data-title="%s" aria-pressed="false" hidden>Save</button></div></article>') % (
-        it["id"], it["dayId"], it["venueId"], it["type"], it["level"], it["roleFocus"], it["dayPart"], time_html(it), level, pfx, it["slug"], esc(it["title"]), level,
-        tags_html(it), pfx, v["slug"], esc(v["name"]), pl, it["id"], esc(it["title"]))
+            '<div class="session-actions"><button class="btn btn-2 btn-small" type="button" data-save="%s" data-title="%s" %s aria-pressed="false" hidden>Save</button></div></article>') % (
+        it["id"], it["dayId"], it["venueId"], it["type"], it["level"], it["roleFocus"], it["dayPart"], esc(it["start"]), esc(it["end"]), time_html(it), level, pfx, it["slug"], esc(it["title"]), level,
+        tags_html(it), pfx, v["slug"], esc(v["name"]), pl, it["id"], esc(it["title"]), time_attrs(it))
 
 
 def sessions_of(pid):
@@ -536,13 +542,13 @@ def timetable_html():
                 i, n = sg[1], sg[2]
                 cells += ('<td rowspan="%d" class="tt-cell type-%s%s" data-id="%s" data-day="%s" data-venue="%s" data-type="%s" data-level="%s" data-role="%s" data-daypart="%s"><div class="tt-in">'
                           '<span class="tt-type">%s</span><a class="tt-title" href="sessions/%s.html">%s</a><span class="tt-when"><time datetime="%s">%s</time>–<time datetime="%s">%s</time></span>'
-                          '<span class="tt-meta">%s · %s</span><button class="btn btn-2 tt-save" type="button" data-compact data-save="%s" data-title="%s" aria-pressed="false" aria-label="Save %s to My Programme" hidden>+</button></div></td>') % (
+                          '<span class="tt-meta">%s · %s</span><button class="btn btn-2 tt-save" type="button" data-compact data-save="%s" data-title="%s" %s aria-pressed="false" aria-label="Save %s to My Programme" hidden>+</button></div></td>') % (
                     n, i["type"], " tall" if n >= 12 else "", i["id"], i["dayId"], i["venueId"], i["type"], i["level"], i["roleFocus"], i["dayPart"], esc(label("types", i["type"])), i["slug"], esc(i["title"]),
-                    esc(i["start"]), i["start"][11:16], esc(i["end"]), i["end"][11:16], esc(label("levels", i["level"])), esc(label("roleFocus", i["roleFocus"])), i["id"], esc(i["title"]), esc(i["title"]))
+                    esc(i["start"]), i["start"][11:16], esc(i["end"]), i["end"][11:16], esc(label("levels", i["level"])), esc(label("roleFocus", i["roleFocus"])), i["id"], esc(i["title"]), time_attrs(i), esc(i["title"]))
             rows += "<tr>%s</tr>" % cells
         head = '<th scope="col"><span class="vh">Time</span></th>' + "".join('<th scope="col">%s</th>' % esc(v["name"]) for v in venues)
-        out += ('<section class="tt-day" data-day="%s" aria-labelledby="tt-%s"><h2 id="tt-%s">%s</h2><div class="tt-wrap"><table class="timetable"><caption class="vh">%s: sessions by venue and time</caption>'
-                '<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></section>') % (d["id"], d["id"], d["id"], esc(date_long(d["id"])), esc(date_long(d["id"])), head, rows)
+        out += ('<section class="tt-day" data-day="%s" aria-labelledby="tt-%s"><h2 id="tt-%s">%s</h2><div class="tt-wrap" role="region" aria-label="%s timetable, scrolls sideways on a small screen" tabindex="0"><table class="timetable"><caption class="vh">%s: sessions by venue and time</caption>'
+                '<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></section>') % (d["id"], d["id"], d["id"], esc(date_long(d["id"])), esc(date_long(d["id"])), esc(date_long(d["id"])), head, rows)
     return out
 
 
@@ -558,7 +564,8 @@ def build_programme():
             id_, lab, id_, name, first, "".join('<option value="%s">%s</option>' % (esc(v), esc(t)) for v, t in opts))
     form = ('<details class="filters" id="filters" open><summary>Filters <span id="filter-badge"></span></summary>'
             '<form id="filter-form" action="programme.html" method="get"><fieldset><legend class="vh">Filter the sessions</legend>%s%s%s%s%s%s'
-            '<button type="button" class="btn btn-2" id="clear">Clear all filters</button></fieldset></form></details>') % (
+            '<button type="button" class="btn btn-2" id="clear">Clear all filters</button></fieldset></form>'
+            '<p class="hint level-link"><a href="#quiz-h">Not sure which level fits? Level guide and 5-question quiz</a></p></details>') % (
         sel("f-day", "day", "Day", "All days", [(d["id"], date_long(d["id"])) for d in D["days"]]),
         sel("f-venue", "venue", "Venue", "All venues", [(v["id"], v["name"]) for v in D["venues"]]),
         sel("f-type", "type", "Type", "All types", [(t["id"], t["label"]) for t in CAT["types"]]),
@@ -573,8 +580,8 @@ def build_programme():
                '<div id="list-view">%s</div><div id="tt-view" hidden>%s</div></section></div>') % (form, toggle, len(ITEMS), groups, timetable_html())
     body = page_hero("Programme", "Friday 25 to Sunday 27 June 2027. All %d sessions are listed below. Filter the list, open a session, or save it to My Programme." % len(ITEMS),
                      img="g-workshop-circle", kicker="Workshops, socials and shows")
-    body += band(quiz_html(), "band-alt band-quiz", "quiz-h")
     body += band(results, "band-programme")
+    body += band(quiz_html(), "band-alt band-quiz", "quiz-h")     # below the results, so the first session is near the top on a phone
     page("programme.html", "Programme: workshops, socials and shows",
          "The full programme of the Atardecer Bachata Festival, 25–27 June 2027 in Valencia: %d workshops, socials and shows. Filter by day, venue, type, level and role." % len(ITEMS),
          body, current="programme", crumbs=[("Home", "index.html"), ("Programme", "programme.html")], scripts=("programme.js", "quiz.js"))
@@ -600,12 +607,12 @@ def build_sessions():
         media = photo_img(vphoto, "../", "100vw", "page-hero-img", "", prio=True) if has else ""
         hero = ('<header class="page-hero page-hero-session%s">%s<div class="wrap page-hero-copy"><p class="eyebrow">%s · %s</p><h1>%s</h1>%s%s</div></header>'
                 % (" has-photo" if has else "", media, esc(label("types", it["type"])), esc(v["name"]), esc(it["title"]), time_html(it), tags_html(it)))
-        main = ('<article><div class="layout-detail"><div><p class="lede">%s</p><p class="btn-row"><button class="btn" type="button" data-save="%s" data-title="%s" aria-pressed="false" hidden>Save</button>'
+        main = ('<article><div class="layout-detail"><div><p class="lede">%s</p><p class="btn-row"><button class="btn" type="button" data-save="%s" data-title="%s" %s aria-pressed="false" hidden>Save</button>'
                 '<button class="btn btn-2" type="button" %s hidden>%s Add to calendar</button><button class="btn btn-2" type="button" data-share="%s" hidden>%s Share</button>'
                 '<a class="btn btn-2" href="../my-programme.html">Open My Programme</a></p><h2>Who is on</h2><ul class="plain">%s</ul></div>'
                 '<aside aria-labelledby="facts"><h2 id="facts">Facts</h2><dl class="facts"><dt>Day</dt><dd>%s</dd><dt>Where</dt><dd><a href="../venues/%s.html">%s</a>%s</dd><dt>Type</dt><dd>%s</dd>'
                 '<dt>Level</dt><dd>%s<br><small>%s</small></dd><dt>Role focus</dt><dd>%s</dd><dt>Style</dt><dd>%s</dd><dt>Places</dt><dd>%s</dd></dl>%s</aside></div></article>') % (
-            esc(it["description"]), it["id"], esc(it["title"]), ics_attrs(it, v), icon("calendar"), esc(it["title"]), icon("share"), perf, esc(date_long(it["dayId"])), v["slug"], esc(v["name"]), address_html(v),
+            esc(it["description"]), it["id"], esc(it["title"]), time_attrs(it), ics_attrs(it, v), icon("calendar"), esc(it["title"]), icon("share"), perf, esc(date_long(it["dayId"])), v["slug"], esc(v["name"]), address_html(v),
             esc(label("types", it["type"])), esc(lvl["label"]), esc(lvl["description"]), esc(label("roleFocus", it["roleFocus"])), esc(label("styles", it["style"])),
             esc(it["capacity"]) if it["capacity"] else "Open, no booking needed", more)
         body = hero + band(main)
@@ -851,6 +858,9 @@ def build_files():
             "", "## Facts", "- Name: %s, %s" % (SITE, F["editionLabel"]), "- Dates: %s to %s" % (F["startDate"], F["endDate"]), "- Location: %s, %s" % (F["city"], F["country"]),
             "- Styles: " + ", ".join(F["genres"]), "- Contact: %s" % F["contact"]["email"], "", "## Notes", "- Every session, performer and venue has its own page with structured data (JSON-LD).", "- Accounts, saved sessions and ticket orders are a browser-only demo, not real accounts or payments.", ""]
     (WEB / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
+    # id -> [start, end, title] for the clash check on pages that do not load data.js (generated, never edited by hand)
+    times = {i["id"]: [i["start"], i["end"], i["title"]] for i in ITEMS}
+    (WEB / "js" / "times.js").write_text("/* Generated by scripts/build-site.py from data.json. Do not edit. */\nwindow.SESSION_TIMES=%s;\n" % json.dumps(times, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def main():

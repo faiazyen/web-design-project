@@ -169,12 +169,12 @@ function build() {
     const hd = (t) => ({ text: t, options: { bold: true, color: C.white, fill: { color: C.sea }, fontFace: BF, fontSize: 12 } });
     const rows = [
       [hd("Check"), hd("How"), hd("Result")],
-      ["Scenarios and functions", "Playwright script in WebKit (the Safari engine) and Chromium, at 375 and 1280 px", "XX steps passed, XX failed"],
+      ["Scenarios and functions", "Playwright script in WebKit (the Safari engine) and Chromium, at 375 and 1280 px", "124 steps passed, 0 failed (http and file://)"],
       ["HTML validity", "W3C Nu validator on every page", "143 documents, 0 errors, 0 warnings"],
-      ["Accessibility rules", "axe-core on every page, Day and Night, and on the interactive states", "XX violations in XX scans"],
-      ["Layout and targets", "Page audit script: 142 pages at 320, 375, 768 and 1280 px", "XX problems"],
-      ["Speed", "Lighthouse, phone and desktop", "Performance XX, other categories XX"],
-      ["Firefox, screen reader, real phones", "By hand (Playwright's Firefox does not start on this Mac)", "XX"],
+      ["Accessibility rules", "axe-core on every page, Day and Night, and on the interactive states", "0 violations in 449 scans"],
+      ["Layout and targets", "Page audit script: 142 pages at 320, 375, 768 and 1280 px", "0 problems"],
+      ["Speed", "Lighthouse, phone and desktop", "Performance 89 to 100, other categories 100 to 100"],
+      ["Firefox, screen reader, real phones", "By hand (Playwright's Firefox does not start on this Mac)", "Planned, not done yet"],
     ];
     s.addTable(rows, { x: 0.45, y: 1.05, w: 9.1, colW: [2.3, 4.1, 2.7], fontFace: BF, fontSize: 12, color: C.text, valign: "middle",
       border: { type: "solid", color: "D9C9AF", pt: 0.75 }, fill: { color: C.white }, rowH: [0.38, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], margin: [0.04, 0.1, 0.04, 0.1] });
@@ -188,25 +188,25 @@ function build() {
     const items = [
       ["Simulated login", "No real accounts. Name and email stay in the browser, and no password is stored."],
       ["Simulated checkout", "No payment and no card fields. Orders stay in the browser. Tickets say they are not valid for entry."],
-      ["AI-made images", "Photos and drawings are AI-generated, with fictional people. Used as delivered after a check. A missing photo shows an illustration."],
+      ["AI-made images", "The 25 photographs and the drawings are AI-generated, with fictional people. Only the 8 headliners show clear faces. Checked at page size, not at 100 % zoom."],
       ["Schematic map", "Not to scale, not a real map service. The walking times come from the venue coordinates."],
       ["English only, no backend", "No Spanish version. Nothing is stored on a server, so nothing syncs between devices."],
       ["Hand-tested only", "Firefox, screen readers and real phones are checked by hand, not by script. Real users have not tested it."],
     ];
     items.forEach((it, i) => card(s, 0.45 + (i % 3) * 3.05, 1.1 + Math.floor(i / 3) * 1.85, 2.95, 1.75, it[0], it[1], { fs: 13, headColor: C.sea }));
     s.addText("Found something else? Please tell us how severe you think it is and how you found it.", { x: 0.45, y: 4.82, w: 9.1, h: 0.34, fontFace: BF, fontSize: 14, bold: true, color: C.coral, margin: 0 });
-    s.addNotes("Sebastian, about 40 seconds. We want you to know the limits before you start. The login and the ticket checkout are simulations: nothing is stored on a server, there is no payment, and the tickets are marked as demo tickets. All images are AI-generated and show fictional people; we use them as delivered, after checking them. The map is schematic. The site is in English only. Firefox, screen readers and real phones are checked by hand, not by script, and no real users have tested it yet. If you find something else, please tell us how severe you think it is and how you found it.");
+    s.addNotes("Sebastian, about 40 seconds. We want you to know the limits before you start. The login and the ticket checkout are simulations: nothing is stored on a server, there is no payment, and the tickets are marked as demo tickets. All images are AI-generated and show fictional people; we checked them at page size. The map is schematic. The site is in English only. Firefox, screen readers and real phones are checked by hand, not by script, and no real users have tested it yet. If you find something else, please tell us how severe you think it is and how you found it.");
   }
 
   // 6. AI and verification
   {
     const s = base(true, "How we used AI and checked it", "Sebastian");
-    const st = [["25", "image prompts for Google Flow; the team generates and checks the images"], ["129", "texts rewritten (64 bios, 65 sessions) and checked by script"], ["XX", "problems found by testing and fixed"]];
+    const st = [["25", "image prompts for Google Flow; the team generates and checks the images"], ["129", "texts rewritten (64 bios, 65 sessions) and checked by script"], ["54", "problems found by tests and review passes, and fixed (4 minor ones open)"]];
     st.forEach((x, i) => stat(s, 0.45 + i * 3.05, 1.05, 2.95, 1.25, x[0], x[1], true));
     const blocks = [
       ["What AI did", "Wrote the page generator, styles, scripts, content, prompt pack and check scripts. Drafted the documents."],
       ["What we decided", "The look, the people-in-photos rule, the extras to build, what to test and what to fix."],
-      ["How we checked", "Scripts over every page, two browser engines, the W3C validator, axe-core, and hand tests on real devices."],
+      ["How we checked", "Scripts over every page, two browser engines, the W3C validator, axe-core, a visual review and a text review. Hand tests on real devices are planned."],
       ["Limits", "AI text is formulaic in places. AI images can have flaws. Not tested with real users."],
     ];
     blocks.forEach((b, i) => {
@@ -215,7 +215,7 @@ function build() {
       s.addText(b[1], { x, y: y + 0.32, w: 4.4, h: 0.8, fontFace: BF, fontSize: 13, color: C.cream2, margin: 0, valign: "top" });
     });
     s.addText(link(C.cream2), { x: 0.45, y: 4.9, w: 9, h: 0.3, fontFace: BF, fontSize: 12, margin: 0 });
-    s.addNotes("Sebastian, about 45 seconds. How we used AI and how we checked it. AI wrote the page generator, the styles, the scripts, the new texts, the prompts for the images, and the check scripts. We decided the look, the rule that only the eight headliners get a face in their photo, which extras to build, and what to fix. We did not trust the output: we run scripts over every page, test in two browser engines, use the W3C validator and axe-core, and check by hand on real devices. AI text can be formulaic and AI images can have flaws, and no real users have tested it. The full list is in the progress file.");
+    s.addNotes("Sebastian, about 45 seconds. How we used AI and how we checked it. AI wrote the page generator, the styles, the scripts, the new texts, the prompts for the images, and the check scripts. We decided the look, the rule that only the eight headliners get a face in their photo, which extras to build, and what to fix. We did not trust the output: we found 54 problems that way and fixed them; we run scripts over every page, test in two browser engines, use the W3C validator and axe-core, and the team will check by hand on real devices. AI text can be formulaic and AI images can have flaws, and no real users have tested it. The full list is in the progress file.");
   }
 
   return pptx.writeFile({ fileName: OUT }).then(() => console.log("written " + OUT));
