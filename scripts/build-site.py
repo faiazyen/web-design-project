@@ -213,7 +213,7 @@ def page(rel, title, description, body, current="", crumbs=None, ld=None, script
     if crumbs and len(crumbs) > 1:
         ld_all.append(breadcrumb_ld(crumbs, rel))
     scripts_html = ('<script src="%sjs/data.js"></script>' % pfx if data_js else "") + '<script src="%sjs/site.js"></script>' % pfx + "".join('<script src="%sjs/%s"></script>' % (pfx, s) for s in scripts)
-    cta = ('<a class="sticky-cta btn" href="%stickets.html">%s Tickets</a>' % (pfx, icon("ticket"))) if sticky else ""
+    cta = ('<aside class="sticky-wrap" aria-label="Tickets shortcut"><a class="sticky-cta btn" href="%stickets.html">%s Tickets</a></aside>' % (pfx, icon("ticket"))) if sticky else ""
     doc = ('<!doctype html>\n<html lang="en" class="no-js" data-theme="day" data-root="%s">\n<head>\n<meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
            '<title>%s</title>\n<meta name="description" content="%s">\n%s\n'
@@ -221,11 +221,11 @@ def page(rel, title, description, body, current="", crumbs=None, ld=None, script
            '<meta property="og:description" content="%s">%s<meta property="og:image" content="%s">'
            '<meta property="og:image:alt" content="Dancers on the sand at sunset with the festival name"><meta property="og:locale" content="en_GB">\n'
            '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FFF7EC">\n'
-           '<link rel="icon" href="%simages/logo.svg" type="image/svg+xml"><link rel="icon" href="%simages/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="%simages/apple-touch-icon.png"><link rel="manifest" href="%smanifest.webmanifest">\n<link rel="stylesheet" href="%scss/style.css">\n%s\n'
+           '<link rel="icon" href="%simages/logo.svg" type="image/svg+xml"><link rel="icon" href="%simages/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="%simages/apple-touch-icon.png">\n<link rel="stylesheet" href="%scss/style.css">\n%s\n'
            '<script>(function(){var d=document.documentElement;d.className="js";try{var t=localStorage.getItem("atardecer.theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){t="night"}if(t==="night"||t==="day"){d.setAttribute("data-theme",t)}}catch(e){}})();</script>\n'
            '%s\n</head>\n<body>\n%s\n%s\n%s<main id="main" tabindex="-1"%s>\n%s\n</main>\n%s\n%s\n%s\n</body>\n</html>\n') % (
         pfx, esc(full_title), esc(clip(description)), ('<link rel="canonical" href="%s">' % esc(abs_url(rel if rel != "index.html" else ""))) if canon else "", esc(SITE), og_type, esc(full_title), esc(clip(description)),
-        ('<meta property="og:url" content="%s">' % esc(abs_url(rel if rel != "index.html" else ""))) if canon else "", esc(abs_url("images/social-card.png")), pfx, pfx, pfx, pfx, pfx, head_extra,
+        ('<meta property="og:url" content="%s">' % esc(abs_url(rel if rel != "index.html" else ""))) if canon else "", esc(abs_url("images/social-card.png")), pfx, pfx, pfx, pfx, head_extra,
         "\n".join(jsonld(x) for x in ld_all), SPRITE, header(pfx, current), crumbs_html(crumbs, pfx), " data-dynamic" if dynamic else "", body, footer(pfx), cta, scripts_html)
     path = Path(out) if out else WEB / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -307,7 +307,7 @@ def address_html(v):
 
 
 def hero_svg():
-    return ('<svg class="hero-art" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
+    return ('<svg class="hero-art" viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">'
             '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-1)"/><stop offset="0.6" style="stop-color:var(--sky-2)"/>'
             '<stop offset="1" style="stop-color:var(--sky-3)"/></linearGradient><radialGradient id="sun" cx="0.4" cy="0.4" r="0.7"><stop offset="0" style="stop-color:var(--sun-core)"/>'
             '<stop offset="1" style="stop-color:var(--sun)"/></radialGradient></defs>'
@@ -447,7 +447,7 @@ def build_home():
     day_media = tile_media("g-workshop-circle", "(min-width: 900px) 45vw, 92vw")
     night_media = tile_media("g-club-crowd", "(min-width: 900px) 45vw, 92vw")
     body += band('<h2 id="moods">Pick your mood</h2><div class="mood-grid">'
-                 '<article class="mood mood-day">%s<div class="tile-scrim"></div><div class="mood-copy"><h3>%s Sea by day</h3><p>Workshops by level on the sand and in the pavilion, and the daily sunset social. Sessions that start before 20:00.</p>'
+                 '<article class="mood mood-day">%s<div class="tile-scrim"></div><div class="mood-copy"><h3>%s Sea by day</h3><p>Workshops by level on the sand and in the pavilion, and the sunset socials on Saturday and Sunday. Sessions that start before 20:00.</p>'
                  '<p><a class="btn btn-ghost" href="programme.html?daypart=day">Show day sessions</a></p></div></article>'
                  '<article class="mood mood-night">%s<div class="tile-scrim"></div><div class="mood-copy"><h3>%s Club by night</h3><p>Shows, DJs and live bands, late into the morning. Sessions that start at 20:00 or later.</p>'
                  '<p><a class="btn btn-ghost" href="programme.html?daypart=night">Show night sessions</a></p></div></article></div>' % (day_media, icon("sun"), night_media, icon("moon")), "", "moods")

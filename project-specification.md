@@ -253,6 +253,13 @@ Team size is three (confirmed by the team on 2026-10-19; the course has not assi
 
 Slides 1 and 2 of the Seminar 4 deck are presented by Faiaz.
 
+### Seminar 5 (2026-12)
+| Person | Part | Status |
+|---|---|---|
+| Faiaz Hossain Mazumder Yen (A) | Build with Claude Code (new look, timetable, checkout, content, checks), image generation in Google Flow (heroes and venues), `progress-04.md`, deck, submission | In progress |
+| Oscar Muz (B) | Portraits of the 8 featured artists in Google Flow, reads a sample of bios and sessions, tests on a real iPhone and an Android phone | To do |
+| Sebastian Betancur (C) | Gallery and Roots images in Google Flow, VoiceOver and keyboard-only run, hand check in Firefox and Safari, submission upload | To do |
+
 ### Oscar's part (B)
 - **Checked:** Oscar read the spec sections 1 to 6 (identity, purpose, target groups, sitemap, interactive functions, scenarios), checked the scenarios against the data files, looked through `data.json`, and checked slides 2 and 3, which he presents.
 - **Found and decided:**
@@ -283,6 +290,7 @@ Slides 1 and 2 of the Seminar 4 deck are presented by Faiaz.
 - **Changed:** the spec structure was rewritten from a free-form draft to the sections the course requires (identity, purpose, target groups, information architecture, scenarios), plus interactive functions and the data model. Detail URLs changed from `?id=` to `?slug=`. Timezone: the brief's schema prompt says Europe/Prague, which is for a Czech festival. Our festival is in Valencia, so we use Europe/Madrid. In June both are UTC+02:00.
 - **Changed after the Seminar 2 feedback (2026-11-03):** the teacher pointed out that My Programme uses `localStorage` but the IA has no login step. We added a simulated sign-up and login flow: one page (Log in / Sign up, 13 pages in total), a header status, a new function 8, an updated Scenario 1 and a new Scenario 6. The teacher also said browser storage can keep the programme in a client-only prototype, so the storage stays. The data files did not change.
 - **Changed in Seminar 4 (2026-11-17), with reasons (full table in `documentation.md`):** (1) detail pages are one static file per session, performer and venue (142 pages) instead of three templates with `?slug=`, so that search engines, AI tools and HTML validators read the content without JavaScript (SEO and AEO requirement of the course); (2) the practical pages stay one page with five sections, now with anchors; (3) `image` paths in `data.json` now point to the AI-generated vector images in `web/images/`; (4) a Day/Night switch was added to the header. Sitemap (13 page types), entities, functions 1–4 and the scenarios are unchanged.
+- **Changed in Seminar 5 (2026-12), with reasons (full table in `documentation.md`):** the Seminar 4 feedback was "between mid and high fidelity, still a prototype, needs further work to feel real". (1) Photographs made in Google Flow replace the flat illustrations for the heroes, venues, 8 featured artists, a gallery and the Roots page (fictional AI faces only for the 8 featured artists, labelled AI); (2) the Programme gets a Timetable view (a second view of function 1); (3) new function 9, a simulated ticket checkout, and function 10, small site features (countdown, demo newsletter, sticky Tickets button, per-session calendar and share); (4) Search now covers Roots and the FAQ as function 2 always said; (5) the texts of all 64 bios and 65 sessions were rewritten, the FAQ grew to 12 questions and the Roots timeline to 8 entries; (6) Fraunces was refined (soft and wonky forms, italic). The sitemap (13 page types), the entities and the key scenarios 1 to 3 are unchanged; the data model only gained `story`, `weather`, `privacy`, `hero`, `gallery` and instrument images.
 - **Accepted:** the data schema (approved by Faiaz, with 3 venues and the 64-performer mix). The spec text was checked by Sebastian (C) by hand. Oscar (B) checked it too.
 
 ### How we checked

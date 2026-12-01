@@ -43,7 +43,7 @@
     if (crumb) crumb.textContent = "Search results for \u201c" + q + "\u201d";
 
     var total = sessions.length + people.length + venues.length + rootsHits.length + faqHits.length;
-    var html = '<p class="count" role="status">' + total + (total === 1 ? " result" : " results") + ' for "' + Site.esc(q) + '"</p>';
+    var html = '<p class="count" role="status">' + total + (total === 1 ? " result" : " results") + ' for \u201c' + Site.esc(q) + '\u201d</p>';
     if (!total) html += '<div class="empty"><p><strong>No results.</strong></p><p>Check the spelling, try one word, or browse the <a href="programme.html">programme</a> or the <a href="performers.html">performers</a>.</p></div>';
     if (people.length) {
       html += "<h2>Performers (" + people.length + ")</h2>" + '<ul class="grid grid-3 plain">' + people.map(function (p) {

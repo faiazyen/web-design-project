@@ -1,0 +1,350 @@
+{
+ "base": "file:///Users/faiazyen/Documents/web%20design%20project/web/",
+ "date": "2026-12-01T04:15:38.466Z",
+ "results": [
+  {
+   "tag": "chromium/phone",
+   "step": "Home loads with headline, countdown and nav",
+   "ok": true,
+   "ms": 80
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Scenario 1: filter, save, sign up, return, save second, My Programme with no clashes",
+   "ok": true,
+   "ms": 1212
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Scenario 2: Friday night socials at the club, 22:00 session, DJ page",
+   "ok": true,
+   "ms": 454
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Scenario 6: logged out, My Programme asks to log in, log in, saved sessions are back",
+   "ok": true,
+   "ms": 626
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Scenario 4 and 5: access facts, conduct and contact, prices, stay and travel",
+   "ok": true,
+   "ms": 106
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Scenario 3: search by name, open the instructor, sessions with Save",
+   "ok": true,
+   "ms": 434
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Search also finds Roots and FAQ",
+   "ok": true,
+   "ms": 79
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Level quiz applies the workshop filters",
+   "ok": true,
+   "ms": 412
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Venue map: pick a venue and a day",
+   "ok": true,
+   "ms": 74
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Ticket checkout: validation, order, tickets, My Programme",
+   "ok": true,
+   "ms": 139
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Day/Night switch keeps its choice after reload",
+   "ok": true,
+   "ms": 134
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Newsletter demo sign-up",
+   "ok": true,
+   "ms": 2019
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "Phone menu opens and closes with Escape",
+   "ok": true,
+   "ms": 66
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "No horizontal scroll on the home and programme pages",
+   "ok": true,
+   "ms": 84
+  },
+  {
+   "tag": "chromium/phone",
+   "step": "No errors in the console or network",
+   "ok": true
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Home loads with headline, countdown and nav",
+   "ok": true,
+   "ms": 50
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Scenario 1: filter, save, sign up, return, save second, My Programme with no clashes",
+   "ok": true,
+   "ms": 799
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Scenario 2: Friday night socials at the club, 22:00 session, DJ page",
+   "ok": true,
+   "ms": 1208
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Scenario 6: logged out, My Programme asks to log in, log in, saved sessions are back",
+   "ok": true,
+   "ms": 741
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Scenario 4 and 5: access facts, conduct and contact, prices, stay and travel",
+   "ok": true,
+   "ms": 151
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Scenario 3: search by name, open the instructor, sessions with Save",
+   "ok": true,
+   "ms": 424
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Search also finds Roots and FAQ",
+   "ok": true,
+   "ms": 110
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Level quiz applies the workshop filters",
+   "ok": true,
+   "ms": 226
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Venue map: pick a venue and a day",
+   "ok": true,
+   "ms": 89
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Ticket checkout: validation, order, tickets, My Programme",
+   "ok": true,
+   "ms": 190
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Day/Night switch keeps its choice after reload",
+   "ok": true,
+   "ms": 117
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Newsletter demo sign-up",
+   "ok": true,
+   "ms": 89
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "Timetable view with filters",
+   "ok": true,
+   "ms": 121
+  },
+  {
+   "tag": "chromium/desktop",
+   "step": "No errors in the console or network",
+   "ok": true
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Home loads with headline, countdown and nav",
+   "ok": true,
+   "ms": 230
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Scenario 1: filter, save, sign up, return, save second, My Programme with no clashes",
+   "ok": true,
+   "ms": 358
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Scenario 2: Friday night socials at the club, 22:00 session, DJ page",
+   "ok": true,
+   "ms": 159
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Scenario 6: logged out, My Programme asks to log in, log in, saved sessions are back",
+   "ok": true,
+   "ms": 279
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Scenario 4 and 5: access facts, conduct and contact, prices, stay and travel",
+   "ok": true,
+   "ms": 100
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Scenario 3: search by name, open the instructor, sessions with Save",
+   "ok": true,
+   "ms": 161
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Search also finds Roots and FAQ",
+   "ok": true,
+   "ms": 79
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Level quiz applies the workshop filters",
+   "ok": true,
+   "ms": 407
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Venue map: pick a venue and a day",
+   "ok": true,
+   "ms": 86
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Ticket checkout: validation, order, tickets, My Programme",
+   "ok": true,
+   "ms": 168
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Day/Night switch keeps its choice after reload",
+   "ok": true,
+   "ms": 178
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Newsletter demo sign-up",
+   "ok": true,
+   "ms": 79
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "Phone menu opens and closes with Escape",
+   "ok": true,
+   "ms": 58
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "No horizontal scroll on the home and programme pages",
+   "ok": true,
+   "ms": 88
+  },
+  {
+   "tag": "webkit/phone",
+   "step": "No errors in the console or network",
+   "ok": true
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Home loads with headline, countdown and nav",
+   "ok": true,
+   "ms": 118
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Scenario 1: filter, save, sign up, return, save second, My Programme with no clashes",
+   "ok": true,
+   "ms": 298
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Scenario 2: Friday night socials at the club, 22:00 session, DJ page",
+   "ok": true,
+   "ms": 157
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Scenario 6: logged out, My Programme asks to log in, log in, saved sessions are back",
+   "ok": true,
+   "ms": 241
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Scenario 4 and 5: access facts, conduct and contact, prices, stay and travel",
+   "ok": true,
+   "ms": 88
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Scenario 3: search by name, open the instructor, sessions with Save",
+   "ok": true,
+   "ms": 124
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Search also finds Roots and FAQ",
+   "ok": true,
+   "ms": 91
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Level quiz applies the workshop filters",
+   "ok": true,
+   "ms": 169
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Venue map: pick a venue and a day",
+   "ok": true,
+   "ms": 83
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Ticket checkout: validation, order, tickets, My Programme",
+   "ok": true,
+   "ms": 159
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Day/Night switch keeps its choice after reload",
+   "ok": true,
+   "ms": 136
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Newsletter demo sign-up",
+   "ok": true,
+   "ms": 90
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "Timetable view with filters",
+   "ok": true,
+   "ms": 107
+  },
+  {
+   "tag": "webkit/desktop",
+   "step": "No errors in the console or network",
+   "ok": true
+  }
+ ]
+}

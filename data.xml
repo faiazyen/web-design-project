@@ -14,7 +14,7 @@
     <country>Spain</country>
     <countryCode>ES</countryCode>
     <tagline>Sea by day, club by night.</tagline>
-    <description>Three days of bachata in Valencia. Workshops on the sand and in a seaside pavilion by day, socials with DJs, live acts and shows in a club by night. Beginners are welcome, and the Dominican roots of the dance are part of the programme.</description>
+    <description>Three days of bachata in Valencia. Workshops on the sand and in a seaside pavilion by day, socials with DJs, live acts and shows on the beach and in a club by night. Beginners are welcome, and the Dominican roots of the dance are part of the programme.</description>
     <themes>
       <theme>the sea</theme>
       <theme>roots of bachata dominicana</theme>
@@ -53,7 +53,7 @@
         <includes>
           <include>All socials</include>
           <include>All shows</include>
-          <include>Entry to the Arena Stage, the pavilion practicas and Marea Club</include>
+          <include>Entry to the Arena Stage, the pavilion prácticas and Marea Club</include>
         </includes>
         <notes>No workshops. Good for dancers who live in the city.</notes>
       </ticket>
@@ -94,7 +94,7 @@
         <type>hostel</type>
         <distanceToVenuesKm>0.6</distanceToVenuesKm>
         <priceFromPerNight>38</priceFromPerNight>
-        <notes>Shared rooms from 38 EUR per bed. A ten-minute walk to the Arena Stage.</notes>
+        <notes>Shared rooms from €38 per bed. About an eight-minute walk to the Arena Stage.</notes>
       </place>
       <place>
         <id>acc-003</id>
@@ -138,7 +138,7 @@
         <id>trav-003</id>
         <mode>local</mode>
         <title>Between venues</title>
-        <text>All three venues are within a 15-minute walk of each other along the beachfront. The festival provides a signed walking route.</text>
+        <text>All three venues are within a five-minute walk of each other along the beachfront. The festival provides a signed walking route.</text>
       </option>
       <option>
         <id>trav-004</id>
@@ -176,13 +176,13 @@
         <id>faq-005</id>
         <topic>access</topic>
         <question>Are the venues step-free?</question>
-        <answer>Yes. All three venues have step-free access. See the Accessibility section of Practical info for details on each venue, including quiet rooms and accessible toilets.</answer>
+        <answer>Yes. All three venues have step-free access. See the Accessibility section of Practical info for details on each venue, including accessible toilets and the quiet rooms at the pavilion and the club.</answer>
       </entry>
       <entry>
         <id>faq-006</id>
         <topic>schedule</topic>
         <question>When do the night socials end?</question>
-        <answer>Friday and Saturday club socials run until 06:00 or earlier. The Sunday farewell night ends around 02:30. Check each set on the Programme page.</answer>
+        <answer>The club closes at 04:30 on Friday night, at 06:00 on Saturday night and around 02:30 on Sunday night. Check each set on the Programme page.</answer>
       </entry>
       <entry>
         <id>faq-007</id>
@@ -235,7 +235,7 @@
       <reportContact>info@atardecer.example</reportContact>
     </codeOfConduct>
     <accessibility>
-      <summary>All three venues have step-free entrances, accessible toilets and a quiet space. This website is built to WCAG 2.0 AA.</summary>
+      <summary>All three venues have step-free entrances and accessible toilets, and the pavilion and the club each have a quiet room. This website is built to WCAG 2.0 AA.</summary>
       <features>
         <feature>Step-free access to Arena Stage, Pabellón Brisa and Marea Club</feature>
         <feature>Accessible toilets at all venues</feature>
@@ -246,7 +246,7 @@
       </features>
     </accessibility>
     <sustainability>
-      <summary>The festival is held on a public beach. We keep the sea and the sand clean and cut waste where we can.</summary>
+      <summary>Part of the festival is held on a public beach. We keep the sea and the sand clean and cut waste where we can.</summary>
       <commitments>
         <commitment>Reusable cups at every bar, with a small deposit</commitment>
         <commitment>Free refill points for drinking water at all three venues</commitment>
@@ -310,7 +310,7 @@
         </instrument>
         <instrument>
           <name>Bass</name>
-          <text>Plays a simple repeating line under the guitars.</text>
+          <text>A bass guitar that plays a simple repeating line under the guitars.</text>
         </instrument>
       </instruments>
       <story>
@@ -331,7 +331,7 @@
       <title>Why Atardecer</title>
       <text>
         <item>Atardecer means sunset. It is the hour when the beach changes from work to play, and the hour this festival is built around: the sand floor fills, the sea turns gold and a DJ plays the first slow song.</item>
-        <item>By day you learn, on the sand and in a seaside pavilion, in workshops sorted by level and by the role you dance. By night the dance moves into a club where DJs, live bands and show teams keep the floor going until the morning.</item>
+        <item>By day you learn, on the sand and in a seaside pavilion, in workshops sorted by level and by the role you dance. By night the dance moves to the beach, the pavilion and above all a club, where DJs, live bands and show teams keep the floor going until the morning.</item>
         <item>This is a first edition, called Primera Ola, the first wave. It is small on purpose: three venues within a short walk, artists from more than twenty countries, and a code of conduct that is taken seriously.</item>
       </text>
       <points>
@@ -341,7 +341,7 @@
         </item>
         <item>
           <title>Dance until morning</title>
-          <text>Socials with DJs and live bands, with late sets in the club until 06:00.</text>
+          <text>Socials with DJs and live bands, with late sets in the club until 06:00 on Saturday night.</text>
         </item>
         <item>
           <title>Roots first</title>
@@ -508,7 +508,7 @@
       <name>Arena Stage</name>
       <kind>beach-stage</kind>
       <setting>outdoor</setting>
-      <description>A sand-floor stage on the beachfront. It hosts the daytime sand workshops, the sunset socials and the open-air shows. It is a two-minute walk from Pabellón Brisa and three minutes from Marea Club.</description>
+      <description>A sand-floor stage on the beachfront. It hosts the daytime sand workshops, the welcome and sunset socials, the beach night sets and the open-air shows. It is a two-minute walk from Pabellón Brisa and three minutes from Marea Club.</description>
       <address>
         <streetAddress>Passeig de la Ola 1</streetAddress>
         <postalCode>46011</postalCode>
@@ -541,7 +541,7 @@
       <name>Pabellón Brisa</name>
       <kind>pavilion</kind>
       <setting>indoor</setting>
-      <description>An air-conditioned seaside pavilion with a sprung wooden floor. It hosts most workshops, the evening practica socials and the pavilion showcases. Arena Stage is two minutes away on foot and Marea Club four.</description>
+      <description>An air-conditioned seaside pavilion with a sprung wooden floor. It hosts most workshops, the evening práctica socials and the pavilion showcases. Arena Stage is two minutes away on foot and Marea Club four.</description>
       <address>
         <streetAddress>Carrer del Salitre 14</streetAddress>
         <postalCode>46011</postalCode>
@@ -591,7 +591,7 @@
         <stepFree>true</stepFree>
         <accessibleToilets>true</accessibleToilets>
         <quietSpace>true</quietSpace>
-        <notes>A ramp at the side entrance replaces the three front steps. Ear protection is free at the bar. A chill room is open all night.</notes>
+        <notes>A ramp at the side entrance replaces the three front steps. Ear protection is free at the bar. A quiet room is open all night.</notes>
       </accessibility>
       <mapZone>zone-club</mapZone>
       <image>
@@ -707,7 +707,7 @@
       <styles>
         <style>sensual</style>
       </styles>
-      <bio>Katia Orlov and Leandro Pires teach in Lisbon, where they film every class and send each student a slow-motion clip afterwards. Their lessons are about weight changes, spins and smooth exits, the parts of a dance people only notice when they go wrong. At the festival they teach follower styling on the sand and share the advanced class on dips with Ilena and Dario.</bio>
+      <bio>Katia Orlov and Leandro Pires teach in Lisbon, where they film every class, with permission, and send each student a slow-motion clip afterwards. Their lessons are about weight changes, spins and smooth exits, the parts of a dance people only notice when they go wrong. At the festival they teach follower styling on the sand and share the advanced class on dips with Ilena and Dario.</bio>
       <featured>false</featured>
       <image>
         <src>images/avatars/instructor-b.svg</src>
@@ -930,7 +930,7 @@
         <style>moderna</style>
         <style>sensual</style>
       </styles>
-      <bio>Jimena Cruz teaches in Madrid and has taught the first class of the weekend at every festival she has joined. She focuses on first steps and confidence, and she is known for making complete beginners laugh in the first five minutes. Her beach basics class for followers is the place to start on Saturday morning.</bio>
+      <bio>Jimena Cruz teaches in Madrid and has taught the first-timers' class at every festival she has joined. She focuses on first steps and confidence, and she is known for making complete beginners laugh in the first five minutes. Her beach basics class for followers is a gentle way to start Saturday morning.</bio>
       <featured>false</featured>
       <image>
         <src>images/avatars/instructor-c.svg</src>
@@ -1006,7 +1006,7 @@
       <styles>
         <style>sensual</style>
       </styles>
-      <bio>Ayelén Sosa teaches in Córdoba, Argentina, and teaches followers to choose, not just react. She focuses on follow technique, balance and styling, and her classes are calm and precise. At the festival she gives the Saturday starter on body movement, open to leaders and followers.</bio>
+      <bio>Ayelén Sosa teaches in Córdoba, Argentina, and coaches followers to choose, not just react. She focuses on follow technique, balance and styling, and her classes are calm and precise. At the festival she gives the Saturday starter on body movement, open to leaders and followers.</bio>
       <featured>false</featured>
       <image>
         <src>images/avatars/instructor-a.svg</src>
@@ -1083,8 +1083,9 @@
       <styles>
         <style>moderna</style>
         <style>sensual</style>
+        <style>dominicana</style>
       </styles>
-      <bio>DJ Kiko Mar built his first playlist for his cousin's wedding in Valencia and has not stopped since. His sets move easily between smooth sensual bachata and roots bachata, always with a warm bass. He opens and closes the festival on the sand: the welcome social on Friday and the closing sunset social on Sunday.</bio>
+      <bio>DJ Kiko Mar built his first playlist for his cousin's wedding in Valencia and has not stopped since. His sets move easily between smooth sensual bachata and roots bachata, always with a warm bass. He opens the festival on the sand with the welcome social on Friday and plays the closing sunset social on Sunday.</bio>
       <featured>false</featured>
       <image>
         <src>images/avatars/dj-a.svg</src>
@@ -1104,7 +1105,7 @@
         <style>moderna</style>
         <style>salsa</style>
       </styles>
-      <bio>DJ Lorena Vela keeps a notebook of every song that cleared a floor, and she never plays one of them twice. Based in Madrid, she plays bachata moderna that slips into salsa, in relaxed sets where beginners are welcome. She plays the pavilion practica socials on Friday and Sunday evening.</bio>
+      <bio>DJ Lorena Vela keeps a notebook of every song that cleared a floor, and she never plays one of them twice. Based in Madrid, she plays bachata moderna that slips into salsa, in relaxed sets where beginners are welcome. She plays the pavilion práctica socials on Friday and Sunday evening.</bio>
       <featured>false</featured>
       <image>
         <src>images/avatars/dj-b.svg</src>
@@ -1122,6 +1123,7 @@
       <country>FR</country>
       <styles>
         <style>sensual</style>
+        <style>moderna</style>
       </styles>
       <bio>DJ Tarek Noor plays dark, slow bachata for late-night floors, and at home in Marseille he plays vinyl-only sets. He takes the main club floor on Friday night and plays a beach night set on the sand on Sunday.</bio>
       <featured>false</featured>
@@ -1143,7 +1145,7 @@
         <style>moderna</style>
         <style>dominicana</style>
       </styles>
-      <bio>DJ Ximena Flor from Guadalajara mixes classic and new bachata in the same set and always opens with a song from the 1990s. She plays the club after midnight on Friday and the farewell club night on Sunday.</bio>
+      <bio>DJ Ximena Flor from Guadalajara mixes classic and new bachata in the same set and always opens with a song from the 1990s. She plays the club after midnight on Friday night and the farewell club night on Sunday.</bio>
       <featured>false</featured>
       <image>
         <src>images/avatars/dj-a.svg</src>
@@ -1181,6 +1183,7 @@
       <country>NL</country>
       <styles>
         <style>moderna</style>
+        <style>sensual</style>
       </styles>
       <bio>DJ Anouk Bell from Rotterdam plays bright, upbeat bachata for big floors and plays beach festivals every summer. She plays the last set of the night in the club on Friday and the very last set of the festival on Sunday.</bio>
       <featured>false</featured>
@@ -1201,8 +1204,9 @@
       <styles>
         <style>sensual</style>
         <style>moderna</style>
+        <style>dominicana</style>
       </styles>
-      <bio>DJ Oriol Pons from Barcelona is known for long, slow build-ups. He plays the sunset social on the sand on Saturday, as the sun goes down and the floor fills.</bio>
+      <bio>DJ Oriol Pons from Barcelona is known for long, slow build-ups. He plays the sunset social on the sand on Saturday, as the evening light softens and the floor fills.</bio>
       <featured>false</featured>
       <image>
         <src>images/avatars/dj-a.svg</src>
@@ -1221,7 +1225,7 @@
       <styles>
         <style>dominicana</style>
       </styles>
-      <bio>DJ Soledad Rey from Santo Domingo collects old cassettes at record markets and plays the guitar-led bachata that was recorded on them, with the crackle left in. Her sets are a short course in the sound of traditional Dominican bachata. She plays the Saturday practica in the pavilion, the best place to hear where the dance comes from.</bio>
+      <bio>DJ Soledad Rey from Santo Domingo collects old cassettes at record markets and plays the guitar-led bachata that was recorded on them, with the crackle left in. Her sets are a short course in the sound of traditional Dominican bachata. She plays the Saturday práctica in the pavilion, the best place to hear where the dance comes from.</bio>
       <featured>true</featured>
       <image>
         <src>images/avatars/dj-b.svg</src>
@@ -1260,6 +1264,7 @@
       <styles>
         <style>moderna</style>
         <style>salsa</style>
+        <style>sensual</style>
       </styles>
       <bio>DJ Yasmina Cole from Manchester blends bachata and salsa live with two controllers and a loop pedal, so no two sets are the same. She plays the main club night on Saturday at 22:00, with the singer Tamara Quiroga.</bio>
       <featured>false</featured>
@@ -1281,7 +1286,7 @@
         <style>dominicana</style>
         <style>sensual</style>
       </styles>
-      <bio>DJ Hugo Tamarit is the Valencia DJ who knows every beach bar on the coast, and which one has the best sunset. He plays beach-ready roots bachata at golden hour and a warmer, more modern set once the club fills. He takes over Marea Club just after midnight on Saturday. Ask him for his favourite sunset spot and he will not need to think about the answer.</bio>
+      <bio>DJ Hugo Tamarit is the Valencia DJ who knows every beach bar on the coast, and which one has the best sunset. He plays beach-ready roots bachata at golden hour and a warmer, more modern set once the club fills. He takes over Marea Club just after midnight on Saturday night. Ask him for his favourite sunset spot and he will not need to think about the answer.</bio>
       <featured>true</featured>
       <image>
         <src>images/avatars/dj-b.svg</src>
@@ -1360,7 +1365,7 @@
       <styles>
         <style>dominicana</style>
       </styles>
-      <bio>Cuarteto Salitre is a four-piece from Santo Domingo with guitar, bongo, güira and bass. They play traditional bachata the way it sounded in the barrios: small, close and a little rough. The band is built around the guitar line, with the bongo and the güira keeping the dancers honest. They play live with the dance companies at the opening show on Friday evening, the first live music of the festival.</bio>
+      <bio>Cuarteto Salitre is a four-piece from Santo Domingo with guitar, bongo, güira and bass. They play traditional bachata the way it sounded in the barrios: small, close and a little rough. The band is built around the guitar line, with the bongo and the güira keeping the dancers honest. They play live with the dance companies at the opening show on Friday evening, the first band set of the festival.</bio>
       <featured>true</featured>
       <image>
         <src>images/avatars/music-a.svg</src>
@@ -1419,7 +1424,7 @@
         <style>moderna</style>
         <style>salsa</style>
       </styles>
-      <bio>Quinteto Cañaveral is a five-piece with a horn section from Cartagena that adds a Caribbean horn line to modern bachata. They play live at the sunset show on the Arena Stage on Saturday.</bio>
+      <bio>Quinteto Cañaveral is a five-piece with a horn section from Cartagena, Colombia, that adds a Caribbean horn line to modern bachata. They play live at the sunset show on the Arena Stage on Saturday.</bio>
       <featured>false</featured>
       <image>
         <src>images/avatars/music-a.svg</src>
@@ -1594,7 +1599,7 @@
         <style>sensual</style>
         <style>moderna</style>
       </styles>
-      <bio>Ola Brava Dance Company is an eight-dancer company from Valencia that builds stage pieces out of ordinary social dance moves: a turn from a Friday night, a hug from a slow song. They open the festival on the Arena Stage on Friday evening, with live music from Cuarteto Salitre. Their pieces are short, full of colour and made to be watched standing up with a drink in hand.</bio>
+      <bio>Ola Brava Dance Company is an eight-dancer company from Valencia that builds stage pieces out of ordinary social dance moves: a turn from a Friday night, a hug from a slow song. They open the festival's stage shows on the Arena Stage on Friday evening, with live music from Cuarteto Salitre. Their pieces are short, full of colour and made to be watched standing up with a drink in hand.</bio>
       <featured>true</featured>
       <image>
         <src>images/avatars/team-a.svg</src>
@@ -1671,7 +1676,7 @@
       <styles>
         <style>sensual</style>
       </styles>
-      <bio>Cuerpo &amp; Mar is a duo from Valencia that created a piece inspired by the Valencia coastline: slow like a tide, then suddenly fast. They appear at the midnight show at Marea Club on Friday.</bio>
+      <bio>Cuerpo &amp; Mar is a duo from Valencia that created a piece inspired by the local coastline: slow like a tide, then suddenly fast. They appear at the midnight show at Marea Club on Friday.</bio>
       <featured>false</featured>
       <image>
         <src>images/avatars/team-b.svg</src>
@@ -1806,7 +1811,7 @@
       <styles>
         <style>dominicana</style>
       </styles>
-      <bio>Casa Tambora is an ensemble of nine from San Cristóbal that dances to a live tambora and güira, so the dancers and the drummers share the stage. They share the late show on Saturday night with Fuego Lento Show Team.</bio>
+      <bio>Casa Tambora is an ensemble of nine dancers from San Cristóbal that dances to a live tambora and güira, so the dancers and the drummers share the stage. They share the late show on Saturday night with Fuego Lento Show Team.</bio>
       <featured>false</featured>
       <image>
         <src>images/avatars/team-c.svg</src>
@@ -2049,7 +2054,7 @@
       <performerIds>
         <performerId>perf-005</performerId>
       </performerIds>
-      <description>Add arm styling and soft body waves without losing your connection. For followers who already know the basic step well. Katia and Leandro film the class and send everyone a slow-motion clip afterwards.</description>
+      <description>Add arm styling and soft body waves without losing your connection. For followers who already know the basic step well. Katia and Leandro film the class only with everyone's permission and send a slow-motion clip afterwards.</description>
       <capacity>80</capacity>
       <tags>
         <tag>styling</tag>
@@ -2119,7 +2124,7 @@
         <performerId>perf-010</performerId>
         <performerId>perf-012</performerId>
       </performerIds>
-      <description>Use silence, breaks and slow tempos. Two teaching couples explore how to listen first and move second, and how to make a pause feel like part of the dance. For advanced dancers who are comfortable in a close embrace.</description>
+      <description>Use silence, breaks and slow tempos. Two teaching pairs explore how to listen first and move second, and how to make a pause feel like part of the dance. For advanced dancers who are comfortable in a close embrace.</description>
       <capacity>60</capacity>
       <tags>
         <tag>musicality</tag>
@@ -2142,7 +2147,7 @@
       <performerIds>
         <performerId>perf-014</performerId>
       </performerIds>
-      <description>A sunset class on the roots of the dance: the side step, the tap and the small hip movement of traditional bachata. Wilmer brings a güira so you learn the rhythm by ear before you count it. All levels, all shoes.</description>
+      <description>A class on the roots of the dance as the evening light softens: the side step, the tap and the small hip movement of traditional bachata. Wilmer brings a güira so you learn the rhythm by ear before you count it. All levels, all shoes.</description>
       <capacity>80</capacity>
       <tags>
         <tag>roots</tag>
@@ -2152,7 +2157,7 @@
     <programmeItem>
       <id>item-012</id>
       <slug>practica-social-dj-lorena-vela-fri</slug>
-      <title>Practica Social: DJ Lorena Vela</title>
+      <title>Práctica Social: DJ Lorena Vela</title>
       <type>social</type>
       <level>all-levels</level>
       <roleFocus>both</roleFocus>
@@ -2239,7 +2244,7 @@
         <performerId>perf-025</performerId>
         <performerId>perf-046</performerId>
       </performerIds>
-      <description>The main floor opens with DJ Tarek Noor's dark, slow bachata sensual, and Yeral Bonilla joins live with traditional lyrics over new rhythms. The club has two bars and a chill room if you need a break.</description>
+      <description>The main floor opens with DJ Tarek Noor's dark, slow bachata sensual, and Yeral Bonilla joins live with traditional lyrics over new rhythms. The club has two bars and a quiet room if you need a break.</description>
       <capacity nil="true" />
       <tags>
         <tag>social</tag>
@@ -2520,7 +2525,7 @@
       <performerIds>
         <performerId>perf-009</performerId>
       </performerIds>
-      <description>Combine the traditional side step with simple turns and practise the combination to a live-style rhythm. Nerea and Fidel bring their Havana timing, so expect a rumba warm-up first.</description>
+      <description>Combine the traditional side step with simple turns and practise the combination to a steady güira and bongo rhythm. Nerea and Fidel bring their Havana timing, so expect a rumba warm-up first.</description>
       <capacity>60</capacity>
       <tags>
         <tag>side-step</tag>
@@ -2613,7 +2618,7 @@
         <performerId>perf-002</performerId>
         <performerId>perf-005</performerId>
       </performerIds>
-      <description>Plan dips, support the weight and exit calmly. Two teaching couples work with experienced leaders who already dance close, and the class is slow on purpose: safe first, impressive later.</description>
+      <description>Plan dips, support the weight and exit calmly. Two teaching pairs work with experienced leaders who already dance close, and the class is slow on purpose: safe first, impressive later.</description>
       <capacity>60</capacity>
       <tags>
         <tag>dips</tag>
@@ -2637,7 +2642,7 @@
       <performerIds>
         <performerId>perf-029</performerId>
       </performerIds>
-      <description>Watch the sun go down to DJ Oriol Pons's long, slow build-ups on the sand: roots bachata dominicana, bare feet and a sea breeze. The best hour of the day to ask someone new to dance.</description>
+      <description>Settle into the evening with DJ Oriol Pons's long, slow build-ups on the sand: roots bachata dominicana, bare feet and a sea breeze. The best hour of the day to ask someone new to dance.</description>
       <capacity nil="true" />
       <tags>
         <tag>social</tag>
@@ -2670,7 +2675,7 @@
     <programmeItem>
       <id>item-034</id>
       <slug>practica-social-dj-soledad-rey-sat</slug>
-      <title>Practica Social: DJ Soledad Rey</title>
+      <title>Práctica Social: DJ Soledad Rey</title>
       <type>social</type>
       <level>all-levels</level>
       <roleFocus>both</roleFocus>
@@ -2708,7 +2713,7 @@
         <performerId>perf-056</performerId>
         <performerId>perf-040</performerId>
       </performerIds>
-      <description>Atlántico Show Team's tight, clean routines meet Marea Alta Dance Collective's contemporary bachata with live lighting, while Quinteto Cañaveral add a Caribbean horn line. Forty minutes as the sky turns navy.</description>
+      <description>Atlántico Show Team's tight, clean routines meet Marea Alta Dance Collective's contemporary bachata with live lighting, while Quinteto Cañaveral add a Caribbean horn line. Forty minutes in the warm evening light.</description>
       <capacity nil="true" />
       <tags>
         <tag>show</tag>
@@ -2991,7 +2996,7 @@
       <performerIds>
         <performerId>perf-001</performerId>
       </performerIds>
-      <description>A calm recap of the basic step and the side step before the last day of socials. Marisol and Tavo still count out loud, and by now you will join in.</description>
+      <description>A calm recap of the basic step and the side step before the last night of socials. Marisol and Tavo still count out loud, and by now you will join in.</description>
       <capacity>60</capacity>
       <tags>
         <tag>basics</tag>
@@ -3060,7 +3065,7 @@
       <performerIds>
         <performerId>perf-013</performerId>
       </performerIds>
-      <description>A fun all-levels salsa class on the beach, to a live-style rhythm. Ruth and Anselmo send the weekend off with a smile. Perfect before the Sunday sunset social.</description>
+      <description>A fun all-levels salsa class on the beach, to a clave-led rhythm. Ruth and Anselmo send the weekend off with a smile. Perfect before the Sunday sunset social.</description>
       <capacity>80</capacity>
       <tags>
         <tag>salsa</tag>
@@ -3130,7 +3135,7 @@
         <performerId>perf-009</performerId>
         <performerId>perf-014</performerId>
       </performerIds>
-      <description>Fast footwork combinations from traditional bachata, taught by two couples with the güira close at hand. Expect repetition and a lot of counting.</description>
+      <description>Fast footwork combinations from traditional bachata, taught by two pairs with the güira close at hand. Expect repetition and a lot of counting.</description>
       <capacity>60</capacity>
       <tags>
         <tag>footwork</tag>
@@ -3154,7 +3159,7 @@
         <performerId>perf-007</performerId>
         <performerId>perf-010</performerId>
       </performerIds>
-      <description>Clean isolations of the chest, ribs and hips for experienced followers, taught slowly by two couples who care more about control than speed.</description>
+      <description>Clean isolations of the chest, ribs and hips for experienced followers, taught slowly by two pairs who care more about control than speed.</description>
       <capacity>80</capacity>
       <tags>
         <tag>isolations</tag>
@@ -3201,7 +3206,7 @@
       <performerIds>
         <performerId>perf-023</performerId>
       </performerIds>
-      <description>The festival's last sunset on the sand. DJ Kiko Mar plays warm roots bachata dominicana as the sea turns gold, and everyone who danced this weekend is invited back for one more.</description>
+      <description>The festival's last evening on the sand. DJ Kiko Mar plays warm roots bachata dominicana as the light softens over the sea, and everyone who danced this weekend is invited back for one more.</description>
       <capacity nil="true" />
       <tags>
         <tag>social</tag>
@@ -3234,7 +3239,7 @@
     <programmeItem>
       <id>item-058</id>
       <slug>practica-social-dj-lorena-vela-sun</slug>
-      <title>Practica Social: DJ Lorena Vela</title>
+      <title>Práctica Social: DJ Lorena Vela</title>
       <type>social</type>
       <level>all-levels</level>
       <roleFocus>both</roleFocus>
@@ -3247,7 +3252,7 @@
       <performerIds>
         <performerId>perf-024</performerId>
       </performerIds>
-      <description>DJ Lorena Vela plays her last practica of the weekend: bachata moderna with a salsa crossover, an easy floor and nobody keeping score.</description>
+      <description>DJ Lorena Vela plays her last práctica of the weekend: bachata moderna with a salsa crossover, an easy floor and nobody keeping score.</description>
       <capacity nil="true" />
       <tags>
         <tag>social</tag>
@@ -3367,7 +3372,7 @@
         <performerId>perf-064</performerId>
         <performerId>perf-045</performerId>
       </performerIds>
-      <description>Tropic Nine bring Caribbean carnival energy to the last show of the festival, with Irene Valdés singing slow bachata with a jazz phrasing. Forty minutes in the club.</description>
+      <description>Tropic Nine bring Caribbean carnival energy to the last show of the festival, with Irene Valdés singing slow bachata with a jazz phrasing. Forty minutes to send the weekend off.</description>
       <capacity nil="true" />
       <tags>
         <tag>show</tag>

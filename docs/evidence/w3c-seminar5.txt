@@ -1,0 +1,10 @@
+W3C Nu HTML Checker (the official validator), run offline on our own computer.
+Tool: vnu.jar 26.11.28 (c15d66a)
+Date: 2026-12-01
+Files: every .html file in web/ and 404.html at the repository root
+Command: java -jar vnu.jar --skip-non-html web 404.html
+
+exit code: 0
+
+Result: 143 documents checked (142 in web/ and 404.html). 0 errors, 0 warnings. The validator prints nothing for a clean document.
+Check that the run is real: the same command on a test file with a missing alt attribute and a section without a heading reports both problems.

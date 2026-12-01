@@ -31,8 +31,8 @@ async function run() {
       const page = await ctx.newPage();
       const problems = [];
       page.on("pageerror", (e) => problems.push("page error: " + e.message));
-      page.on("console", (m) => { if (m.type() === "error") problems.push("console error: " + m.text().slice(0, 160)); });
-      page.on("requestfailed", (r) => problems.push("request failed: " + r.url().slice(-80)));
+      page.on("console", (m) => { if (m.type() === "error" && !/ERR_ABORTED|cancel/i.test(m.text())) problems.push("console error: " + m.text().slice(0, 160)); });
+      page.on("requestfailed", (r) => { const why = (r.failure() || {}).errorText || ""; if (!/ABORTED|cancel/i.test(why)) problems.push("request failed (" + why + "): " + r.url().slice(-80)); });   // a load stopped by our own navigation is not an error
       page.on("response", (r) => { if (r.status() >= 400) problems.push("HTTP " + r.status() + ": " + r.url().slice(-80)); });
       const tag = name + "/" + sizeName;
       const go = (p) => page.goto(BASE + p, { waitUntil: "load" });
@@ -86,6 +86,36 @@ async function run() {
         await page.waitForURL(/performers\//);
         expect(await page.locator(".session").count() === 2, "DJ should have 2 sessions");
         await shot("performer");
+      });
+
+      await step("Scenario 6: logged out, My Programme asks to log in, log in, saved sessions are back", async () => {
+        await go("my-programme.html");
+        if (sizeName === "phone") await page.click(".menu-btn");
+        await page.click("#logout");
+        await page.waitForURL(/index\.html/);
+        await go("my-programme.html");
+        await page.waitForSelector("#content .empty");
+        expect((await text("#content .empty")).includes("Log in to see your programme"), "login prompt missing");
+        await page.click("#content .empty a.btn");
+        await page.waitForURL(/login\.html/);
+        await page.fill("#li-email", "tester@example.com"); await page.fill("#li-pass", "demo-only");
+        await page.click("#login button[type=submit]");
+        await page.waitForURL(/my-programme\.html/);
+        await page.waitForSelector("#content .session");
+        expect(await page.locator("#content .session").count() === 2, "saved sessions not back");
+      });
+
+      await step("Scenario 4 and 5: access facts, conduct and contact, prices, stay and travel", async () => {
+        await go("practical.html#accessibility");
+        for (const id of ["travel", "accommodation", "accessibility", "faq", "code-of-conduct", "privacy"]) expect(await page.locator("#" + id).count() === 1, "section missing: " + id);
+        expect((await text("#accessibility")).includes("Step-free"), "no step-free fact");
+        expect(await page.locator("#faq details").count() >= 12, "FAQ has fewer than 12 questions");
+        expect((await page.locator("#faq").textContent()).includes("info@atardecer.example"), "contact address not in the FAQ");
+        expect(await page.locator("#accommodation tbody tr").count() === 5, "accommodation rows");
+        await go("venues/marea-club.html");
+        expect((await text("main")).includes("Step-free"), "venue page access facts");
+        await go("tickets.html");
+        expect(await page.locator(".pass").count() === 4, "four passes expected");
       });
 
       await step("Scenario 3: search by name, open the instructor, sessions with Save", async () => {

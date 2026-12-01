@@ -284,7 +284,15 @@
     }
   }
 
+  function addManifest() {   // the web app manifest is only fetched over http(s): a file:// page may not load it
+    if (!/^https?:$/.test(window.location.protocol)) return;
+    var l = document.createElement("link");
+    l.rel = "manifest"; l.href = root + "manifest.webmanifest";
+    document.head.appendChild(l);
+  }
+
   function init() {
+    addManifest();
     setupHeader();
     setupCountdown();
     setupSticky();
