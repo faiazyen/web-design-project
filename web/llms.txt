@@ -9,7 +9,7 @@ Fictional festival for a course project. 3 days (25-27 June 2027), 3 venues in V
 - [Performers](https://faiazyen.github.io/web-design-project/web/performers.html): instructors, DJs, bands, singers, show teams
 - [Venues](https://faiazyen.github.io/web-design-project/web/venues.html): Arena Stage, Pabellón Brisa, Marea Club, with access facts
 - [Tickets](https://faiazyen.github.io/web-design-project/web/tickets.html): four passes, Full Pass EUR 149
-- [Practical info](https://faiazyen.github.io/web-design-project/web/practical.html): travel, accommodation, accessibility, FAQ, code of conduct
+- [Practical info](https://faiazyen.github.io/web-design-project/web/practical.html): travel, accommodation, accessibility, FAQ, code of conduct, privacy
 - [Roots](https://faiazyen.github.io/web-design-project/web/roots.html): story of bachata dominicana
 
 ## Facts
@@ -21,4 +21,4 @@ Fictional festival for a course project. 3 days (25-27 June 2027), 3 venues in V
 
 ## Notes
 - Every session, performer and venue has its own page with structured data (JSON-LD).
-- Accounts and saved sessions are a browser-only demo, not real accounts.
+- Accounts, saved sessions and ticket orders are a browser-only demo, not real accounts or payments.

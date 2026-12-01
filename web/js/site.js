@@ -32,6 +32,7 @@
   function sGet(key, fallback) { try { var v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } }
   function sSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
   var K_USERS = "atardecer.users", K_SESSION = "atardecer.session", K_PROG = "atardecer.programme.", K_PENDING = "atardecer.pending", K_THEME = "atardecer.theme";
+  Site.sGet = sGet; Site.sSet = sSet;
   Site.storageOk = (function () { try { localStorage.setItem("atardecer.test", "1"); localStorage.removeItem("atardecer.test"); return true; } catch (e) { return false; } })();
 
   /* ------------------------------------------------------------ simulated account (no backend, the password is never stored) */
@@ -96,7 +97,7 @@
       var on = Site.isSaved(id);
       b.setAttribute("aria-pressed", String(on));
       b.setAttribute("aria-label", (on ? "Saved: " : "Save ") + title + (on ? ". Press to remove" : " to My Programme"));
-      b.textContent = on ? "Saved ✓" : "Save";
+      b.textContent = b.hasAttribute("data-compact") ? (on ? "✓" : "+") : (on ? "Saved ✓" : "Save");
     }
   }
   Site.refreshSaveButtons = refreshSaveButtons;
@@ -159,7 +160,7 @@
     var btn = document.querySelector(".menu-btn"), nav = document.getElementById("main-nav"), tools = document.getElementById("tools");
     if (btn && nav) {   // phones: search, login and the main menu fold behind one Menu button
       btn.hidden = false;
-      var setOpen = function (open) { nav.classList.toggle("open", open); if (tools) tools.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+      var setOpen = function (open) { nav.classList.toggle("open", open); if (tools) tools.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); document.body.classList.toggle("menu-open", open); };
       btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
@@ -194,8 +195,101 @@
     }
   }
 
+
+  /* ------------------------------------------------------------ calendar file (.ics), shared by My Programme and the session pages */
+  function icsStamp(iso) { return new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; }
+  function icsText(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+  Site.downloadIcs = function (filename, events) {
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Atardecer Bachata Festival//Website//EN", "CALSCALE:GREGORIAN"], now = icsStamp(new Date().toISOString());
+    events.forEach(function (e) {
+      lines.push("BEGIN:VEVENT", "UID:" + e.id + "@atardecer.example", "DTSTAMP:" + now,
+        e.allDay ? "DTSTART;VALUE=DATE:" + e.start : "DTSTART:" + icsStamp(e.start), e.allDay ? "DTEND;VALUE=DATE:" + e.end : "DTEND:" + icsStamp(e.end),
+        "SUMMARY:" + icsText(e.title), "LOCATION:" + icsText(e.location || ""), "DESCRIPTION:" + icsText(e.description || ""), "END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
+    a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+
+  /* ------------------------------------------------------------ small features on static pages */
+  function setupCountdown() {
+    var el = document.querySelector("[data-countdown]");
+    if (!el) return;
+    var start = Date.parse(el.getAttribute("data-countdown")), end = start + 3 * 86400000, now = Date.now(), text;
+    if (isNaN(start)) return;
+    if (now < start) {
+      var days = Math.ceil((start - now) / 86400000);
+      text = days === 1 ? "Starts tomorrow" : days + " days to go";
+    } else if (now < end) { text = "The festival is on now"; } else { return; }
+    el.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg> ' + Site.esc(text);
+    el.hidden = false;
+  }
+
+  function setupSticky() {   // on the home page the Tickets button appears only after the hero, which has its own
+    var cta = document.querySelector(".sticky-cta"), hero = document.querySelector(".hero");
+    if (!cta || !hero || !("IntersectionObserver" in window)) return;
+    cta.classList.add("is-hidden");
+    new IntersectionObserver(function (es) { cta.classList.toggle("is-hidden", es[0].isIntersecting); }, { threshold: 0.3 }).observe(hero);
+  }
+
+  function setupNewsletter() {
+    var form = document.getElementById("newsletter");
+    if (!form) return;
+    var input = document.getElementById("nl-email"), msg = document.getElementById("nl-msg");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+        input.setAttribute("aria-invalid", "true");
+        msg.textContent = v ? "Please enter an email like name@example.com." : "Please enter your email address.";
+        input.focus();
+        return;
+      }
+      input.removeAttribute("aria-invalid");
+      var list = sGet("atardecer.newsletter", []);
+      if (list.indexOf(v.toLowerCase()) === -1) list.push(v.toLowerCase());
+      var ok = sSet("atardecer.newsletter", list);
+      msg.textContent = ok ? "Thanks, you are on the list. This is a demonstration: the address stays in this browser." : "This browser blocks storage, so the address could not be kept.";
+      if (ok) input.value = "";
+    });
+  }
+
+  function setupSessionTools() {
+    var ics = document.querySelectorAll("[data-ics-title]");
+    for (var i = 0; i < ics.length; i++) {
+      ics[i].hidden = false;
+      ics[i].addEventListener("click", function () {
+        var b = this;
+        Site.downloadIcs("session-" + b.getAttribute("data-ics-id") + ".ics", [{ id: b.getAttribute("data-ics-id"), title: b.getAttribute("data-ics-title"), start: b.getAttribute("data-ics-start"),
+          end: b.getAttribute("data-ics-end"), location: b.getAttribute("data-ics-location"), description: b.getAttribute("data-ics-text") }]);
+        Site.toast("Calendar file downloaded");
+      });
+    }
+    var sh = document.querySelectorAll("[data-share]");
+    for (var j = 0; j < sh.length; j++) {
+      sh[j].hidden = false;
+      sh[j].addEventListener("click", function () {
+        var title = this.getAttribute("data-share"), url = window.location.href;
+        if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () { /* cancelled */ }); return; }
+        var done = false;
+        try {
+          var t = document.createElement("textarea");
+          t.value = url; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+          document.body.appendChild(t); t.select(); done = document.execCommand("copy"); t.remove();
+        } catch (e) { done = false; }
+        Site.toast(done ? "Link copied" : "Copy the address from the browser bar to share this page");
+      });
+    }
+  }
+
   function init() {
     setupHeader();
+    setupCountdown();
+    setupSticky();
+    setupNewsletter();
+    setupSessionTools();
     refreshSaveButtons();
     document.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-save]") : null;
