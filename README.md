@@ -40,6 +40,20 @@ Visual preview of the planned look: `prototype/visual-preview.html` (live: https
 
 `Seminar 4 Submission/` holds a copy of these (plus the verification record and screenshots), and `Seminar 4 Submission.zip` is the same folder zipped. Refresh with `sh scripts/make-submission-4.sh`.
 
+## Seminar 5 deliverables
+
+| File | What it is |
+|---|---|
+| `web/` | The review-ready website: 142 plain HTML pages plus `404.html`, with photographs, a timetable, a simulated ticket checkout and the other functions. Live: https://faiazyen.github.io/web-design-project/web/ . Offline: open `web/index.html` by double-click |
+| `project-specification.md` | The specification, sent with the site to the other team. It matches the site |
+| `progress-04.md` | Current status, known shortcomings, what we tested and how, use of AI and how we checked it, and how to review |
+| `presentation-seminar5.pptx` | The short presentation of the site in the state that is reviewed |
+| `documentation.md` | Running write-up: change table for the 15% rule (rows 9 to 17 are Seminar 5), cross-review, work process, use of AI |
+
+`Seminar 5 Submission/` holds a copy of `web/`, `project-specification.md`, `progress-04.md` and the presentation, and `Seminar 5 Submission.zip` is the same folder zipped. Refresh with `sh scripts/make-submission-5.sh`.
+
+Photographs are made in Google Flow from the prompts in `docs/flow-prompt-pack.md`. The big originals stay in `assets-src/flow/` (not in git). The credit and the prompt of every image are recorded in `docs/image-prompts.md`.
+
 ## Supporting files
 
 - `ai-log.md`: log of every AI-assisted step (what AI did, how it was checked, what was accepted, changed, rejected)
@@ -55,6 +69,21 @@ python3 scripts/build-data.py      # data.json -> web/js/data.js
 python3 scripts/json-to-xml.py     # data.json -> data.xml, and check they match
 python3 scripts/build-site.py      # data.json -> the 142 pages, sitemap.xml, robots.txt, llms.txt in web/
 python3 scripts/check-site.py      # offline check of the built site: links, tags, JSON-LD, contrast
+```
+
+Tools for images, fonts, icons and tests. They run on our own computers and need extra installs (Pillow, fonttools, Playwright, axe-core, Java for the W3C validator). None of them is part of the site:
+
+```bash
+python3 scripts/make-flow-pack.py        # docs/flow-prompt-pack.md and assets-src/flow/LOG.csv (the Google Flow prompts)
+python3 scripts/optimize-images.py       # assets-src/flow/*.png -> web/images/photos/*.webp, manifest, image fields in data.json (Pillow)
+python3 -I scripts/make-fonts.py <fraunces-normal.woff2> <fraunces-italic.woff2>   # cut the two Fraunces files (fonttools, brotli)
+sh scripts/make-icons.sh                 # favicon and app icons from web/images/logo.svg (headless Chrome)
+NODE_PATH=<node_modules> BASE=http://127.0.0.1:8765/web/ node scripts/e2e-scenarios.js   # key scenarios in WebKit, Chrome, Firefox (Playwright)
+NODE_PATH=<node_modules> BASE=http://127.0.0.1:8765/web/ node scripts/axe-all.js         # axe-core on every page, Day and Night, plus states
+NODE_PATH=<node_modules> BASE=http://127.0.0.1:8765/web/ node scripts/run-audit.js       # page audit of every page at 320, 375, 768 and 1280 px (runs scripts/audit-pages.js)
+python3 scripts/quality-gate.py          # the six project checks in one table: data, headings, alt and labels, no framework, overflow, JSON-LD
+sh scripts/run-lighthouse.sh http://127.0.0.1:8765/web/ docs/evidence/lighthouse-seminar5.md   # Lighthouse on 12 key pages (npx fetches it)
+sh scripts/make-submission-5.sh          # the Seminar 5 submission folder and zip
 ```
 
 The website itself (`web/`) is plain HTML, CSS and JavaScript, needs no build to run, and works from `file://`. `build-site.py` is only run on our own computers when `data.json` changes.

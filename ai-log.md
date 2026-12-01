@@ -500,3 +500,83 @@ Format per entry: **Prompt → What AI did → How I checked → Accepted / Reje
 - Modified (what and why): FAQ answers that said "Accessibility page" and "Code of conduct page" now say "section", because they are sections of Practical info.
 - Rejected (what and why): naming real bachata artists and dates in the Roots timeline (accuracy risk and the validator forbids real names); invented statistics.
 - Errors/limitations found: the bios are still fictional and follow a pattern (where they teach, what they teach, one personal detail); a human reader may spot it.
+
+## 2026-12-01 – Image pipeline for the Flow photographs – Claude Code
+- Tool/model: Claude Code (Sonnet 5.5), Pillow (WebP)
+- Prompt (short): turn the images we make in Google Flow into small web files and record them in the data.
+- What AI produced: `scripts/optimize-images.py`. It reads the originals from `assets-src/flow/` (not in git), crops each one to its ratio (16:9, 4:3, 3:4, 3:2 or 1:1; portraits keep the face area high), writes WebP files at several widths without enlarging, writes `web/images/photos/manifest.json` with a dominant colour, and updates the image objects in `data.json` (src, alt, credit, source, read from `assets-src/flow/LOG.csv`). `build-site.py` uses the photo when it exists and the illustration when it does not. `check-site.py` checks alt text, width and height, srcset and size budgets (230 KB for widths of 1600 and more, 130 KB for 1000 and more, 75 KB below).
+- How we verified it: the script was run on five synthetic test images of different sizes (2048 x 1152, 1365 x 768, 1200 x 1600, 1000 x 1000, 1800 x 1200) outside the repository. It wrote the right widths, skipped widths that would enlarge an image, and wrote the manifest. The offline check passed with no photos present.
+- Accepted: WebP only, one crop per image, the illustrations as the fallback.
+- Modified (what and why): none yet.
+- Rejected (what and why): AVIF files next to the WebP files. The plan names WebP only, which keeps the list of files and the checks short.
+- Errors/limitations found: not yet run on real Flow output. The data update step has not run on real images. A 16:9 original of 1365 px width gives no 1920 px file, so a full-width hero from such a file would be enlarged on big screens. [[FILL: first real run, date and result]]
+
+## 2026-12-01 – New visual layer and home page – Claude Code
+- Tool/model: Claude Code (Sonnet 5.5), the app's built-in browser, headless Chrome, Lighthouse
+- Prompt (short): make the site feel real (Seminar 4 feedback): a new home page and page headers that work with photographs and without them.
+- What AI produced: a rewrite of `scripts/build-site.py` and about 260 new lines in `web/css/style.css`. Home: full-width hero (photo by theme or the drawn scene, with a dark layer for the text), countdown, mood tiles, lineup poster in large type, portraits, three days at a glance, venue tiles, story, pass cards, plan cards, Roots teaser. Inner pages: a header with a photo or a warm gradient. A footer with four columns and a newsletter box, an inline icon sprite (external sprites do not load from `file://`), a short fade between pages (CSS only), new colour and size tokens.
+- How we verified it: screenshots of the home page on desktop and phone, in Day and Night, read by a person. The offline check passed (0 problems). Lighthouse on a local server, phone preset: home 100, 100, 100, 100 (largest paint 1.4 s), programme 99, tickets 100, venues 100. The page audit then found links only 26 px high on the home page, and they were fixed.
+- Accepted: the structure, the lineup poster and the dark layer over photos.
+- Modified (what and why): the hero text block was centred instead of left-aligned (fixed with a width rule); the Tickets button on phones now appears only after the hero, so it does not cover the text.
+- Rejected (what and why): the same card grid on every page. The plan named it as one reason the site still felt like a prototype, so the home page now mixes a poster, tiles, bands and columns.
+- Errors/limitations found: the contrast of the hero text over real photographs cannot be measured until the photographs exist. [[FILL: measured contrast of the hero text over the photo, Day and Night]]
+
+## 2026-12-01 – Timetable grid – Claude Code
+- Tool/model: Claude Code (Sonnet 5.5), the app's built-in browser, axe-core, Playwright
+- Prompt (short): add a timetable (venues across, time down) next to the programme list, with the same filters.
+- What AI produced: `timetable_html()` in `scripts/build-site.py` (one table per day, a cell per session), the List and Timetable switch and the filter handling in `web/js/programme.js` (cells that do not match are dimmed and made inert), and the CSS.
+- How we verified it: a count of the cells (must be 65), screenshots with the cells compared to their times, the Playwright step (65 cells, Saturday hidden when Friday is chosen) and axe-core on the timetable state.
+- Accepted: a real table (venues are columns, every cell carries its own start and end time as text), shown on screens of 900 px and more.
+- Modified (what and why): the first version used 30-minute rows, as the plan said. It lost two of the 65 sessions (63 cells instead of 65): many sets do not start or end on a half hour (for example the Saturday night sets at 00:10, 01:40 and 03:10), so their cells overlapped. It now uses 5-minute rows of 10 px, with the session content placed inside the cell so the rows do not grow, and the script stops if a time is not a multiple of 5 minutes or if sessions overlap. axe-core then found a colour contrast of 4.17:1 on timetable titles (link colour on a tinted cell). The titles now use the text colour with a coloured underline. Short cells hide the type label so the title fits.
+- Rejected (what and why): a grid made of positioned blocks without a table (worse for screen readers), and showing the timetable on phones (too narrow; the list stays the phone view).
+- Errors/limitations found: `programme.html` grew to about 175 KB because both views are in the HTML (the server compresses it). The first column with the times is drawn by CSS and hidden from screen readers; the times are in the cells.
+
+## 2026-12-01 – Simulated ticket checkout – Claude Code
+- Tool/model: Claude Code (Sonnet 5.5), the app's built-in browser, Playwright, axe-core
+- Prompt (short): let a visitor choose a pass and place a demo order, without any payment.
+- What AI produced: `web/js/tickets.js` and the markup in `build_tickets()`. One form: pass cards, number of passes (the Group Full Pass needs 4 or more), name, email, a box to confirm that this is a demonstration, a live summary. The confirmation shows an order number, demo tickets with a drawn pattern that cannot be scanned, a print button (print CSS), a calendar file for the three days, and a link back to My Programme. Orders are kept in `localStorage` under `atardecer.orders.<account or guest>`. My Programme lists them under My tickets. A saved order opens again with `?order=`. There are no card fields.
+- How we verified it: Playwright (WebKit and Chrome, phone and desktop): the group pass starts at 4, the consent error shows, an order gives 4 demo tickets, My Programme lists the order. A saved order reopens from its `?order=` link (checked in Chrome). axe-core on the order confirmation and on the checkout errors.
+- Accepted: a form on the existing Tickets page, no new page, no account needed.
+- Modified (what and why): the Tickets page jumped from the page header to the pass cards (h3) with no h2, so an h2 "Choose a pass" was added; the confirmation box was a 24 px checkbox, so the whole label is now the click area; the link parameter `pass` became `ticket` (a tool shortened the old name in its logs).
+- Rejected (what and why): any card, bank or address fields (even for a demonstration), and a real QR code (it would look like a valid ticket).
+- Errors/limitations found: an order placed while logged out is a guest order and does not show in My Programme. The tickets are not valid for anything and say so on the ticket itself.
+
+## 2026-12-01 – Small features: countdown, newsletter, Tickets button, 404, icons – Claude Code
+- Tool/model: Claude Code (Sonnet 5.5), headless Chrome, the app's built-in browser, Playwright
+- Prompt (short): add the small features that make the site behave like a live product.
+- What AI produced: a countdown on the home page ("206 days to go", worked out in the browser; hidden after the festival), a demo newsletter in the footer (the address stays in `localStorage`), a Tickets button on phones that appears after the hero (IntersectionObserver) and is hidden on wide screens, on Tickets and on Login, a per-session Add to calendar and Share (Web Share, otherwise copy the link), `404.html` at the repository root with absolute links (GitHub Pages serves it for any unknown address, no canonical, noindex), favicons and an app icon made from `web/images/logo.svg` by `scripts/make-icons.sh`, and `web/manifest.webmanifest`.
+- How we verified it: the countdown text on the home page was compared with the date arithmetic (206 days on 2026-12-01), the Playwright steps (newsletter message, phone menu, Day/Night choice kept after reload, no horizontal scroll) and the offline check (which now also reads `404.html`).
+- Accepted: all of these as small additions, none changes the sitemap.
+- Modified (what and why): the Tickets button first stayed on screen over the home page text on phones, so it now waits until the hero is out of view.
+- Rejected (what and why): social media links in the footer (the festival is fictional, so there are no accounts to link) and a service worker (not in the plan; the manifest gives the name, icons and colours only).
+- Errors/limitations found: the share card for social media is still the old illustration until the hero photograph exists. [[FILL: new share card made from the hero photo]] The 404 page works only on the GitHub Pages address, not from `file://`. Share and Add to calendar were not tried on real phones.
+
+## 2026-12-01 – Search covers Roots and FAQ – Claude Code
+- Tool/model: Claude Code (Sonnet 5.5), the app's built-in browser, Playwright
+- Prompt (short): make the search do what the specification says (sessions, performers, venues, Roots, FAQ).
+- What AI produced: an extension of `web/js/search.js`. It now builds results for the Roots story, timeline, instruments and listening guide and for the FAQ, shows them as their own groups, and writes the query into the heading and the breadcrumb ("Search results for ...").
+- How we verified it: a search for "guitar" gave 28 results with a Roots group of 9 (it gave 19 before); a Playwright step searches "requinto" (Roots) and "cloakroom" (FAQ) and checks the groups.
+- Accepted: the change, which brings the site in line with function 2 of the specification.
+- Modified (what and why): none.
+- Rejected (what and why): none recorded for this step.
+- Errors/limitations found: the gap was found only when the specification was compared with the site. During testing the browser kept serving the old script from its cache, so the first test looked as if nothing had changed. This was a test setup problem, not a site problem; the tests now use a server that sends no-store headers and a new address.
+
+## 2026-12-01 – Testing round: axe-core, W3C validator, Playwright – Claude Code
+- Tool/model: Claude Code (Sonnet 5.5), Playwright (Chrome and WebKit), axe-core, the W3C Nu validator (Java through Homebrew, `vnu-jar` from npm), all installed outside the repository
+- Prompt (short): test the review-ready version in real browser engines and with the official validators, and record what is found.
+- What AI produced: `scripts/e2e-scenarios.js` (three engines, two screen sizes; 12 shared steps, 1 or 2 more per size and a check for errors in the console and network), `scripts/axe-all.js` (axe-core on every page, in Day and Night, plus 8 interactive states) and the commands for the offline W3C validator on all 143 documents.
+- How we verified it: the scripts were run and their output read. In the first runs WebKit passed 25 of 25 steps and Chrome 24 of 25 (the script now has 29 checks per engine, so the final run replaces these counts). The first axe-core run (Chrome, 1280 px, Day only, 150 scans) found 1 problem: timetable title contrast of 4.17:1 (fixed). The W3C validator found 0 errors and 149 warnings "Section lacks heading" on the first run. It now reports 0 errors and 0 warnings after full-width bands without a heading became `div` elements.
+- Accepted: the WebKit engine as the stand-in for Safari, and the offline W3C validator as the HTML check (the online one limits repeated use).
+- Modified (what and why): the one Chrome failure was a connection reset on `logo.svg` caused by our single-thread test server, so the test server is now multi-threaded; a test expected an empty name field after sign-up, but the account name is prefilled, so the test now checks the consent error.
+- Rejected (what and why): calling Firefox tested. Playwright's Firefox does not start on this Mac: it stops with "Could not find profile folder", also outside the sandbox and with another temporary folder. Firefox is a hand test for Sebastian.
+- Errors/limitations found: WebKit as built by Playwright is not Safari on a real Mac or iPhone. No screen reader was run by us. The runs used a local server. [[FILL: final axe result for both widths and themes, the final e2e run in both engines, and the run on the live site]]
+
+## 2026-12-01 – Quality gate, visual QA and content QA passes – Claude Code (three parallel forks)
+- Tool/model: Claude Code (Sonnet 5.5), `scripts/quality-gate.py`, two read-only review agents (visual, content) that worked in parallel with the main session, Playwright, headless Chrome
+- Prompt (short): run the project quality gate; look at every page type on phone and desktop in Day and Night; read every text in `data.json` against the data fields and each other.
+- What AI produced: `scripts/quality-gate.py` (the six checks of the project skill in one table), `scripts/run-audit.js`, `scripts/run-lighthouse.sh`, `scripts/make-submission-5.sh`; a visual report with 12 defects and tested CSS patches; a content report with 36 problem groups (3 high) and 56 exact fixes.
+- How we verified it: the gate first reported 3 failures; two were mistakes of the script itself (the word "react" inside a bio, and the 404 page's links to our own address) and one was real: a `max-width` media query for tables, which breaks the mobile-first rule (present since Seminar 4). The table CSS was turned mobile first and the computed style of every table element was compared before and after at five widths (only an invisible pseudo-element value differed). The visual pass found contrast failures axe cannot see (hero and portrait text over images, 1.9:1 to 3.1:1); fixes were applied, the home page was re-screenshotted at phone and desktop size and read. The content pass found false statements (a sunset at 18:30 when the real sunset is about 21:32, a quiet space at a venue that has none, "closes the festival" before eight more sessions). 52 of 56 text fixes were applied by a script that checks that each old text occurs exactly once, plus one optional fix; the data check and all later checks were re-run.
+- Accepted: all patches and fixes except four optional text fixes (three skipped), and two minor visual items (long phone filter list on Programme, duplicate heading and caption on two tables), which stay as known shortcomings.
+- Modified (what and why): one patch used a spacing token that does not exist (`--s10`), so it was changed to `--s8`; the id check of the fix script was loosened to "any parent has the id" for nested fields.
+- Rejected (what and why): trusting axe alone for contrast on images.
+- Errors/limitations found: the review agents did not run Firefox. The photographs are still missing, so the photo contrast must be measured again when they arrive.
