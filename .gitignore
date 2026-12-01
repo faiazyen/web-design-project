@@ -1,2 +1,11 @@
 .DS_Store
 .claude/launch.json
+
+# Flow originals are large and stay out of git (the web versions are made by scripts/optimize-images.py).
+assets-src/**/*.png
+assets-src/**/*.jpg
+assets-src/**/*.jpeg
+assets-src/**/*.webp
+assets-src/**/*.heic
+assets-src/**/*.mp4
+assets-src/**/*.mov
