@@ -83,6 +83,6 @@ If you did these checks, add this sentence to section 1 of `review.md`: "Each fi
 
 ## 7. Still open
 
-- **Presentation file** (3 to 5 minutes: methods, 3 to 5 findings with severity, why it matters, fix, AI use and its verification). Not built yet; the course says a presentation file must be submitted too and cannot be replaced at the seminar.
+- **Presentation file:** built as `review/presentation-seminar6.pptx` (6 slides, speaker notes, about 4 minutes; builder `scripts/make-deck-6.js`). It covers the methods, the major finding and three minor ones with severity, why they matter and the fix, AI use and its verification, and the priorities. The notes suggest who speaks (Faiaz slides 1–2, Oscar 3–4, Sebastian 5–6; change it as you like). The notes of slide 5 hold one sentence in square brackets about the hand check: say it only if you did the check. The course says the file must be submitted before the seminar and cannot be replaced there.
 - Decide the date line in `review.md` (2026-12-15 is the date of this verification).
 - Our own project: add a "trends and best practices" section to `documentation.md` before the final submission (unrelated to this review).
