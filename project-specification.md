@@ -249,16 +249,16 @@ Team size is three (confirmed by the team on 2026-10-19; the course has not assi
 |---|---|---|
 | Faiaz Hossain Mazumder Yen (A) | Build with Claude Code: generator, CSS, JavaScript, images, checks, `progress-03.md`, `documentation.md`, deck, submission folder, deployment | Done |
 | Oscar Muz (B) | Review of the live site on a phone and a computer; presents slides 3 and 4 | Review done 2026-11-17, no problems reported |
-| Sebastian Betancur (C) | Review of the live site on a phone and a computer; presents slides 5 and 6; Moodle upload | Review done 2026-11-17, no problems reported. To do: Moodle upload |
+| Sebastian Betancur (C) | Review of the live site on a phone and a computer; presents slides 5 and 6; Moodle upload | Review done 2026-11-17, no problems reported; submission uploaded |
 
 Slides 1 and 2 of the Seminar 4 deck are presented by Faiaz.
 
 ### Seminar 5 (2026-12)
 | Person | Part | Status |
 |---|---|---|
-| Faiaz Hossain Mazumder Yen (A) | Build with Claude Code (new look, timetable, checkout, content, checks), image generation in Google Flow (heroes and venues), `progress-04.md`, deck, submission | In progress |
-| Oscar Muz (B) | Portraits of the 8 featured artists in Google Flow, reads a sample of bios and sessions, tests on a real iPhone and an Android phone | To do |
-| Sebastian Betancur (C) | Gallery and Roots images in Google Flow, VoiceOver and keyboard-only run, hand check in Firefox and Safari, submission upload | To do |
+| Faiaz Hossain Mazumder Yen (A) | Build with Claude Code (new look, timetable, checkout, content, checks), image generation in Google Flow (heroes and venues), `progress-04.md`, deck, submission | Done (tag `seminar-5`) |
+| Oscar Muz (B) | Portraits of the 8 featured artists in Google Flow, reads a sample of bios and sessions, tests on a real iPhone and an Android phone | Portraits delivered 2026-12-01; the team reports the seminar tasks done; hand-test results are not recorded |
+| Sebastian Betancur (C) | Gallery and Roots images in Google Flow, VoiceOver and keyboard-only run, hand check in Firefox and Safari, submission upload | Images delivered 2026-12-01; the team reports the seminar tasks done; hand-test results are not recorded |
 
 ### Oscar's part (B)
 - **Checked:** Oscar read the spec sections 1 to 6 (identity, purpose, target groups, sitemap, interactive functions, scenarios), checked the scenarios against the data files, looked through `data.json`, and checked slides 2 and 3, which he presents.

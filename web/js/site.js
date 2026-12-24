@@ -198,12 +198,12 @@
       }).join(", ");
       var tags = [Site.label("types", it.type), Site.label("levels", it.level), Site.label("roleFocus", it.roleFocus)].map(function (t) { return '<li class="tag">' + Site.esc(t) + "</li>"; }).join("") +
         '<li class="tag tag-' + it.dayPart + '">' + (it.dayPart === "night" ? "Night" : "Day") + "</li>";
+      var attrs = ' data-start="' + Site.esc(it.start) + '" data-end="' + Site.esc(it.end) + '" data-venue="' + Site.esc(it.venueId) + '"';
       var save = opts.remove
         ? '<button type="button" class="btn btn-2 btn-small" data-save="' + Site.esc(it.id) + '" data-mode="remove"' + attrs + ' data-title="' + Site.esc(it.title) + '" aria-label="Remove ' + Site.esc(it.title) + ' from My Programme">Remove</button>'
         : '<button type="button" class="btn btn-2 btn-small" data-save="' + Site.esc(it.id) + '" data-title="' + Site.esc(it.title) + '"' + attrs + ' hidden>Save</button>';
       var day = Site.dayById[it.dayId], late = it.start.slice(0, 10) !== day.date;
       var when = '<p class="when"><span class="day">' + Site.esc(day.label.slice(0, 3) + (late ? " night" : "")) + '</span> <time datetime="' + Site.esc(it.start) + '">' + it.start.slice(11, 16) + '</time>\u2013<time datetime="' + Site.esc(it.end) + '">' + it.end.slice(11, 16) + "</time>" + (late ? ' <span class="late">(after midnight)</span>' : "") + "</p>";
-      var attrs = ' data-start="' + Site.esc(it.start) + '" data-end="' + Site.esc(it.end) + '" data-venue="' + Site.esc(it.venueId) + '"';
       return '<article class="session" data-id="' + Site.esc(it.id) + '"' + attrs + '>' + when + '<div class="session-main"><h3 class="session-title"><a href="sessions/' + Site.esc(it.slug) + '.html">' + Site.esc(it.title) + "</a></h3>" +
         '<ul class="tags" aria-label="Session details">' + tags + "</ul>" +
         '<p class="meta"><a href="venues/' + Site.esc(v.slug) + '.html">' + Site.esc(v.name) + "</a>" + (people ? " · With " + people : "") + "</p>" + (opts.extra || "") + '</div><div class="session-actions">' + save + "</div></article>";

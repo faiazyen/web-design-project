@@ -3,6 +3,7 @@
    Usage: NODE_PATH=<folder with node_modules/playwright> BASE=http://127.0.0.1:8765/web/ node scripts/e2e-final-fixes.js
    Options: BROWSERS=chrome,webkit,firefox (default chrome)  W=1280  H=900   Exit code 1 when a step fails. */
 const pw = require("playwright");
+const fsx = require("fs");
 const BASE = (process.env.BASE || "http://127.0.0.1:8765/web/").replace(/\/?$/, "/");
 const W = Number(process.env.W) || 1280, H = Number(process.env.H) || 900;
 const results = [];
@@ -55,6 +56,16 @@ async function run(engine) {
   S("the guest store no longer holds it", !(await page.evaluate((id) => (JSON.parse(localStorage.getItem("atardecer.orders.guest") || "[]")).some((o) => o.id === id), orderId)));
   S("a message says the order was added", /added to your profile/i.test(await page.evaluate(() => (document.getElementById("toast") || {}).textContent || "") + (await page.textContent("body"))));
 
+  for (const [url, box] of [["search.html?q=social", "main"], ["my-programme.html", "#content"]]) {
+    if (url === "my-programme.html") {
+      await page.goto(BASE + "programme.html", { waitUntil: "load" });
+      await page.click(".session [data-save]");
+    }
+    await page.goto(BASE + url, { waitUntil: "load" });
+    await page.waitForSelector(box + " [data-save]");
+    const bad = await page.$$eval(box + " [data-save]", (bs) => bs.filter((b) => !b.getAttribute("data-start") || !b.getAttribute("data-venue") || b.hasAttribute("undefined")).length);
+    S("generated Save/Remove buttons on " + url.split("?")[0] + " carry start and venue, no stray attribute", bad === 0, bad + " bad buttons");
+  }
   /* 3. guest order with the same email as the account is claimed without the link */
   await page.evaluate(() => { localStorage.removeItem("atardecer.session"); });
   await page.goto(BASE + "tickets.html#checkout", { waitUntil: "load" });
@@ -69,7 +80,7 @@ async function run(engine) {
   S("a guest order with the account's email is claimed at log-in", (await page.$$eval(".order-card .order-no", (els) => els.map((e) => e.textContent.trim()))).indexOf(id2) > -1);
 
   /* 4. Share on a session page: every path ends with a visible message */
-  const slug = (await (await ctx.request.get(BASE + "sitemap.xml")).text()).match(/sessions\/([a-z0-9-]+)\.html/)[1];
+  const slug = (BASE.startsWith("file:") ? fsx.readFileSync(require("url").fileURLToPath(BASE + "sitemap.xml"), "utf8") : await (await ctx.request.get(BASE + "sitemap.xml")).text()).match(/sessions\/([a-z0-9-]+)\.html/)[1];
   async function shareCase(name, setup, check) {
     await page.goto(BASE + "sessions/" + slug + ".html", { waitUntil: "load" });
     await page.evaluate(setup);

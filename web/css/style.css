@@ -6,6 +6,7 @@
 @font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-display-latin.woff2") format("woff2"); font-weight: 500 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-display-italic-latin.woff2") format("woff2"); font-weight: 500 800; font-style: italic; font-display: swap; }
 @font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3-latin.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans Fallback"; src: local("Arial"); size-adjust: 92.7%; }
 
 /* ---------------------------------------------------------------- tokens */
 :root {
@@ -16,7 +17,7 @@
   --warn-bg: #FDE7D6; --ok-bg: #E2F1EC;
   --ground: #FFFFFF; --sand: #F6D9A8; --road: #C9B79B; --sky-1: #FDE7C5; --sky-2: #FFC98B; --sky-3: #F2A33A; --sun: #C93A22; --sun-core: #F2703F; --wave-1: #0B6E77; --wave-2: #0A5961;
   --font-head: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Source Sans 3", "Source Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --s12: 48px; --s16: 64px;
   --r: 8px; --r-lg: 12px; --r-pill: 999px;
   --fs-s: 0.875rem; --fs-b: 1rem; --fs-m: 1.125rem; --fs-l: 1.25rem; --fs-xl: 1.5rem; --fs-2xl: 2rem; --fs-3xl: 2.5rem;
@@ -617,3 +618,6 @@ td { border-bottom: 0; }
   .js .map-col .venue-map { max-width: none; margin-bottom: var(--s3); }
   .js .map-detail .map-panel { max-width: none; }
 }
+
+/* Session pages: the Save, Add to calendar and Share buttons are revealed by JavaScript. Keep their place from the first paint, so the page does not jump. */
+.js .btn-row > [data-save][hidden], .js .btn-row > [data-ics-title][hidden], .js .btn-row > [data-share][hidden] { display: inline-flex !important; visibility: hidden; }

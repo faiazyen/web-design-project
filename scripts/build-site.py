@@ -597,6 +597,7 @@ def build_programme():
             '<form id="filter-form" action="programme.html" method="get"><fieldset><legend class="vh">Filter the sessions</legend>%s%s%s%s%s%s'
             '<button type="button" class="btn btn-2" id="clear">Clear all filters</button></fieldset></form>'
             '<p class="hint level-link"><a href="#quiz-h">Not sure which level fits? Level guide and 5-question quiz</a></p></details>'
+            '<script>if(window.matchMedia&&!matchMedia("(min-width: 900px)").matches)document.getElementById("filters").open=false</script>'
             '<div class="active-filters" id="active-filters" hidden><span class="af-label" id="af-label">Active filters:</span><ul class="chips plain" aria-labelledby="af-label"></ul></div>') % (
         sel("f-day", "day", "Day", "All days", [(d["id"], date_long(d["id"])) for d in D["days"]]),
         sel("f-venue", "venue", "Venue", "All venues", [(v["id"], v["name"]) for v in D["venues"]]),
@@ -855,7 +856,8 @@ def build_dynamic():
     body += band('<div id="content"><p>This page shows the sessions you saved. It needs JavaScript and a browser that allows storage.</p></div>')
     page("my-programme.html", "My Programme", "Your personal programme for the Atardecer Bachata Festival: saved sessions, clash warnings and a calendar download.", body,
          current="my", crumbs=[("Home", "index.html"), ("My Programme", "my-programme.html")], data_js=True, scripts=("my-programme.js",), dynamic=True)
-    form = ('<p class="banner" id="reason" hidden></p><p class="banner"><strong>Demo only.</strong> Nothing leaves your browser. Do not use a real password. The password is accepted but never stored.</p>'
+    form = ('<noscript><p class="banner">Sign-up and log-in need JavaScript. Without it you can still browse the whole programme.</p></noscript>'
+            '<p class="banner" id="reason" hidden></p><p class="banner"><strong>Demo only.</strong> Nothing leaves your browser. Do not use a real password. The password is accepted but never stored.</p>'
             '<div class="layout-two"><form id="signup" novalidate aria-labelledby="su-title"><fieldset><legend id="su-title">New here? Sign up</legend><p class="hint">All fields are required.</p>'
             '<div class="field"><label for="su-name">Name</label><input id="su-name" name="name" type="text" required autocomplete="given-name" aria-describedby="su-name-err"><p class="error" role="alert" id="su-name-err" hidden></p></div>'
             '<div class="field"><label for="su-email">Email</label><input id="su-email" name="email" type="email" required autocomplete="email" aria-describedby="su-email-err"><p class="error" role="alert" id="su-email-err" hidden></p></div>'

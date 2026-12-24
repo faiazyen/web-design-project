@@ -43,7 +43,7 @@ add("review/ holds only received-review.md", rev == ["received-review.md"], ", "
 diff = []
 for src, dst in (("web", web), ("prototype", P / "prototype")):
     for f in sorted((ROOT / src).rglob("*")):
-        if f.is_file() and f.name != ".DS_Store":
+        if f.is_file() and f.name not in (".DS_Store", ".gitkeep"):
             g = dst / f.relative_to(ROOT / src)
             if not g.is_file() or sha(f) != sha(g):
                 diff.append(f.relative_to(ROOT).as_posix())
@@ -92,6 +92,14 @@ for f in P.rglob("*"):
         if re.search(rb"bachatageneva|geneva", f.read_bytes(), re.I):
             hits.append(f.relative_to(P).as_posix())
 add("the private design reference is not named anywhere", not hits, ", ".join(hits[:3]) or "0 files")
+
+junk = [f.relative_to(P).as_posix() for f in P.rglob("*") if f.name in (".DS_Store", ".gitkeep", "Thumbs.db")]
+add("no junk files (.DS_Store, .gitkeep) in the package", not junk, ", ".join(junk[:4]) or "none")
+spec = (P / "project-specification.md").read_text(encoding="utf-8") if (P / "project-specification.md").is_file() else ""
+add("no unfinished status (To do, In progress) left in the specification", not re.search(r"\|\s*(To do|In progress)\s*\|", spec), "none")
+credit = (web / "index.html").read_text(encoding="utf-8") if (web / "index.html").is_file() else ""
+add("the site tells visitors the content is AI-generated", "AI-generated" in credit, "footer text")
+add("font licence file is bundled", (web / "fonts" / "LICENSE.txt").is_file(), "web/fonts/LICENSE.txt")
 
 # 6 the zip equals the folder
 if ZIP.is_file():

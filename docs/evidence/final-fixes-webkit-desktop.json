@@ -51,7 +51,7 @@
   "engine": "webkit",
   "name": "guest confirmation offers to keep the order in the profile",
   "ok": true,
-  "detail": "login.html?claim=ATD27-5CHQB5&next=my-programme.html"
+  "detail": "login.html?claim=ATD27-GF42NR&next=my-programme.html"
  },
  {
   "engine": "webkit",
@@ -76,6 +76,18 @@
   "name": "a message says the order was added",
   "ok": true,
   "detail": ""
+ },
+ {
+  "engine": "webkit",
+  "name": "generated Save/Remove buttons on search.html carry start and venue, no stray attribute",
+  "ok": true,
+  "detail": "0 bad buttons"
+ },
+ {
+  "engine": "webkit",
+  "name": "generated Save/Remove buttons on my-programme.html carry start and venue, no stray attribute",
+  "ok": true,
+  "detail": "0 bad buttons"
  },
  {
   "engine": "webkit",

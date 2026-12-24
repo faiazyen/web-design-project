@@ -20,13 +20,13 @@ done
 cp review/received-review.md "$P/review/received-review.md"
 cp -R prototype "$P/prototype"
 cp -R web "$P/web"
-find "$DIR" -name .DS_Store -delete
+find "$DIR" \( -name .DS_Store -o -name .gitkeep \) -delete
 
 for f in project-specification.md documentation.md data.json data.xml review/received-review.md; do
   cmp -s "$f" "$P/$f" && echo "identical: $f" || { echo "DIFFERENT: $f"; exit 1; }
 done
-diff -rq --exclude=.DS_Store web "$P/web" && echo "identical: web/"
-diff -rq --exclude=.DS_Store prototype "$P/prototype" && echo "identical: prototype/"
+diff -rq --exclude=.DS_Store --exclude=.gitkeep web "$P/web" && echo "identical: web/"
+diff -rq --exclude=.DS_Store --exclude=.gitkeep prototype "$P/prototype" && echo "identical: prototype/"
 
 # the zip has the folder "projekt" at its top, as the brief shows
 (cd "$DIR" && zip -qrX "../$DIR.zip" projekt -x "*.DS_Store")
