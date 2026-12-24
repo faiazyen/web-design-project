@@ -18,7 +18,7 @@
     /* Whole numbers only. "1.5", "1e1", "-2", an empty field and text each get a message the visitor can read and fix. */
     function checkQty() {
       var raw = qty.value.trim(), r = chosen(), min = parseInt(r.getAttribute("data-min"), 10);
-      if ((qty.validity && qty.validity.badInput) || raw === "") return { msg: "Please enter how many passes you want, as a whole number such as 2." };
+      if (raw === "") return { msg: "Please enter how many passes you want, as a whole number such as 2." };
       if (!/^\d+$/.test(raw)) return { msg: "Please enter a whole number of passes, for example 2. A part of a pass is not possible (you entered " + raw + ")." };
       var n = parseInt(raw, 10);
       if (n < min) return { msg: "The " + r.getAttribute("data-name") + " needs " + min + " or more." };
@@ -39,7 +39,6 @@
     function choose(id) {
       radios.forEach(function (r) { r.checked = r.value === id; });
       var r = chosen(), min = parseInt(r.getAttribute("data-min"), 10);
-      qty.min = String(min);
       if (!(parseInt(qty.value, 10) >= min)) qty.value = String(min);
       paint();
     }

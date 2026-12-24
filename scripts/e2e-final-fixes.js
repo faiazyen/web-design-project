@@ -32,6 +32,10 @@ async function run(engine) {
     const m = await err();
     S("quantity " + JSON.stringify(val) + " shows an error", expect.test(m), m);
   }
+  for (const typed of ["0,5", "1,0"]) {
+    await page.fill("#co-qty", ""); await page.click("#co-qty"); await page.keyboard.type(typed); await page.dispatchEvent("#co-qty", "blur");
+    S("quantity typed " + typed + " stays as typed and shows an error", (await page.inputValue("#co-qty")) === typed && /whole number/i.test(await err()), (await page.inputValue("#co-qty")) + " / " + (await err()));
+  }
   await page.fill("#co-qty", "1.5");
   await page.fill("#co-name", "Ana Test"); await page.fill("#co-email", "ana@example.com"); await page.locator("#co-ok").check({ force: true });
   await page.click("#order-form button[type=submit]");
@@ -86,14 +90,21 @@ async function run(engine) {
     await page.evaluate(setup);
     await page.click("[data-share]");
     await page.waitForTimeout(400);
-    const seen = await page.evaluate(() => ({ toast: (document.getElementById("toast") || {}).textContent || "", box: !!document.getElementById("share-box") && !document.getElementById("share-box").hidden, url: (document.getElementById("share-url") || {}).value || "" }));
+    const seen = await page.evaluate(() => ({ toast: (document.getElementById("toast") || {}).textContent || "", box: !!document.getElementById("share-box") && !document.getElementById("share-box").hidden, url: (document.getElementById("share-url") || {}).value || "", status: (document.getElementById("share-status") || {}).textContent || "" }));
     S(name, check(seen), JSON.stringify(seen));
   }
   const def = (o) => "Object.defineProperty(navigator, 'share', { value: " + o + ", configurable: true });";
-  await shareCase("share: no share sheet, clipboard works -> 'Link copied'", "delete Navigator.prototype.share; try { Object.defineProperty(navigator,'share',{value:undefined,configurable:true}); } catch(e){}", (s) => /copied/i.test(s.toast) || s.box);
-  await shareCase("share: share sheet refuses (NotAllowedError) and clipboard blocked -> link box", def("() => Promise.reject(Object.assign(new Error('x'), { name: 'NotAllowedError' }))") + "Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('no'))},configurable:true}); document.execCommand = () => false;", (s) => s.box && /^https?:/.test(s.url));
-  await shareCase("share: visitor cancels the share sheet (AbortError) -> nothing extra", def("() => Promise.reject(Object.assign(new Error('x'), { name: 'AbortError' }))"), (s) => !s.box && !/copied/i.test(s.toast));
-  await shareCase("share: share sheet works -> no box", def("() => Promise.resolve()"), (s) => !s.box);
+  const panel = (s) => s.box && /^https?:/.test(s.url);
+  await shareCase("share: no share menu -> panel with the address", "Object.defineProperty(navigator,'share',{value:undefined,configurable:true});", panel);
+  await shareCase("share: share menu that never answers -> panel still shown", def("() => new Promise(() => {})"), panel);
+  await shareCase("share: share menu that answers without showing anything -> panel still shown", def("() => Promise.resolve()"), panel);
+  await shareCase("share: visitor cancels the share menu -> panel, no error text", def("() => Promise.reject(Object.assign(new Error('x'), { name: 'AbortError' }))"), (s) => panel(s) && !/could not/i.test(s.status));
+  await shareCase("share: share menu refuses -> panel says so", def("() => Promise.reject(Object.assign(new Error('x'), { name: 'NotAllowedError' }))"), (s) => panel(s) && /could not/i.test(s.status));
+  await page.click("#share-copy"); await page.waitForTimeout(400);
+  S("share: Copy link says the link was copied", /copied|press ctrl/i.test(await page.textContent("#share-status")), await page.textContent("#share-status"));
+  await page.evaluate(() => { Object.defineProperty(navigator, "clipboard", { value: { writeText: () => Promise.reject(new Error("no")) }, configurable: true }); document.execCommand = () => false; });
+  await page.click("#share-copy"); await page.waitForTimeout(400);
+  S("share: blocked clipboard -> address selected and instructions", /press ctrl/i.test(await page.textContent("#share-status")) && (await page.evaluate(() => document.activeElement.id)) === "share-url");
 
   /* 5. active filters are highlighted and shown as chips, also when the panel is folded */
   await page.goto(BASE + "programme.html", { waitUntil: "load" });

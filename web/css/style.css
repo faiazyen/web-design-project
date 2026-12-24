@@ -557,8 +557,9 @@ td { border-bottom: 0; }
 }
 
 /* ---------------------------------------------------------------- share: link box shown when no share sheet or clipboard is available */
-.share-box { margin: var(--s3) 0 var(--s4); padding: var(--s3) var(--s4); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-lg); max-width: 36rem; }
+.share-box { margin: var(--s3) 0 var(--s4); padding: var(--s3) var(--s4); color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-lg); max-width: 36rem; }
 .share-box[hidden] { display: none; }
+.share-box { scroll-margin-bottom: 6rem; }
 .share-box label { display: block; font-weight: 700; margin-bottom: var(--s2); }
 .share-row { display: flex; gap: var(--s2); align-items: stretch; flex-wrap: wrap; }
 .share-row input { flex: 1 1 14rem; min-width: 0; min-height: 44px; padding: 0 var(--s3); font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--r-md, 8px); }

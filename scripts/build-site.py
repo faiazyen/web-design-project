@@ -793,7 +793,7 @@ def checkout_html():
             '<p class="lede">This is a demonstration: no payment is taken and no real ticket is issued. Your order and a demo ticket are kept in this browser only.</p>'
             '<div class="checkout-grid" id="checkout-grid"><form id="order-form" novalidate>'
             '<fieldset class="co-step"><legend>1. Choose your pass</legend><div class="choices pass-choices">%s</div>'
-            '<div class="field"><label for="co-qty">Number of passes</label><input id="co-qty" name="qty" type="number" min="1" max="10" step="1" value="1" inputmode="numeric" aria-describedby="co-qty-hint co-qty-err">'
+            '<div class="field"><label for="co-qty">Number of passes</label><input id="co-qty" name="qty" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="1" aria-describedby="co-qty-hint co-qty-err">'
             '<p class="hint" id="co-qty-hint">Whole numbers from 1 to 10. The Group Full Pass needs 4 or more.</p><p class="error" role="alert" id="co-qty-err" hidden></p></div></fieldset>'
             '<fieldset class="co-step"><legend>2. Your details</legend>'
             '<div class="field"><label for="co-name">Name</label><input id="co-name" name="name" type="text" autocomplete="name" required aria-describedby="co-name-err"><p class="error" role="alert" id="co-name-err" hidden></p></div>'

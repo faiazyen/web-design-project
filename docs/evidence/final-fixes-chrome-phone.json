@@ -31,6 +31,18 @@
  },
  {
   "engine": "chrome",
+  "name": "quantity typed 0,5 stays as typed and shows an error",
+  "ok": true,
+  "detail": "0,5 / Please enter a whole number of passes, for example 2. A part of a pass is not possible (you entered 0,5)."
+ },
+ {
+  "engine": "chrome",
+  "name": "quantity typed 1,0 stays as typed and shows an error",
+  "ok": true,
+  "detail": "1,0 / Please enter a whole number of passes, for example 2. A part of a pass is not possible (you entered 1,0)."
+ },
+ {
+  "engine": "chrome",
   "name": "quantity 1.5 blocks the order and keeps the focus on the field",
   "ok": true,
   "detail": ""
@@ -51,7 +63,7 @@
   "engine": "chrome",
   "name": "guest confirmation offers to keep the order in the profile",
   "ok": true,
-  "detail": "login.html?claim=ATD27-YREHEC&next=my-programme.html"
+  "detail": "login.html?claim=ATD27-BTNH66&next=my-programme.html"
  },
  {
   "engine": "chrome",
@@ -97,27 +109,45 @@
  },
  {
   "engine": "chrome",
-  "name": "share: no share sheet, clipboard works -> 'Link copied'",
+  "name": "share: no share menu -> panel with the address",
   "ok": true,
-  "detail": "{\"toast\":\"Link copied. Paste it in a message to share this session.\",\"box\":false,\"url\":\"\"}"
+  "detail": "{\"toast\":\"\",\"box\":true,\"url\":\"https://faiazyen.github.io/web-design-project/web/sessions/welcome-sea-social-dj-kiko-mar-fri.html\",\"status\":\"Copy the link and paste it in a message.\"}"
  },
  {
   "engine": "chrome",
-  "name": "share: share sheet refuses (NotAllowedError) and clipboard blocked -> link box",
+  "name": "share: share menu that never answers -> panel still shown",
   "ok": true,
-  "detail": "{\"toast\":\"Copy the link from the box under the buttons\",\"box\":true,\"url\":\"https://faiazyen.github.io/web-design-project/web/sessions/welcome-sea-social-dj-kiko-mar-fri.html\"}"
+  "detail": "{\"toast\":\"\",\"box\":true,\"url\":\"https://faiazyen.github.io/web-design-project/web/sessions/welcome-sea-social-dj-kiko-mar-fri.html\",\"status\":\"Copy the link and paste it in a message.\"}"
  },
  {
   "engine": "chrome",
-  "name": "share: visitor cancels the share sheet (AbortError) -> nothing extra",
+  "name": "share: share menu that answers without showing anything -> panel still shown",
   "ok": true,
-  "detail": "{\"toast\":\"\",\"box\":false,\"url\":\"\"}"
+  "detail": "{\"toast\":\"\",\"box\":true,\"url\":\"https://faiazyen.github.io/web-design-project/web/sessions/welcome-sea-social-dj-kiko-mar-fri.html\",\"status\":\"Copy the link and paste it in a message.\"}"
  },
  {
   "engine": "chrome",
-  "name": "share: share sheet works -> no box",
+  "name": "share: visitor cancels the share menu -> panel, no error text",
   "ok": true,
-  "detail": "{\"toast\":\"\",\"box\":false,\"url\":\"\"}"
+  "detail": "{\"toast\":\"\",\"box\":true,\"url\":\"https://faiazyen.github.io/web-design-project/web/sessions/welcome-sea-social-dj-kiko-mar-fri.html\",\"status\":\"Copy the link and paste it in a message.\"}"
+ },
+ {
+  "engine": "chrome",
+  "name": "share: share menu refuses -> panel says so",
+  "ok": true,
+  "detail": "{\"toast\":\"\",\"box\":true,\"url\":\"https://faiazyen.github.io/web-design-project/web/sessions/welcome-sea-social-dj-kiko-mar-fri.html\",\"status\":\"Your browser could not open its share menu. Use Copy link.\"}"
+ },
+ {
+  "engine": "chrome",
+  "name": "share: Copy link says the link was copied",
+  "ok": true,
+  "detail": "Link copied. Paste it in a message."
+ },
+ {
+  "engine": "chrome",
+  "name": "share: blocked clipboard -> address selected and instructions",
+  "ok": true,
+  "detail": ""
  },
  {
   "engine": "chrome",

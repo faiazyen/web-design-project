@@ -330,8 +330,8 @@
   }
 
   /* ------------------------------------------------------------ share
-     Order of tries: the browser's share sheet (only on http and https, and only where it exists), then the clipboard, then the old copy
-     command, then a link box that the visitor can copy by hand. Whatever happens, the visitor sees a message: the button never does nothing. */
+     Pressing Share always opens a small panel with the address and a Copy link button, in every browser. Where the browser has a share
+     menu it is opened too. Some browsers open nothing and report nothing, so the panel does not depend on that menu. */
   function legacyCopy(text) {
     var t = null, ok = false;
     try {
@@ -349,38 +349,46 @@
     }
     return Promise.resolve(legacyCopy(text));
   }
-  function showLinkBox(url, btn) {
+  function shareBox(btn) {   // one panel per page, right under the button row
     var box = document.getElementById("share-box");
-    if (!box) {
-      box = document.createElement("div");
-      box.id = "share-box"; box.className = "share-box"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Link to this page");
-      box.innerHTML = '<label for="share-url">Copy this link</label><div class="share-row"><input id="share-url" type="text" readonly>' +
-        '<button type="button" class="btn btn-2 btn-small" id="share-close">Close</button></div><p class="hint">Press Ctrl+C (on a Mac Cmd+C) to copy it, then paste it in a message.</p>';
-      var host = btn.closest(".btn-row") || btn.parentNode;
-      host.parentNode.insertBefore(box, host.nextSibling);
-      box.querySelector("#share-close").addEventListener("click", function () { box.hidden = true; btn.focus(); });
-    }
-    var input = box.querySelector("#share-url");
-    input.value = url; box.hidden = false;
-    input.focus(); input.select();
-    try { input.setSelectionRange(0, url.length); } catch (e) { /* ignore */ }
+    if (box) return box;
+    box = document.createElement("div");
+    box.id = "share-box"; box.className = "share-box"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Share this page"); box.hidden = true;
+    box.innerHTML = '<label for="share-url">Link to this page</label><div class="share-row"><input id="share-url" type="text" readonly>' +
+      '<button type="button" class="btn btn-small" id="share-copy">Copy link</button><button type="button" class="btn btn-2 btn-small" id="share-app" hidden>Share with an app</button>' +
+      '<button type="button" class="btn btn-2 btn-small" id="share-close">Close</button></div><p class="hint" id="share-status" role="status"></p>';
+    var host = btn.closest(".btn-row") || btn.parentNode;
+    host.parentNode.insertBefore(box, host.nextSibling);
+    var input = box.querySelector("#share-url"), status = box.querySelector("#share-status");
+    box.querySelector("#share-copy").addEventListener("click", function () {
+      copyText(input.value).then(function (ok) {
+        if (ok) { status.textContent = "Link copied. Paste it in a message."; Site.toast("Link copied"); return; }
+        input.focus(); input.select();
+        status.textContent = "Your browser did not allow copying. The address is selected: press Ctrl+C (on a Mac Cmd+C).";
+      });
+    });
+    box.querySelector("#share-app").addEventListener("click", function () { openSheet(box.getAttribute("data-title"), input.value, status); });
+    box.querySelector("#share-close").addEventListener("click", function () { box.hidden = true; btn.focus(); });
+    return box;
+  }
+  function openSheet(title, url, status) {
+    function failed(err) { if (err && err.name === "AbortError") return; status.textContent = "Your browser could not open its share menu. Use Copy link."; }
+    try {
+      var p = navigator.share({ title: title, text: title, url: url });
+      if (p && p.then) p.then(function () { /* the menu did its job */ }, failed);
+    } catch (e) { failed(e); }
   }
   Site.share = function (title, btn) {
     var canon = document.querySelector('link[rel="canonical"]'), url = canon && canon.href ? canon.href : window.location.href;   // the public address, also from a downloaded copy
-    function fallback() {
-      copyText(url).then(function (ok) {
-        if (ok) Site.toast("Link copied. Paste it in a message to share this session.");
-        else { Site.toast("Copy the link from the box under the buttons"); showLinkBox(url, btn); }
-      });
-    }
-    if (navigator.share && /^https?:/i.test(url)) {
-      var p;
-      try { p = navigator.share({ title: title, text: title, url: url }); } catch (e) { fallback(); return; }
-      if (p && p.then) p.then(function () { /* the share sheet did its job */ }, function (err) { if (err && err.name === "AbortError") return; fallback(); });
-      else fallback();
-      return;
-    }
-    fallback();
+    var box = shareBox(btn), sheet = !!navigator.share && /^https?:/i.test(url);
+    box.setAttribute("data-title", title);
+    box.querySelector("#share-url").value = url;
+    box.querySelector("#share-app").hidden = !sheet;
+    box.querySelector("#share-status").textContent = "Copy the link and paste it in a message.";
+    box.hidden = false;
+    box.querySelector("#share-copy").focus({ preventScroll: true });
+    box.scrollIntoView({ block: "nearest" });   // scroll-margin keeps it clear of the floating Tickets button on phones
+    if (sheet) openSheet(title, url, box.querySelector("#share-status"));
   };
 
   function addManifest() {   // the web app manifest is only fetched over http(s): a file:// page may not load it

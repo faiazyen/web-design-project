@@ -630,3 +630,13 @@ Format per entry: **Prompt → What AI did → How I checked → Accepted / Reje
 - Modified (what and why): my first reading that the layout shift was caused by the last round was wrong; the Seminar 5 build measures the same, so the documentation says so.
 - Rejected (what and why): marking the hand tests of Oscar and Sebastian as done, because no result is recorded; adding `scripts/` or `docs/` to the package, because the brief fixes its structure.
 - Errors/limitations found: the earlier checks missed both defects, because the validator only read the static pages and no layout-shift test existed. Parallel test runs can reset connections on the local test server and show false failures; those runs were repeated alone. Firefox, real phones and a screen reader are still not tested.
+
+## 2026-12-24 – Re-check of Group 188's five points on the live site – Claude Code
+- Tool/model: Claude Code (Sonnet 5.6), Playwright (Chrome, WebKit), axe-core, the W3C Nu validator
+- Prompt (short): double-check that the five mistakes the review group found are solved.
+- What AI produced: the five-change test run against the live address, a script that types the reviewers' inputs with real keys and presses Share with nothing replaced, then two fixes.
+- How we verified it: the first run on the live site passed 31, 32 and 31 steps, but the real-key script showed two gaps: in WebKit `0,5` placed an order for 5 passes (the number field dropped the comma; `0,8` ordered 8, `1,0` ordered 10), and Share gave no visible response on the page where the browser had a share menu. After the fixes: 36 of 36 (Chrome desktop), 37 of 37 (Chrome phone), 36 of 36 (WebKit); scenarios 31 of 31 in Chromium and WebKit; the Share panel read in two screenshots, 0 axe violations on it.
+- Accepted: the quantity field as text with a number keypad; a Share panel that is always shown.
+- Modified (what and why): the panel is scrolled clear of the floating Tickets button, which covered Copy link on a phone.
+- Rejected (what and why): catching only the comma key, because a value can also be pasted.
+- Errors/limitations found: the earlier scripted test set the field values directly and replaced the share functions, so it could not see either gap; "all five points solved" had been reported too early. The real share menus of Safari, Android and Windows cannot be seen by script, and Firefox is still untested.
