@@ -303,7 +303,7 @@ window.FESTIVAL_DATA = {
             "src": "images/photos/roots-requinto-720.webp",
             "alt": "A requinto guitar resting on a wooden table in warm window light",
             "credit": "AI-generated with Google Flow (Nano Banana)",
-            "source": "docs/flow-prompt-pack.md, prompt R1"
+            "source": "docs/flow-prompt-pack.md, prompt R1; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
           }
         },
         {
@@ -313,7 +313,7 @@ window.FESTIVAL_DATA = {
             "src": "images/photos/roots-segunda-720.webp",
             "alt": "A segunda guitar leaning against a whitewashed wall next to an open shutter",
             "credit": "AI-generated with Google Flow (Nano Banana)",
-            "source": "docs/flow-prompt-pack.md, prompt R2"
+            "source": "docs/flow-prompt-pack.md, prompt R2; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
           }
         },
         {
@@ -323,7 +323,7 @@ window.FESTIVAL_DATA = {
             "src": "images/photos/roots-bongo-720.webp",
             "alt": "A pair of bongo drums on a wooden crate",
             "credit": "AI-generated with Google Flow (Nano Banana)",
-            "source": "docs/flow-prompt-pack.md, prompt R3"
+            "source": "docs/flow-prompt-pack.md, prompt R3; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
           }
         },
         {
@@ -333,7 +333,7 @@ window.FESTIVAL_DATA = {
             "src": "images/photos/roots-guira-720.webp",
             "alt": "A güira, a ridged metal cylinder, with its metal scraper on a wooden table",
             "credit": "AI-generated with Google Flow (Nano Banana)",
-            "source": "docs/flow-prompt-pack.md, prompt R4"
+            "source": "docs/flow-prompt-pack.md, prompt R4; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
           }
         },
         {
@@ -343,7 +343,7 @@ window.FESTIVAL_DATA = {
             "src": "images/photos/roots-bass-720.webp",
             "alt": "A four-string bass guitar leaning on a wooden stool",
             "credit": "AI-generated with Google Flow (Nano Banana)",
-            "source": "docs/flow-prompt-pack.md, prompt R5"
+            "source": "docs/flow-prompt-pack.md, prompt R5; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
           }
         }
       ],
@@ -364,7 +364,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/roots-barrio-dusk-1280.webp",
         "alt": "A narrow street in an old Caribbean neighbourhood at dusk, with a man playing guitar on a doorstep",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt R0"
+        "source": "docs/flow-prompt-pack.md, prompt R0; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     "story": {
@@ -406,13 +406,13 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/hero-day-1280.webp",
         "alt": "Dancers seen from behind on a sand dance floor at sunset, with a calm turquoise sea and a timber canopy",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt H1"
+        "source": "docs/flow-prompt-pack.md, prompt H1; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       },
       "night": {
         "src": "images/photos/hero-night-1280.webp",
         "alt": "Couples dancing in silhouette on a club dance floor lit by amber and turquoise lights",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt H2"
+        "source": "docs/flow-prompt-pack.md, prompt H2; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     "gallery": [
@@ -420,42 +420,42 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/g-workshop-circle-960.webp",
         "alt": "A bachata workshop on the sand, about fifteen people in a circle learning the basic step",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt G1",
+        "source": "docs/flow-prompt-pack.md, prompt G1; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01",
         "id": "g-workshop-circle"
       },
       {
         "src": "images/photos/g-footwork-detail-960.webp",
         "alt": "Close-up of the bare feet of two dancers doing the bachata side step on sand",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt G2",
+        "source": "docs/flow-prompt-pack.md, prompt G2; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01",
         "id": "g-footwork-detail"
       },
       {
         "src": "images/photos/g-sunset-social-960.webp",
         "alt": "Couples dancing in silhouette on a beach under strings of warm lights after sunset",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt G3",
+        "source": "docs/flow-prompt-pack.md, prompt G3; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01",
         "id": "g-sunset-social"
       },
       {
         "src": "images/photos/g-club-crowd-960.webp",
         "alt": "A crowd of dancers seen from behind in a club, lit by amber and turquoise light through haze",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt G4",
+        "source": "docs/flow-prompt-pack.md, prompt G4; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01",
         "id": "g-club-crowd"
       },
       {
         "src": "images/photos/g-promenade-960.webp",
         "alt": "Friends walking along a palm-lined seafront promenade at sunset, seen from behind",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt G5",
+        "source": "docs/flow-prompt-pack.md, prompt G5; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01",
         "id": "g-promenade"
       },
       {
         "src": "images/photos/g-stage-show-960.webp",
         "alt": "Six dancers in silhouette in a lifted pose against a coral spotlight on a stage",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt G6",
+        "source": "docs/flow-prompt-pack.md, prompt G6; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01",
         "id": "g-stage-show"
       }
     ]
@@ -630,7 +630,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/venue-arena-stage-800.webp",
         "alt": "Arena Stage: a timber beach stage with string lights and a sand dance floor at sunset",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt V1"
+        "source": "docs/flow-prompt-pack.md, prompt V1; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     {
@@ -663,7 +663,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/venue-pabellon-brisa-800.webp",
         "alt": "Pabellón Brisa: a bright seaside pavilion with a wooden floor and sea-view windows, with a workshop in progress",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt V2"
+        "source": "docs/flow-prompt-pack.md, prompt V2; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     {
@@ -696,7 +696,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/venue-marea-club-800.webp",
         "alt": "Marea Club: a dance floor with a small stage and a DJ booth under amber and turquoise lights",
         "credit": "AI-generated with Google Flow (Nano Banana)",
-        "source": "docs/flow-prompt-pack.md, prompt V3"
+        "source": "docs/flow-prompt-pack.md, prompt V3; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     }
   ],
@@ -721,7 +721,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/marisol-and-tavo-720.webp",
         "alt": "Marisol and Tavo, dance teachers from Santo Domingo, smiling side by side with joined hands on the sand",
         "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
-        "source": "docs/flow-prompt-pack.md, prompt P1"
+        "source": "docs/flow-prompt-pack.md, prompt P1; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     {
@@ -767,7 +767,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/noelia-and-bruno-720.webp",
         "alt": "Noelia and Bruno, dance teachers from Valencia, laughing as they walk along the seafront promenade",
         "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
-        "source": "docs/flow-prompt-pack.md, prompt P2"
+        "source": "docs/flow-prompt-pack.md, prompt P2; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     {
@@ -789,7 +789,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/yara-and-elias-720.webp",
         "alt": "Yara and Elías, dance teachers from Santiago de los Caballeros, on a terrace with Elías holding a guitar",
         "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
-        "source": "docs/flow-prompt-pack.md, prompt P3"
+        "source": "docs/flow-prompt-pack.md, prompt P3; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     {
@@ -1329,7 +1329,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/dj-soledad-rey-720.webp",
         "alt": "DJ Soledad Rey behind a vintage DJ booth with a stack of cassette tapes",
         "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
-        "source": "docs/flow-prompt-pack.md, prompt P4"
+        "source": "docs/flow-prompt-pack.md, prompt P4; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     {
@@ -1390,7 +1390,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/dj-hugo-tamarit-720.webp",
         "alt": "DJ Hugo Tamarit at a beach bar DJ booth at sunset",
         "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
-        "source": "docs/flow-prompt-pack.md, prompt P5"
+        "source": "docs/flow-prompt-pack.md, prompt P5; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     {
@@ -1469,7 +1469,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/cuarteto-salitre-720.webp",
         "alt": "Cuarteto Salitre, four musicians with guitar, bongo, güira and bass on a small stage at dusk",
         "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
-        "source": "docs/flow-prompt-pack.md, prompt P6"
+        "source": "docs/flow-prompt-pack.md, prompt P6; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     {
@@ -1703,7 +1703,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/ola-brava-dance-company-720.webp",
         "alt": "Eight dancers of Ola Brava Dance Company in a stage pose, in silhouette against coral light",
         "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
-        "source": "docs/flow-prompt-pack.md, prompt P7"
+        "source": "docs/flow-prompt-pack.md, prompt P7; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     {
@@ -1799,7 +1799,7 @@ window.FESTIVAL_DATA = {
         "src": "images/photos/raiz-viva-ensemble-720.webp",
         "alt": "About ten dancers of Raíz Viva Ensemble in a circle on a stage, seen from above",
         "credit": "AI-generated with Google Flow (Nano Banana), fictional people",
-        "source": "docs/flow-prompt-pack.md, prompt P8"
+        "source": "docs/flow-prompt-pack.md, prompt P8; Nano Banana in Google Flow (exact model name not recorded); 2026-12-01"
       }
     },
     {

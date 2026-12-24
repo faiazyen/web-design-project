@@ -36,7 +36,7 @@ window.runAudit = async function (width, onlyPrefix) {
     ["og:title", "og:description", "og:image", "og:url"].forEach(k => { if (!d.querySelector('meta[property="' + k + '"]')) p("missing " + k); });
     if (!d.querySelector("main#main") || !d.querySelector(".skip-link") || d.documentElement.lang !== "en") p("landmarks/lang");
     const sm = [...d.querySelectorAll("body *")].filter(e => e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(w.getComputedStyle(e).fontSize) < 13.9 && !e.closest("script,style")); if (sm.length) p("text under 14px: " + sm[0].tagName);
-    d.querySelectorAll("a[href]").forEach(a => { const h = a.getAttribute("href"); if (/^https?:/.test(h) && !h.startsWith(location.origin)) p("external link " + h); });
+    d.querySelectorAll("a[href]").forEach(a => { const h = a.getAttribute("href"); if (/^https?:/.test(h) && !h.startsWith(location.origin) && !h.startsWith("https://www.openstreetmap.org/")) p("external link " + h); });
   }
   f.remove();
   window.__audit = { width, pages: urls.length, problems };

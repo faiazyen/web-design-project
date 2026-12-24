@@ -28,6 +28,38 @@
         (!f.role || c.getAttribute("data-role") === f.role || (f.role !== "both" && c.getAttribute("data-role") === "both"));
     }
 
+    /* Active filters: a highlighted field for every filter that is set, and a row of removable chips outside the folded panel. */
+    var chipRow = document.getElementById("active-filters"), chipList = chipRow.querySelector("ul"), details = document.getElementById("filters");
+    function paintFilters(f) {
+      var keys = Object.keys(ids), on = keys.filter(function (k) { return f[k]; });
+      keys.forEach(function (k) { document.getElementById(ids[k]).closest(".field").classList.toggle("is-active", !!f[k]); });
+      details.classList.toggle("has-active", on.length > 0);
+      chipList.innerHTML = "";
+      on.forEach(function (k) {
+        var el = document.getElementById(ids[k]), txt = document.querySelector('label[for="' + ids[k] + '"]').textContent.trim() + ": " + el.options[el.selectedIndex].text;
+        var li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.setAttribute("data-key", k);
+        b.setAttribute("aria-label", "Remove filter " + txt);
+        b.innerHTML = Site.esc(txt) + ' <span aria-hidden="true">\u2715</span>';
+        li.appendChild(b); chipList.appendChild(li);
+      });
+      if (on.length) {
+        var li2 = document.createElement("li"), c = document.createElement("button");
+        c.type = "button"; c.className = "chip chip-clear"; c.setAttribute("data-key", "*"); c.setAttribute("aria-label", "Clear all filters"); c.textContent = "Clear all";
+        li2.appendChild(c); chipList.appendChild(li2);
+      }
+      chipRow.hidden = on.length === 0;
+    }
+    chipList.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-key]") : null;
+      if (!b) return;
+      var k = b.getAttribute("data-key");
+      if (k === "*") Object.keys(ids).forEach(function (x) { document.getElementById(ids[x]).value = ""; }); else document.getElementById(ids[k]).value = "";
+      render();
+      var next = chipList.querySelector("button");
+      (next || details.querySelector("summary")).focus();   // the panel may be folded on a phone, so focus the summary when no chip is left
+    });
+
     function setView() {
       var tt = view === "timetable";
       listView.hidden = tt; ttView.hidden = !tt;
@@ -49,6 +81,7 @@
         if (m) c.removeAttribute("inert"); else c.setAttribute("inert", "");
       });
       ttDays.forEach(function (d) { d.hidden = d.querySelectorAll(".tt-cell:not(.dim)").length === 0; });
+      paintFilters(f);
       var active = Object.keys(f).filter(function (k) { return f[k]; }).length;
       document.getElementById("filter-badge").textContent = active ? "(" + active + " active)" : "";
       document.getElementById("count").textContent = active ? "Showing " + shown + " of " + total + " sessions" : "Showing all " + total + " sessions";

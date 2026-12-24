@@ -17,7 +17,7 @@ const OUT = process.env.OUT ? path.resolve(process.env.OUT) : null;
 const ENGINES = {
   chromium: () => chromium.launch({ channel: "chrome" }).catch(() => chromium.launch()),
   firefox: () => firefox.launch(),
-  webkit: () => webkit.launch(),
+  webkit: () => webkit.launch({ executablePath: process.env.WEBKIT_PATH || undefined }),
 };
 const SIZES = [["phone", { width: 375, height: 812 }], ["desktop", { width: 1280, height: 800 }]];
 

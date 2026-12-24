@@ -31,7 +31,7 @@
   /* ------------------------------------------------------------ safe storage */
   function sGet(key, fallback) { try { var v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } }
   function sSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
-  var K_USERS = "atardecer.users", K_SESSION = "atardecer.session", K_PROG = "atardecer.programme.", K_PENDING = "atardecer.pending", K_THEME = "atardecer.theme";
+  var K_USERS = "atardecer.users", K_SESSION = "atardecer.session", K_PROG = "atardecer.programme.", K_PENDING = "atardecer.pending", K_THEME = "atardecer.theme", K_ORDERS = "atardecer.orders.", K_CLAIMED = "atardecer.claimed";
   Site.sGet = sGet; Site.sSet = sSet;
   Site.storageOk = (function () { try { localStorage.setItem("atardecer.test", "1"); localStorage.removeItem("atardecer.test"); return true; } catch (e) { return false; } })();
 
@@ -58,6 +58,28 @@
     return { error: "No account in this browser. Please sign up first." };
   };
   Site.logOut = function () { try { localStorage.removeItem(K_SESSION); } catch (e) { /* ignore */ } };
+
+  /* Guest orders (made while logged out) live under atardecer.orders.guest. They move into the profile of the account when
+     opts.all is true (the visitor pressed the button), when the order email equals the account email, or when opts.claimId names the order
+     (the link on the guest confirmation). Returns how many orders moved and leaves a note for the next page. */
+  Site.guestOrders = function () { return sGet(K_ORDERS + "guest", []); };
+  Site.claimGuestOrders = function (user, opts) {
+    opts = opts || {};
+    var guest = Site.guestOrders();
+    if (!user || !guest.length) return 0;
+    var mine = [], rest = [];
+    guest.forEach(function (o) {
+      var same = String(o.email || "").toLowerCase() === user.email;
+      if (opts.all || same || (opts.claimId && o.id === opts.claimId)) mine.push(o); else rest.push(o);
+    });
+    if (!mine.length) return 0;
+    var have = sGet(K_ORDERS + user.id, []), ids = have.map(function (o) { return o.id; });
+    mine.forEach(function (o) { if (ids.indexOf(o.id) === -1) have.push(o); });
+    if (!sSet(K_ORDERS + user.id, have)) return 0;
+    sSet(K_ORDERS + "guest", rest);
+    try { sessionStorage.setItem(K_CLAIMED, String(mine.length)); } catch (e) { /* ignore */ }
+    return mine.length;
+  };
 
   /* ------------------------------------------------------------ My Programme store */
   Site.saved = function () { var u = Site.currentUser(); return u ? sGet(K_PROG + u.id, []) : []; };
@@ -303,19 +325,63 @@
     var sh = document.querySelectorAll("[data-share]");
     for (var j = 0; j < sh.length; j++) {
       sh[j].hidden = false;
-      sh[j].addEventListener("click", function () {
-        var title = this.getAttribute("data-share"), url = window.location.href;
-        if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () { /* cancelled */ }); return; }
-        var done = false;
-        try {
-          var t = document.createElement("textarea");
-          t.value = url; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
-          document.body.appendChild(t); t.select(); done = document.execCommand("copy"); t.remove();
-        } catch (e) { done = false; }
-        Site.toast(done ? "Link copied" : "Copy the address from the browser bar to share this page");
-      });
+      sh[j].addEventListener("click", function () { Site.share(this.getAttribute("data-share"), this); });
     }
   }
+
+  /* ------------------------------------------------------------ share
+     Order of tries: the browser's share sheet (only on http and https, and only where it exists), then the clipboard, then the old copy
+     command, then a link box that the visitor can copy by hand. Whatever happens, the visitor sees a message: the button never does nothing. */
+  function legacyCopy(text) {
+    var t = null, ok = false;
+    try {
+      t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.top = "0"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    if (t && t.parentNode) t.parentNode.removeChild(t);
+    return ok;
+  }
+  function copyText(text) {   // resolves to true or false, never rejects
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); }); } catch (e) { /* fall through */ }
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function showLinkBox(url, btn) {
+    var box = document.getElementById("share-box");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "share-box"; box.className = "share-box"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Link to this page");
+      box.innerHTML = '<label for="share-url">Copy this link</label><div class="share-row"><input id="share-url" type="text" readonly>' +
+        '<button type="button" class="btn btn-2 btn-small" id="share-close">Close</button></div><p class="hint">Press Ctrl+C (on a Mac Cmd+C) to copy it, then paste it in a message.</p>';
+      var host = btn.closest(".btn-row") || btn.parentNode;
+      host.parentNode.insertBefore(box, host.nextSibling);
+      box.querySelector("#share-close").addEventListener("click", function () { box.hidden = true; btn.focus(); });
+    }
+    var input = box.querySelector("#share-url");
+    input.value = url; box.hidden = false;
+    input.focus(); input.select();
+    try { input.setSelectionRange(0, url.length); } catch (e) { /* ignore */ }
+  }
+  Site.share = function (title, btn) {
+    var canon = document.querySelector('link[rel="canonical"]'), url = canon && canon.href ? canon.href : window.location.href;   // the public address, also from a downloaded copy
+    function fallback() {
+      copyText(url).then(function (ok) {
+        if (ok) Site.toast("Link copied. Paste it in a message to share this session.");
+        else { Site.toast("Copy the link from the box under the buttons"); showLinkBox(url, btn); }
+      });
+    }
+    if (navigator.share && /^https?:/i.test(url)) {
+      var p;
+      try { p = navigator.share({ title: title, text: title, url: url }); } catch (e) { fallback(); return; }
+      if (p && p.then) p.then(function () { /* the share sheet did its job */ }, function (err) { if (err && err.name === "AbortError") return; fallback(); });
+      else fallback();
+      return;
+    }
+    fallback();
+  };
 
   function addManifest() {   // the web app manifest is only fetched over http(s): a file:// page may not load it
     if (!/^https?:$/.test(window.location.protocol)) return;
@@ -352,6 +418,9 @@
       var dc = Site.clashText(done.id, Site.clashes(Site.saved()));
       Site.toast(dc ? "Saved. " + dc : "Saved to My Programme: " + (done.title || "session"));
     }
+    var claimed = 0;
+    try { claimed = parseInt(sessionStorage.getItem(K_CLAIMED), 10) || 0; sessionStorage.removeItem(K_CLAIMED); } catch (e) { claimed = 0; }
+    if (claimed) Site.toast(claimed + (claimed === 1 ? " order was" : " orders were") + " added to your profile");
     if (!Site.storageOk) {
       var w = document.createElement("p");
       w.className = "banner banner-warn wrap";

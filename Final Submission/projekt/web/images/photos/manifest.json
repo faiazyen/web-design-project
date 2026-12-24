@@ -1,0 +1,552 @@
+{
+ "hero-day": {
+  "ratio": [
+   16,
+   9
+  ],
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "bytes": {
+   "640": 25632,
+   "1280": 71326,
+   "1920": 134258
+  },
+  "mid": 1280,
+  "color": "#ae907b",
+  "source": [
+   "hero-day.jpg",
+   2731
+  ]
+ },
+ "hero-night": {
+  "ratio": [
+   16,
+   9
+  ],
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "bytes": {
+   "640": 20314,
+   "1280": 49414,
+   "1920": 82066
+  },
+  "mid": 1280,
+  "color": "#48382b",
+  "source": [
+   "hero-night.jpg",
+   2731
+  ]
+ },
+ "venue-arena-stage": {
+  "ratio": [
+   4,
+   3
+  ],
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "bytes": {
+   "480": 18260,
+   "800": 40446,
+   "1200": 71844
+  },
+  "mid": 800,
+  "color": "#b0967f",
+  "source": [
+   "venue-arena-stage.jpg",
+   2389
+  ]
+ },
+ "venue-pabellon-brisa": {
+  "ratio": [
+   4,
+   3
+  ],
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "bytes": {
+   "480": 23624,
+   "800": 50266,
+   "1200": 91276
+  },
+  "mid": 800,
+  "color": "#a78670",
+  "source": [
+   "venue-pabellon-brisa.jpg",
+   2389
+  ]
+ },
+ "venue-marea-club": {
+  "ratio": [
+   4,
+   3
+  ],
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "bytes": {
+   "480": 15082,
+   "800": 32034,
+   "1200": 58932
+  },
+  "mid": 800,
+  "color": "#49372b",
+  "source": [
+   "venue-marea-club.jpg",
+   2389
+  ]
+ },
+ "marisol-and-tavo": {
+  "ratio": [
+   3,
+   4
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 19204,
+   "720": 47096,
+   "1080": 88836
+  },
+  "mid": 720,
+  "color": "#8b6f60",
+  "source": [
+   "marisol-and-tavo.jpg",
+   1792
+  ]
+ },
+ "noelia-and-bruno": {
+  "ratio": [
+   3,
+   4
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 16050,
+   "720": 42474,
+   "1080": 84834
+  },
+  "mid": 720,
+  "color": "#91887f",
+  "source": [
+   "noelia-and-bruno.jpg",
+   1792
+  ]
+ },
+ "yara-and-elias": {
+  "ratio": [
+   3,
+   4
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 22086,
+   "720": 55980,
+   "1080": 100730
+  },
+  "mid": 720,
+  "color": "#928779",
+  "source": [
+   "yara-and-elias.jpg",
+   1792
+  ]
+ },
+ "dj-soledad-rey": {
+  "ratio": [
+   3,
+   4
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 16054,
+   "720": 39522,
+   "1080": 69692
+  },
+  "mid": 720,
+  "color": "#5f4336",
+  "source": [
+   "dj-soledad-rey.jpg",
+   1792
+  ]
+ },
+ "dj-hugo-tamarit": {
+  "ratio": [
+   3,
+   4
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 16806,
+   "720": 40914,
+   "1080": 72304
+  },
+  "mid": 720,
+  "color": "#937869",
+  "source": [
+   "dj-hugo-tamarit.jpg",
+   1792
+  ]
+ },
+ "cuarteto-salitre": {
+  "ratio": [
+   3,
+   4
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 25750,
+   "720": 66992,
+   "1080": 121232
+  },
+  "mid": 720,
+  "color": "#433c36",
+  "source": [
+   "cuarteto-salitre.jpg",
+   1792
+  ]
+ },
+ "ola-brava-dance-company": {
+  "ratio": [
+   3,
+   4
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 13248,
+   "720": 32250,
+   "1080": 54744
+  },
+  "mid": 720,
+  "color": "#745a50",
+  "source": [
+   "ola-brava-dance-company.jpg",
+   1792
+  ]
+ },
+ "raiz-viva-ensemble": {
+  "ratio": [
+   3,
+   4
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 21702,
+   "720": 63056,
+   "1080": 118658
+  },
+  "mid": 720,
+  "color": "#987961",
+  "source": [
+   "raiz-viva-ensemble.jpg",
+   1792
+  ]
+ },
+ "g-workshop-circle": {
+  "ratio": [
+   3,
+   2
+  ],
+  "widths": [
+   480,
+   960,
+   1440
+  ],
+  "bytes": {
+   "480": 23804,
+   "960": 62576,
+   "1440": 105816
+  },
+  "mid": 960,
+  "color": "#b8a89b",
+  "source": [
+   "g-workshop-circle.jpg",
+   1792
+  ]
+ },
+ "g-footwork-detail": {
+  "ratio": [
+   3,
+   2
+  ],
+  "widths": [
+   480,
+   960,
+   1440
+  ],
+  "bytes": {
+   "480": 19494,
+   "960": 60314,
+   "1440": 121884
+  },
+  "mid": 960,
+  "color": "#a4795c",
+  "source": [
+   "g-footwork-detail.jpg",
+   1792
+  ]
+ },
+ "g-sunset-social": {
+  "ratio": [
+   3,
+   2
+  ],
+  "widths": [
+   480,
+   960,
+   1440
+  ],
+  "bytes": {
+   "480": 12092,
+   "960": 30928,
+   "1440": 53210
+  },
+  "mid": 960,
+  "color": "#826459",
+  "source": [
+   "g-sunset-social.jpg",
+   1792
+  ]
+ },
+ "g-club-crowd": {
+  "ratio": [
+   3,
+   2
+  ],
+  "widths": [
+   480,
+   960,
+   1440
+  ],
+  "bytes": {
+   "480": 13990,
+   "960": 34034,
+   "1440": 56672
+  },
+  "mid": 960,
+  "color": "#5f5346",
+  "source": [
+   "g-club-crowd.jpg",
+   1792
+  ]
+ },
+ "g-promenade": {
+  "ratio": [
+   3,
+   2
+  ],
+  "widths": [
+   480,
+   960,
+   1440
+  ],
+  "bytes": {
+   "480": 18174,
+   "960": 50290,
+   "1440": 86156
+  },
+  "mid": 960,
+  "color": "#b89c83",
+  "source": [
+   "g-promenade.jpg",
+   1792
+  ]
+ },
+ "g-stage-show": {
+  "ratio": [
+   3,
+   2
+  ],
+  "widths": [
+   480,
+   960,
+   1440
+  ],
+  "bytes": {
+   "480": 12862,
+   "960": 31394,
+   "1440": 51108
+  },
+  "mid": 960,
+  "color": "#4e3c36",
+  "source": [
+   "g-stage-show.jpg",
+   1792
+  ]
+ },
+ "roots-barrio-dusk": {
+  "ratio": [
+   16,
+   9
+  ],
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "bytes": {
+   "640": 30574,
+   "1280": 88432,
+   "1920": 161832
+  },
+  "mid": 1280,
+  "color": "#5a483e",
+  "source": [
+   "roots-barrio-dusk.jpg",
+   2731
+  ]
+ },
+ "roots-requinto": {
+  "ratio": [
+   1,
+   1
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 14582,
+   "720": 37528,
+   "1080": 67314
+  },
+  "mid": 720,
+  "color": "#99704a",
+  "source": [
+   "roots-requinto.jpg",
+   2048
+  ]
+ },
+ "roots-segunda": {
+  "ratio": [
+   1,
+   1
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 15804,
+   "720": 48484,
+   "1080": 92310
+  },
+  "mid": 720,
+  "color": "#a7876d",
+  "source": [
+   "roots-segunda.jpg",
+   2048
+  ]
+ },
+ "roots-bongo": {
+  "ratio": [
+   1,
+   1
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 14912,
+   "720": 39414,
+   "1080": 70948
+  },
+  "mid": 720,
+  "color": "#977555",
+  "source": [
+   "roots-bongo.jpg",
+   2048
+  ]
+ },
+ "roots-guira": {
+  "ratio": [
+   1,
+   1
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 16326,
+   "720": 45930,
+   "1080": 84756
+  },
+  "mid": 720,
+  "color": "#9a7859",
+  "source": [
+   "roots-guira.jpg",
+   2048
+  ]
+ },
+ "roots-bass": {
+  "ratio": [
+   1,
+   1
+  ],
+  "widths": [
+   360,
+   720,
+   1080
+  ],
+  "bytes": {
+   "360": 10628,
+   "720": 28884,
+   "1080": 54254
+  },
+  "mid": 720,
+  "color": "#b0947a",
+  "source": [
+   "roots-bass.jpg",
+   2048
+  ]
+ }
+}

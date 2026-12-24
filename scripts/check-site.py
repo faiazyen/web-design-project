@@ -101,6 +101,7 @@ for k, v in list(titles.items()) + list(descs.items()):
     if len(v) > 1:
         err("not unique (%d pages): %s" % (len(v), k[:60]))
 
+OUTBOUND_LINKS = ("https://www.openstreetmap.org/",)   # links only (the venue map opens OpenStreetMap in a new tab)
 n_links = n_assets = 0
 for rel, p in pages.items():
     base = (WEB / rel).parent
@@ -108,6 +109,9 @@ for rel, p in pages.items():
         if href.startswith(("mailto:", "tel:")):
             continue
         if re.match(r"^[a-z]+://", href) or href.startswith("//"):
+            # a visitor's link to an open map is allowed; nothing is loaded from there and no asset may come from outside
+            if href in p.links and href.startswith(OUTBOUND_LINKS):
+                continue
             err("%s: external reference %s" % (rel, href))
             continue
         path, frag = urldefrag(href)

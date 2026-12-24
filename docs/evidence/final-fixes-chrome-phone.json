@@ -1,0 +1,182 @@
+[
+ {
+  "engine": "chrome",
+  "name": "quantity \"1.5\" shows an error",
+  "ok": true,
+  "detail": "Please enter a whole number of passes, for example 2. A part of a pass is not possible (you entered 1.5)."
+ },
+ {
+  "engine": "chrome",
+  "name": "quantity \"1e1\" shows an error",
+  "ok": true,
+  "detail": "Please enter a whole number of passes, for example 2. A part of a pass is not possible (you entered 1e1)."
+ },
+ {
+  "engine": "chrome",
+  "name": "quantity \"-2\" shows an error",
+  "ok": true,
+  "detail": "Please enter a whole number of passes, for example 2. A part of a pass is not possible (you entered -2)."
+ },
+ {
+  "engine": "chrome",
+  "name": "quantity \"0\" shows an error",
+  "ok": true,
+  "detail": "The Full Pass needs 1 or more."
+ },
+ {
+  "engine": "chrome",
+  "name": "quantity \"11\" shows an error",
+  "ok": true,
+  "detail": "You can order up to 10 passes at a time."
+ },
+ {
+  "engine": "chrome",
+  "name": "quantity 1.5 blocks the order and keeps the focus on the field",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "summary shows a dash, not 1, for 1.5",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "quantity 2 clears the error",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "guest confirmation offers to keep the order in the profile",
+  "ok": true,
+  "detail": "login.html?claim=ATD27-GXWUEG&next=my-programme.html"
+ },
+ {
+  "engine": "chrome",
+  "name": "login page names the order",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "the guest order is in My tickets after sign-up",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "the guest store no longer holds it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "a message says the order was added",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "a guest order with the account's email is claimed at log-in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "share: no share sheet, clipboard works -> 'Link copied'",
+  "ok": true,
+  "detail": "{\"toast\":\"Link copied. Paste it in a message to share this session.\",\"box\":false,\"url\":\"\"}"
+ },
+ {
+  "engine": "chrome",
+  "name": "share: share sheet refuses (NotAllowedError) and clipboard blocked -> link box",
+  "ok": true,
+  "detail": "{\"toast\":\"Copy the link from the box under the buttons\",\"box\":true,\"url\":\"https://faiazyen.github.io/web-design-project/web/sessions/welcome-sea-social-dj-kiko-mar-fri.html\"}"
+ },
+ {
+  "engine": "chrome",
+  "name": "share: visitor cancels the share sheet (AbortError) -> nothing extra",
+  "ok": true,
+  "detail": "{\"toast\":\"\",\"box\":false,\"url\":\"\"}"
+ },
+ {
+  "engine": "chrome",
+  "name": "share: share sheet works -> no box",
+  "ok": true,
+  "detail": "{\"toast\":\"\",\"box\":false,\"url\":\"\"}"
+ },
+ {
+  "engine": "chrome",
+  "name": "no chips and no highlight before a filter is set",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "a chosen filter is highlighted (class is-active, not colour alone)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "a chip per active filter plus Clear all",
+  "ok": true,
+  "detail": "[\"Remove filter Day: Friday 25 June\",\"Remove filter Level: Beginner\",\"Clear all filters\"]"
+ },
+ {
+  "engine": "chrome",
+  "name": "chips stay visible when the filter panel is folded",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "removing a chip clears that filter",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "Clear all removes every chip",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "performers: the name filter shows a chip",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "map: a venue is selected on load",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "map: legend and walking minutes are shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "engine": "chrome",
+  "name": "map: each venue links to OpenStreetMap with coordinates",
+  "ok": true,
+  "detail": "[\"https://www.openstreetmap.org/?mlat=39.4775&mlon=-0.325#map=17/39.4775/-0.325\"]"
+ },
+ {
+  "engine": "chrome",
+  "name": "map: arrow keys move between pins",
+  "ok": true,
+  "detail": "ven-001 -> ven-002"
+ },
+ {
+  "engine": "chrome",
+  "name": "no page errors in the run",
+  "ok": true,
+  "detail": ""
+ }
+]

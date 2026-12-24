@@ -15,11 +15,26 @@
     function chosen() { return radios.filter(function (r) { return r.checked; })[0]; }
     function money(n) { return "€" + n; }
 
+    /* Whole numbers only. "1.5", "1e1", "-2", an empty field and text each get a message the visitor can read and fix. */
+    function checkQty() {
+      var raw = qty.value.trim(), r = chosen(), min = parseInt(r.getAttribute("data-min"), 10);
+      if ((qty.validity && qty.validity.badInput) || raw === "") return { msg: "Please enter how many passes you want, as a whole number such as 2." };
+      if (!/^\d+$/.test(raw)) return { msg: "Please enter a whole number of passes, for example 2. A part of a pass is not possible (you entered " + raw + ")." };
+      var n = parseInt(raw, 10);
+      if (n < min) return { msg: "The " + r.getAttribute("data-name") + " needs " + min + " or more." };
+      if (n > 10) return { msg: "You can order up to 10 passes at a time." };
+      return { n: n };
+    }
+    function showQtyError(final) {
+      var c = checkQty();
+      if (c.msg && !final && qty.value.trim() === "") c = {};   // do not scold an empty field while the visitor is still typing
+      setErr("co-qty-err", c.msg || "", qty);
+    }
+
     function paint() {
-      var r = chosen(), q = parseInt(qty.value, 10);
-      var valid = q >= parseInt(r.getAttribute("data-min"), 10) && q <= 10;
+      var r = chosen(), c = checkQty();
       summary.innerHTML = "<dl class=\"facts grid2\"><dt>Pass</dt><dd>" + Site.esc(r.getAttribute("data-name")) + "</dd><dt>Price each</dt><dd>" + money(r.getAttribute("data-price")) + "</dd><dt>Passes</dt><dd>" +
-        (isNaN(q) ? "–" : q) + "</dd></dl><p class=\"os-total\"><span class=\"vh\">Total </span>" + (valid ? money(parseInt(r.getAttribute("data-price"), 10) * q) : "–") + "</p>";
+        (c.n ? c.n : "–") + "</dd></dl><p class=\"os-total\"><span class=\"vh\">Total </span>" + (c.n ? money(parseInt(r.getAttribute("data-price"), 10) * c.n) : "–") + "</p>";
     }
     function choose(id) {
       radios.forEach(function (r) { r.checked = r.value === id; });
@@ -28,8 +43,9 @@
       if (!(parseInt(qty.value, 10) >= min)) qty.value = String(min);
       paint();
     }
-    form.addEventListener("change", function (e) { if (e.target.name === "pass") choose(e.target.value); else paint(); });
-    qty.addEventListener("input", paint);
+    form.addEventListener("change", function (e) { if (e.target.name === "pass") { choose(e.target.value); showQtyError(false); } else paint(); });
+    qty.addEventListener("input", function () { paint(); showQtyError(false); });
+    qty.addEventListener("blur", function () { showQtyError(true); });
 
     // the Choose buttons on the pass cards and a ?pass= link from the home page
     Array.prototype.forEach.call(document.querySelectorAll("[data-choose]"), function (b) {
@@ -88,7 +104,8 @@
       var shown = Math.min(o.qty, 4), tickets = "";
       for (var i = 1; i <= shown; i++) tickets += ticketHtml(o, i);
       var when = new Date(o.ts).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
-      var guest = Site.currentUser() ? "" : '<p class="meta">You are not logged in, so this order is kept in this browser as a guest order. <a href="login.html?next=tickets.html">Log in</a> before ordering to see your orders in My Programme.</p>';
+      var guest = Site.currentUser() ? "" : '<div class="banner guest-note" role="note"><p><strong>Guest order.</strong> This order is saved in this browser as a guest order. Log in or sign up to keep it in your profile.</p>' +
+        '<p><a class="btn btn-small" href="login.html?claim=' + encodeURIComponent(o.id) + '&amp;next=my-programme.html">Log in or sign up to keep this order</a></p></div>';
       conf.innerHTML = '<h2 id="oc-h" tabindex="-1">' + (fresh ? "Order confirmed (demo)" : "Your demo order") + "</h2>" +
         '<p class="lede">Thank you, <strong>' + Site.esc(o.name) + "</strong>. Your order number is <strong class=\"order-no\">" + o.id + "</strong>. Nothing was charged and no email was sent.</p>" +
         '<dl class="facts grid2"><dt>Pass</dt><dd>' + Site.esc(o.passName) + "</dd><dt>Passes</dt><dd>" + o.qty + "</dd><dt>Total</dt><dd>" + money(o.total) + "</dd><dt>Email</dt><dd>" + Site.esc(o.email) + "</dd><dt>Ordered</dt><dd>" + Site.esc(when) + "</dd></dl>" +
@@ -113,8 +130,8 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var r = chosen(), q = parseInt(qty.value, 10), min = parseInt(r.getAttribute("data-min"), 10), bad = [];
-      var qMsg = isNaN(q) ? "Please enter how many passes you want." : (q < min ? "The " + r.getAttribute("data-name") + " needs " + min + " or more." : (q > 10 ? "You can order up to 10 passes at a time." : ""));
+      var r = chosen(), cq = checkQty(), q = cq.n, bad = [];
+      var qMsg = cq.msg || "";
       setErr("co-qty-err", qMsg, qty); if (qMsg) bad.push(qty);
       var nMsg = nameEl.value.trim() ? "" : "Please enter your name."; setErr("co-name-err", nMsg, nameEl); if (nMsg) bad.push(nameEl);
       var v = emailEl.value.trim(), eMsg = !v ? "Please enter your email." : (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "Please enter an email like name@example.com." : "");

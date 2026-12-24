@@ -554,3 +554,66 @@ td { border-bottom: 0; }
   .mood:hover .tile-img, .portrait-link:hover .portrait-img, .venue-tile:hover .tile-img, .plan-card:hover { transform: none; }
   @view-transition { navigation: none; }
 }
+
+/* ---------------------------------------------------------------- share: link box shown when no share sheet or clipboard is available */
+.share-box { margin: var(--s3) 0 var(--s4); padding: var(--s3) var(--s4); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-lg); max-width: 36rem; }
+.share-box[hidden] { display: none; }
+.share-box label { display: block; font-weight: 700; margin-bottom: var(--s2); }
+.share-row { display: flex; gap: var(--s2); align-items: stretch; flex-wrap: wrap; }
+.share-row input { flex: 1 1 14rem; min-width: 0; min-height: 44px; padding: 0 var(--s3); font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--r-md, 8px); }
+.share-box .hint { margin: var(--s2) 0 0; }
+
+/* ---------------------------------------------------------------- active filters (Programme and Performers)
+   A filter that is set gets a thick accent border, a tinted background, bold text and a check mark, so it does not rely on colour alone.
+   Removable chips under the filters stay visible when the filter panel is folded on a phone. Mobile first: no media query needed. */
+.field.is-active { position: relative; }
+.field.is-active::after { content: "\2713"; content: "\2713" / ""; position: absolute; top: 0; right: 0; font-weight: 800; line-height: 1.5; color: var(--sea); }
+.field.is-active label { font-weight: 800; padding-right: var(--s6); }
+.field.is-active select, .field.is-active input { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background-color: var(--tag-bg); font-weight: 700; }
+.filters.has-active { border: 2px solid var(--primary); }
+.active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin: 0 0 var(--s4); }
+.active-filters[hidden] { display: none; }
+.af-label { font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; margin: 0; padding: 0; }
+.chips li { max-width: none; margin: 0; padding: 0; }
+.chip { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); font: inherit; font-size: var(--fs-s); font-weight: 700; color: var(--tag-fg); background: var(--tag-bg); border: 2px solid var(--primary); border-radius: var(--r-pill); cursor: pointer; }
+.chip:hover { background: var(--primary); color: var(--on-primary); }
+.chip-clear { background: transparent; color: var(--text); border-style: dashed; border-color: var(--border-strong); }
+.chip-clear:hover { background: var(--text); color: var(--bg); }
+
+/* ---------------------------------------------------------------- venue map, improved (labels, legend, walking minutes, colour per venue, side by side on wide screens) */
+.m-street { fill: none; stroke: var(--road); stroke-width: 3; opacity: 0.45; }
+.m-prom { fill: var(--road); opacity: 0.3; }
+.m-compass circle { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.5; }
+.m-north { fill: var(--primary); }
+.m-bar { fill: none; stroke: var(--text); stroke-width: 3; }
+.m-lbl { position: absolute; transform: translate(-50%, -50%); font-size: 14px; font-weight: 700; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; color: var(--text); pointer-events: none; }
+.m-lbl-v { writing-mode: vertical-rl; }
+.m-lbl-sea { color: #FFF7EC; }   /* light text on the dark sea in both looks (5.6:1 on the Day sea, 10:1 on the Night sea) */
+.m-lbl-bar { transform: translate(0, -50%); letter-spacing: 0.04em; text-transform: none; }
+.m-min { position: absolute; transform: translate(-50%, -50%); padding: 3px 7px; font-size: 14px; font-weight: 700; line-height: 1; white-space: nowrap; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-pill); pointer-events: none; }
+/* pin colours follow the concept: sand (beach, by day), sea (pavilion), dark (club, at night). The selected pin stays red or coral with a ring, so colour is not the only sign. */
+.tone-sand { --pin-bg: #F6D9A8; --pin-fg: #1B2A41; }
+.tone-sea { --pin-bg: #CFE9EA; --pin-fg: #1B2A41; }
+.tone-night { --pin-bg: #1B2A41; --pin-fg: #FFF7EC; }
+:root[data-theme="night"] .tone-sand { --pin-bg: #5A5148; --pin-fg: #FDF3E7; }
+:root[data-theme="night"] .tone-sea { --pin-bg: #1F5560; --pin-fg: #FDF3E7; }
+:root[data-theme="night"] .tone-night { --pin-bg: #46387A; --pin-fg: #FDF3E7; }
+.pin { z-index: 1; justify-content: center; padding: 0 var(--s1); background: var(--pin-bg, var(--surface)); color: var(--pin-fg, var(--text)); }
+.pin[aria-pressed="true"] { z-index: 2; box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--primary); }
+/* on a phone the pins show only their number (the key below names them); the name stays in the accessible name */
+.pin-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.map-legend { display: none; list-style: none; margin: var(--s3) 0 var(--s2); padding: 0; }
+.js .map-legend { display: grid; gap: var(--s2); }
+.map-legend li { display: flex; align-items: center; gap: var(--s2); max-width: none; margin: 0; font-size: var(--fs-s); }
+.legend-pin { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 2px solid var(--border-strong); border-radius: 50%; background: var(--pin-bg, var(--surface)); color: var(--pin-fg, var(--text)); font-weight: 700; }
+.legend-route { flex: none; width: 28px; height: 0; border-top: 3px dashed var(--sea); }
+@media (min-width: 600px) {
+  .pin { padding: 0 var(--s3) 0 var(--s1); }
+  .pin-name { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
+}
+@media (min-width: 900px) {
+  .js .map-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
+  .js .map-col .venue-map { max-width: none; margin-bottom: var(--s3); }
+  .js .map-detail .map-panel { max-width: none; }
+}

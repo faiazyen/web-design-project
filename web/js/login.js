@@ -5,12 +5,15 @@
     var p = Site.params();
     var next = /^[a-z0-9\/-]+\.html(\?[^#\s]*)?$/i.test(p.next || "") && (p.next || "").indexOf("..") === -1 ? p.next : "my-programme.html";
     var reason = document.getElementById("reason");
-    if (p.reason === "save") { reason.hidden = false; reason.textContent = "Log in or sign up to save sessions to your own programme. We will bring you back and save it."; }
+    var claim = /^ATD27-[A-Z0-9]{6}$/.test(p.claim || "") ? p.claim : "";   // the demo order that the visitor wants to keep
+    if (claim) { reason.hidden = false; reason.textContent = "Log in or sign up to keep your demo order " + claim + " in your profile. We will add it for you."; }
+        if (p.reason === "save") { reason.hidden = false; reason.textContent = "Log in or sign up to save sessions to your own programme. We will bring you back and save it."; }
 
     if (Site.currentUser()) {
+      var n = claim ? Site.claimGuestOrders(Site.currentUser(), { claimId: claim }) : 0;
       var box = document.createElement("p");
       box.className = "banner";
-      box.innerHTML = "You are logged in as <strong>" + Site.esc(Site.currentUser().name) + '</strong>. <a href="' + Site.esc(next) + '">Continue</a>';
+      box.innerHTML = "You are logged in as <strong>" + Site.esc(Site.currentUser().name) + '</strong>. ' + (n ? "Your demo order was added to your profile. " : "") + '<a href="' + Site.esc(next) + '">Continue</a>';
       document.querySelector(".layout-two").before(box);
     }
 
@@ -31,6 +34,7 @@
       if (bad.length) { document.getElementById(bad[0]).focus(); return; }
       var res = Site.signUp(name, email);
       if (res.error) { setErr("su-email-err", res.error, "su-email"); document.getElementById("su-email").focus(); return; }
+      Site.claimGuestOrders(res.user, { claimId: claim });
       window.location.href = next;
     });
 
@@ -42,6 +46,7 @@
       if (bad.length) { document.getElementById(bad[0]).focus(); return; }
       var res = Site.logIn(email);
       if (res.error) { setErr("li-email-err", res.error, "li-email"); document.getElementById("li-email").focus(); return; }
+      Site.claimGuestOrders(res.user, { claimId: claim });
       window.location.href = next;
     });
   });

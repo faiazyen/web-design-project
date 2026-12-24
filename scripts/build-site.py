@@ -331,7 +331,13 @@ QUIZ = [
     ("How do you hear the music?", ["I count to stay on the beat", "I feel the main beat", "I follow the guitar and bass and play with the pauses"]),
     ("How about social dancing?", ["I have never danced at a social", "I dance a few songs a night", "I dance most of the night with different partners"]),
 ]
-PINS = {"ven-001": (400, 120), "ven-002": (150, 190), "ven-003": (330, 300)}   # position on the schematic map (600 x 400)
+MAP_SCALE = 1.2   # map units per metre: the map is 600 x 400 units, north is up, so 100 m are 120 units
+_lat0 = sum(v["geo"]["latitude"] for v in D["venues"]) / len(D["venues"])
+_west, _north = min(v["geo"]["longitude"] for v in D["venues"]), max(v["geo"]["latitude"] for v in D["venues"])
+# pin positions come from the venue coordinates, so distances between the pins are to scale (the shore and the streets are drawn by hand)
+PINS = {v["id"]: (round(90 + (v["geo"]["longitude"] - _west) * 111320 * math.cos(math.radians(_lat0)) * MAP_SCALE),
+                  round(80 + (_north - v["geo"]["latitude"]) * 111000 * MAP_SCALE)) for v in D["venues"]}
+PIN_TONE = {"ven-001": "sand", "ven-002": "sea", "ven-003": "night"}   # pin colour: beach by day, pavilion, club at night
 
 
 def metres(a, b):
@@ -355,22 +361,44 @@ def quiz_html():
 
 
 def map_html():
-    pins = "".join('<button class="pin" type="button" data-venue="%s" aria-pressed="false" aria-controls="panel-%s" style="left:%.1f%%;top:%.1f%%"><b aria-hidden="true">%d</b> %s</button>' % (
-        v["id"], v["id"], PINS[v["id"]][0] / 6, PINS[v["id"]][1] / 4, i, esc(v["name"])) for i, v in enumerate(D["venues"], 1))
-    a, b, c = (PINS[v["id"]] for v in D["venues"])
-    art = ('<svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="m-land" width="600" height="400"/>'
-           '<path class="m-sand" d="M450 0 H505 Q520 200 500 400 H455 Q470 200 450 0Z"/><path class="m-sea" d="M505 0 H600 V400 H500 Q520 200 505 0Z"/>'
-           '<path class="m-wave" d="M530 60 q15 -8 30 0 t30 0 M525 150 q15 -8 30 0 t30 0 M535 250 q15 -8 30 0 t30 0 M525 340 q15 -8 30 0 t30 0"/>'
-           '<line class="m-road" x1="430" y1="0" x2="430" y2="400"/><path class="m-walk" d="M%d %d L%d %d L%d %d L%d %d"/></svg>') % (a[0], a[1], b[0], b[1], c[0], c[1], a[0], a[1])
-    names = {v["id"]: v["name"] for v in D["venues"]}
-    ids = [v["id"] for v in D["venues"]]
+    vs = D["venues"]
+    ids = [v["id"] for v in vs]
+    names = {v["id"]: v["name"] for v in vs}
+    pins = "".join('<button class="pin tone-%s" type="button" data-venue="%s" aria-pressed="false" aria-controls="panel-%s" style="left:%.1f%%;top:%.1f%%"><b aria-hidden="true">%d</b><span class="pin-name">%s</span></button>' % (
+        PIN_TONE.get(v["id"], "sea"), v["id"], v["id"], PINS[v["id"]][0] / 6, PINS[v["id"]][1] / 4, i, esc(v["name"])) for i, v in enumerate(vs, 1))
+    a, b, c = (PINS[i] for i in ids[:3])
+    # walking minutes on each route segment (same rule as the list below: 80 m a minute, at least one)
+    segs = [(0, 1), (1, 2), (2, 0)]
+    mins = ""
+    for i, j in segs:
+        m = metres(VEN[ids[i]]["geo"], VEN[ids[j]]["geo"])
+        x, y = (PINS[ids[i]][0] + PINS[ids[j]][0]) / 2, (PINS[ids[i]][1] + PINS[ids[j]][1]) / 2
+        mins += '<span class="m-min" aria-hidden="true" style="left:%.1f%%;top:%.1f%%">%d min</span>' % (x / 6, y / 4, max(1, round(m / 80)))
+    bar = 100 * MAP_SCALE
+    art = ('<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><rect class="m-land" width="600" height="400"/>'
+           '<path class="m-street" d="M0 340 H460 M255 0 V340 M0 255 H255 M255 150 H460"/>'
+           '<rect class="m-prom" x="458" y="0" width="26" height="400"/><line class="m-road" x1="471" y1="0" x2="471" y2="400"/>'
+           '<path class="m-sand" d="M484 0 H548 Q562 200 544 400 H484Z"/><path class="m-sea" d="M548 0 H600 V400 H544 Q562 200 548 0Z"/>'
+           '<path class="m-wave" d="M566 70 q12 -7 24 0 M562 160 q12 -7 24 0 M570 250 q12 -7 24 0 M562 340 q12 -7 24 0"/>'
+           '<path class="m-walk" d="M%d %d L%d %d L%d %d L%d %d"/>'
+           '<g class="m-compass"><circle cx="34" cy="38" r="22"/><path class="m-north" d="M34 20 L41 46 L34 41 L27 46Z"/></g>'
+           '<path class="m-bar" d="M20 372 V382 M20 377 H%d M%d 372 V382"/></svg>') % (a[0], a[1], b[0], b[1], c[0], c[1], a[0], a[1], 20 + bar, 20 + bar)
+    bar_left = (20 + bar) / 6 + 1.5
+    labels = ('<span class="m-lbl m-n" aria-hidden="true" style="left:5.7%;top:17%">N</span>'
+              '<span class="m-lbl m-lbl-v m-lbl-prom" aria-hidden="true" style="left:73.5%;top:30%">Promenade</span>'
+              '<span class="m-lbl m-lbl-v m-lbl-beach" aria-hidden="true" style="left:86%;top:50%">Beach</span>'
+              '<span class="m-lbl m-lbl-v m-lbl-sea" aria-hidden="true" style="left:95.5%;top:50%">Sea</span>'
+              '<span class="m-lbl m-lbl-bar" aria-hidden="true" style="left:' + ("%.1f" % bar_left) + '%;top:93%">about 100 m</span>')
+    legend = "".join('<li><span class="legend-pin tone-%s" aria-hidden="true">%d</span> %s <span class="meta">(%s)</span></li>' % (
+        PIN_TONE.get(v["id"], "sea"), i, esc(v["name"]), esc(v["setting"])) for i, v in enumerate(vs, 1))
+    legend = ('<ul class="map-legend plain" aria-label="Map key">%s<li><span class="legend-route" aria-hidden="true"></span> Dashed line: walking route, with the minutes on it</li></ul>') % legend
     walks = ""
     for i in range(3):
         for j in range(i + 1, 3):
             m = metres(VEN[ids[i]]["geo"], VEN[ids[j]]["geo"])
             walks += "<li>%s to %s: about %d m, a %d minute walk</li>" % (esc(names[ids[i]]), esc(names[ids[j]]), round(m, -1), max(1, round(m / 80)))
     panels = ""
-    for v in D["venues"]:
+    for v in vs:
         ac = v["accessibility"]
         lists = ""
         for d in D["days"]:
@@ -378,15 +406,18 @@ def map_html():
             lists += '<div class="map-day" data-day="%s"><h4>%s (%d sessions)</h4><ul class="plain compact">%s</ul></div>' % (
                 d["id"], esc(date_long(d["id"])), len(its), "".join('<li><time datetime="%s">%s</time> <a href="sessions/%s.html">%s</a></li>' % (esc(x["start"]), x["start"][11:16], x["slug"], esc(x["title"])) for x in its))
         opts = "".join('<option value="%s">%s</option>' % (d["id"], esc(date_long(d["id"]))) for d in D["days"])
+        lat, lon = v["geo"]["latitude"], v["geo"]["longitude"]
+        osm = 'https://www.openstreetmap.org/?mlat=%s&amp;mlon=%s#map=17/%s/%s' % (lat, lon, lat, lon)
         panels += ('<article class="map-panel card" id="panel-%s" data-venue="%s" aria-labelledby="mp-%s"><h3 id="mp-%s">%s</h3><p class="meta">%s · capacity %s</p>%s'
                    '<ul><li>Step-free: %s</li><li>Accessible toilets: %s</li><li>Quiet space: %s</li></ul><p>%s</p>'
                    '<div class="field day-pick" hidden><label for="day-%s">Show sessions on</label><select id="day-%s">%s</select></div>%s'
-                   '<p><a href="venues/%s.html">Full page for %s</a></p></article>') % (
+                   '<p><a href="venues/%s.html">Full page for %s</a> · <a href="%s" target="_blank" rel="noopener">Open in OpenStreetMap (opens in a new tab)</a></p></article>') % (
             v["id"], v["id"], v["id"], v["id"], esc(v["name"]), esc(v["setting"].capitalize()), v["capacity"], address_html(v), "Yes" if ac["stepFree"] else "No",
-            "Yes" if ac["accessibleToilets"] else "No", "Yes" if ac["quietSpace"] else "No", esc(ac["notes"]), v["id"], v["id"], opts, lists, v["slug"], esc(v["name"]))
-    return ('<div class="map-section"><h2 id="map-h">Venue map</h2><p>A schematic map, not to scale. Select a venue to see its access facts and its sessions for each day.</p>'
-            '<div class="venue-map" id="venue-map">%s%s</div><p class="meta map-hint" id="map-hint">No venue selected yet.</p>'
-            '<div id="map-detail" aria-live="polite">%s</div><h3>Walking between venues</h3><ul>%s</ul></div>') % (art, pins, panels, walks)
+            "Yes" if ac["accessibleToilets"] else "No", "Yes" if ac["quietSpace"] else "No", esc(ac["notes"]), v["id"], v["id"], opts, lists, v["slug"], esc(v["name"]), osm)
+    return ('<div class="map-section"><h2 id="map-h">Venue map</h2><p>A simplified map with north at the top. The distances between the pins are to scale (see the bar). The shore and the streets are drawn by hand. '
+            'Select a venue to see its access facts and its sessions for each day.</p>'
+            '<div class="map-layout"><div class="map-col"><div class="venue-map" id="venue-map" role="group" aria-label="Map of the three venues">%s%s%s%s</div>%s<p class="meta map-hint" id="map-hint">No venue selected yet.</p></div>'
+            '<div id="map-detail" class="map-detail" aria-live="polite">%s</div></div><h3>Walking between venues</h3><ul>%s</ul></div>') % (art, labels, mins, pins, legend, panels, walks)
 
 
 # ---------------------------------------------------------------- home
@@ -565,7 +596,8 @@ def build_programme():
     form = ('<details class="filters" id="filters" open><summary>Filters <span id="filter-badge"></span></summary>'
             '<form id="filter-form" action="programme.html" method="get"><fieldset><legend class="vh">Filter the sessions</legend>%s%s%s%s%s%s'
             '<button type="button" class="btn btn-2" id="clear">Clear all filters</button></fieldset></form>'
-            '<p class="hint level-link"><a href="#quiz-h">Not sure which level fits? Level guide and 5-question quiz</a></p></details>') % (
+            '<p class="hint level-link"><a href="#quiz-h">Not sure which level fits? Level guide and 5-question quiz</a></p></details>'
+            '<div class="active-filters" id="active-filters" hidden><span class="af-label" id="af-label">Active filters:</span><ul class="chips plain" aria-labelledby="af-label"></ul></div>') % (
         sel("f-day", "day", "Day", "All days", [(d["id"], date_long(d["id"])) for d in D["days"]]),
         sel("f-venue", "venue", "Venue", "All venues", [(v["id"], v["name"]) for v in D["venues"]]),
         sel("f-type", "type", "Type", "All types", [(t["id"], t["label"]) for t in CAT["types"]]),
@@ -648,6 +680,7 @@ def build_performers():
                      img="g-stage-show", kicker="The lineup")
     controls = ('<form id="pf" class="filter-row" role="search" aria-label="Filter performers" action="performers.html" method="get"><div class="field"><label for="p-name">Find an artist by name</label>'
                 '<input id="p-name" name="name" type="search" autocomplete="off"></div><div class="field"><label for="p-type">Type</label><select id="p-type" name="type"><option value="">All types</option>%s</select></div></form>'
+                '<div class="active-filters" id="active-filters" hidden><span class="af-label" id="af-label">Active filters:</span><ul class="chips plain" aria-labelledby="af-label"></ul></div>'
                 '<p class="count" id="count" role="status" aria-live="polite">Showing all %d performers</p><div id="none" class="empty" hidden><p><strong>No performer matches.</strong></p><p>Try fewer letters or choose All types.</p></div>') % (types, len(D["performers"]))
     groups = ('<section class="perf-group" aria-labelledby="g-head"><h2 id="g-head">Headliners</h2><ul class="portraits plain">%s</ul></section>'
               '<section class="perf-group" aria-labelledby="g-all"><h2 id="g-all">All other artists</h2><ul class="grid grid-3 plain">%s</ul></section>'
@@ -759,8 +792,8 @@ def checkout_html():
             '<p class="lede">This is a demonstration: no payment is taken and no real ticket is issued. Your order and a demo ticket are kept in this browser only.</p>'
             '<div class="checkout-grid" id="checkout-grid"><form id="order-form" novalidate>'
             '<fieldset class="co-step"><legend>1. Choose your pass</legend><div class="choices pass-choices">%s</div>'
-            '<div class="field"><label for="co-qty">Number of passes</label><input id="co-qty" name="qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-describedby="co-qty-hint co-qty-err">'
-            '<p class="hint" id="co-qty-hint">From 1 to 10. The Group Full Pass needs 4 or more.</p><p class="error" role="alert" id="co-qty-err" hidden></p></div></fieldset>'
+            '<div class="field"><label for="co-qty">Number of passes</label><input id="co-qty" name="qty" type="number" min="1" max="10" step="1" value="1" inputmode="numeric" aria-describedby="co-qty-hint co-qty-err">'
+            '<p class="hint" id="co-qty-hint">Whole numbers from 1 to 10. The Group Full Pass needs 4 or more.</p><p class="error" role="alert" id="co-qty-err" hidden></p></div></fieldset>'
             '<fieldset class="co-step"><legend>2. Your details</legend>'
             '<div class="field"><label for="co-name">Name</label><input id="co-name" name="name" type="text" autocomplete="name" required aria-describedby="co-name-err"><p class="error" role="alert" id="co-name-err" hidden></p></div>'
             '<div class="field"><label for="co-email">Email</label><input id="co-email" name="email" type="email" autocomplete="email" required aria-describedby="co-email-err"><p class="error" role="alert" id="co-email-err" hidden></p></div>'
