@@ -100,7 +100,7 @@ Generating 56 portraits is a lot. My recommendation: **12 illustrated avatars** 
 ## 5. Decisions (team, 2026-11-03)
 1. Palette: **A, Golden Hour**.
 2. Fonts: **Fraunces + Source Sans 3**, bundled locally in `web/fonts/`.
-3. Performer images: **12 illustrated avatars** (4 types x 3 colour variants) for the 56 non-featured performers. The 8 featured performers get individual images. This changes the image paths of those 56 performers in `data.json` later, as a small logged change.
+3. Performer images: **12 illustrated avatars** (4 types x 3 colour variants) for the 56 non-featured performers. The 8 featured performers get individual images. This changes the image paths of those 56 performers in `data.json` later, as a small logged change. **Replaced on 2026-12-25:** each of the 56 now has an individual logo (`scripts/make-logos.py`), after the teacher asked for pictures and logos.
 4. First images to generate: 1, 3, 4 and 5 from the Priority 1 table (hero by day, and the three venues).
 
 ## 6. Decisions (team, 2026-12-01, Seminar 5)

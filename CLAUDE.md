@@ -28,7 +28,7 @@ Repo and folder name stay **web-design-project**.
 
 ## Design decisions (team, 2026-11-03)
 - Brand look for the real build: palette A "Golden Hour", fonts Fraunces + Source Sans 3 (bundled locally),
-  12 illustrated avatars for the 56 non-featured performers. Details and hex values: docs/design-kit.md.
+  an individual generated logo for each of the 56 non-featured performers (replaced the 12 shared avatars on 2026-12-25). Details and hex values: docs/design-kit.md.
 - The Seminar 3 prototype (prototype/) is mid-fidelity grayscale and frozen after Seminar 3.
 
 ## Design decisions (team, 2026-12-01, Seminar 5)

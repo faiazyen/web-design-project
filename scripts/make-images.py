@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the vector images for web/images (avatars, venue scenes, logo, social card source).
+"""Write the vector images for web/images (venue scenes, logo, social card source).
 
 Usage:  python3 scripts/make-images.py
 These images are original vector drawings made by Claude Code (AI), in the Golden Hour palette.
@@ -9,49 +9,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web" / "images"
-(OUT / "avatars").mkdir(parents=True, exist_ok=True)
 (OUT / "venues").mkdir(parents=True, exist_ok=True)
 
 CREAM, INK, CORAL, SEA, GOLD = "#FFF7EC", "#1B2A41", "#C93A22", "#0B6E77", "#F2A33A"
-VARIANTS = {  # background, figure, accent
-    "a": (CORAL, CREAM, GOLD),
-    "b": (SEA, CREAM, GOLD),
-    "c": (GOLD, INK, CORAL),
-}
-
-
 def svg(w, h, body, label=None):
     role = ' role="img" aria-label="%s"' % label if label else ' aria-hidden="true"'
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d"%s>%s</svg>\n'
             % (w, h, w, h, role, body))
-
-
-def person(cx, cy, r, fg, scale=1.0):
-    """Head and shoulders, centred on cx, head centre at cy."""
-    bw = r * 2.6
-    top = cy + r + 4
-    return ('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>'
-            '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>'
-            % (cx, cy, r, fg, cx - bw, 130, cx - bw, top, cx, top, cx + bw, top, cx + bw, 130, fg))
-
-
-def avatar(kind, variant):
-    bg, fg, ac = VARIANTS[variant]
-    clip = '<clipPath id="c"><circle cx="60" cy="60" r="60"/></clipPath>'
-    inner = '<rect width="120" height="120" fill="%s"/>' % bg
-    if kind == "instructor":   # a dance pair
-        inner += person(44, 50, 11, fg) + person(78, 46, 12, ac)
-    elif kind == "dj":         # head, headphones, deck
-        inner += person(60, 52, 15, fg)
-        inner += '<path d="M40 52 A20 20 0 0 1 80 52" fill="none" stroke="%s" stroke-width="5" stroke-linecap="round"/>' % ac
-        inner += '<rect x="33" y="48" width="9" height="16" rx="4" fill="%s"/><rect x="78" y="48" width="9" height="16" rx="4" fill="%s"/>' % (ac, ac)
-        inner += '<rect x="26" y="98" width="68" height="14" rx="4" fill="%s"/><circle cx="46" cy="105" r="5" fill="%s"/><circle cx="74" cy="105" r="5" fill="%s"/>' % (ac, bg, bg)
-    elif kind == "music":      # musician with a note
-        inner += person(46, 52, 14, fg)
-        inner += '<circle cx="88" cy="84" r="8" fill="%s"/><rect x="94" y="40" width="5" height="45" fill="%s"/><path d="M99 40 q18 6 12 24 q-4 -12 -12 -14 Z" fill="%s"/>' % (ac, ac, ac)
-    else:                      # show team: a line of dancers
-        inner += person(26, 56, 9, fg) + person(60, 46, 11, ac) + person(94, 56, 9, fg)
-    return svg(120, 120, "<defs>%s</defs><g clip-path=\"url(#c)\">%s</g>" % (clip, inner))
 
 
 def sky(id_, c1, c2, c3):
@@ -118,14 +82,11 @@ def social():
 
 def main():
     n = 0
-    for kind in ("instructor", "dj", "music", "team"):
-        for v in "abc":
-            (OUT / "avatars" / ("%s-%s.svg" % (kind, v))).write_text(avatar(kind, v), encoding="utf-8"); n += 1
     for name, fn in (("arena-stage", arena), ("pabellon-brisa", pavilion), ("marea-club", club)):
         (OUT / "venues" / (name + ".svg")).write_text(fn(), encoding="utf-8"); n += 1
     (OUT / "logo.svg").write_text(logo(), encoding="utf-8")
     (OUT / "social-card.svg").write_text(social(), encoding="utf-8")
-    print("wrote %d avatar and venue images, logo.svg and social-card.svg in %s" % (n, OUT.relative_to(ROOT)))
+    print("wrote %d venue images, logo.svg and social-card.svg in %s" % (n, OUT.relative_to(ROOT)))
 
 
 if __name__ == "__main__":

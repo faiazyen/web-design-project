@@ -741,10 +741,10 @@ window.FESTIVAL_DATA = {
       "bio": "Ilena Quispe and Dario Mena met in a contemporary dance class in Lima and still start every lesson with two minutes of silence. Their teaching is slow and patient: body isolations first, speed later, and plenty of attention to how a follower reads the lead through the frame. They teach Friday's connection class for followers and a careful class on dips and safe transitions for advanced leaders.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-b.svg",
-        "alt": "Illustrated avatar for Ilena & Dario, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/ilena-and-dario.svg",
+        "alt": "Logo of Ilena & Dario, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -808,10 +808,10 @@ window.FESTIVAL_DATA = {
       "bio": "Katia Orlov and Leandro Pires teach in Lisbon, where they film every class, with permission, and send each student a slow-motion clip afterwards. Their lessons are about weight changes, spins and smooth exits, the parts of a dance people only notice when they go wrong. At the festival they teach follower styling on the sand and share the advanced class on dips with Ilena and Dario.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-b.svg",
-        "alt": "Illustrated avatar for Katia & Leandro, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/katia-and-leandro.svg",
+        "alt": "Logo of Katia & Leandro, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -831,10 +831,10 @@ window.FESTIVAL_DATA = {
       "bio": "Amparo Ruiz and Joaquín Lledó run a small studio in Alicante and live by one rule: if a move needs a pull, it is not ready. They teach clear lead and follow for social dancing, with turn patterns that link without stopping. Their two classes, turn patterns on Friday and lead variations on Sunday, suit anyone who knows the basic step and wants social dances to feel less rehearsed.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-c.svg",
-        "alt": "Illustrated avatar for Amparo & Joaquín, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/amparo-and-joaquin.svg",
+        "alt": "Logo of Amparo & Joaquín, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -854,10 +854,10 @@ window.FESTIVAL_DATA = {
       "bio": "Zoe Laurent and Matteo Ricci teach in Lyon with a different playlist for every group, because they believe musicality cannot be taught with one song. They show how to hear the breaks, play with the structure of a song and lead spins without pulling. At the festival they teach spins for intermediate leaders on Friday and body isolations for advanced followers on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-a.svg",
-        "alt": "Illustrated avatar for Zoe & Matteo, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/zoe-and-matteo.svg",
+        "alt": "Logo of Zoe & Matteo, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -876,10 +876,10 @@ window.FESTIVAL_DATA = {
       "bio": "Camila Duarte and Ostap Melnyk met dancing in Warsaw, where they run a weekly open floor for beginners. They teach styling, shadow work and dancing apart, always with respect for posture and counting. They teach the lead basics on Saturday and an advanced class on hitting the accents of a song on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-b.svg",
-        "alt": "Illustrated avatar for Camila & Ostap, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/camila-and-ostap.svg",
+        "alt": "Logo of Camila & Ostap, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -899,10 +899,10 @@ window.FESTIVAL_DATA = {
       "bio": "Nerea Aguirre and Fidel Cabrera bring a Havana salsa background to bachata, and Fidel starts every class with a rumba warm-up that wakes up the hips. They teach the Latin social fundamentals that carry from salsa into bachata: timing, weight and a relaxed upper body. Their three classes run from clear signals for beginner leaders to fast Dominican footwork for advanced dancers.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-c.svg",
-        "alt": "Illustrated avatar for Nerea & Fidel, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/nerea-and-fidel.svg",
+        "alt": "Logo of Nerea & Fidel, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -921,10 +921,10 @@ window.FESTIVAL_DATA = {
       "bio": "Lourdes Peña and Pavel Horák teach in Prague and always teach the way out of a move before the move itself. Their speciality is dips, transitions and safe partner support, taught slowly and with a lot of listening. At the festival they share the slow musicality class on Friday with Dalia and Kofi, and the advanced class on body isolations on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-a.svg",
-        "alt": "Illustrated avatar for Lourdes & Pavel, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/lourdes-and-pavel.svg",
+        "alt": "Logo of Lourdes & Pavel, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -943,10 +943,10 @@ window.FESTIVAL_DATA = {
       "bio": "Greta Lindqvist and Isaías Cordero teach in Stockholm. Their lessons are built around tempo, breathing and relaxed posture, and their advice to nervous dancers is simple: hum the melody. They teach how to keep following through the musical breaks on Saturday and share the advanced musicality class on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-b.svg",
-        "alt": "Illustrated avatar for Greta & Isaías, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/greta-and-isaias.svg",
+        "alt": "Logo of Greta & Isaías, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -966,10 +966,10 @@ window.FESTIVAL_DATA = {
       "bio": "Dalia Haddad and Kofi Mensah teach in Berlin and keep a no-choreography rule in every class. Everything they teach is meant for a crowded dance floor: improvisation, floor craft and listening to your partner. Join them for slow musicality on Friday or for the farewell class on social dance skills on Sunday evening.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-c.svg",
-        "alt": "Illustrated avatar for Dalia & Kofi, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dalia-and-kofi.svg",
+        "alt": "Logo of Dalia & Kofi, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -989,10 +989,10 @@ window.FESTIVAL_DATA = {
       "bio": "Ruth Calderón and Anselmo Paz come from Cali, the salsa capital of Colombia, and Anselmo grew up in a family of percussionists. They teach salsa timing to bachata dancers and bachata footwork to salsa dancers. Come to the fusion footwork class on Saturday or the farewell salsa class on the beach on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-a.svg",
-        "alt": "Illustrated avatar for Ruth & Anselmo, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/ruth-and-anselmo.svg",
+        "alt": "Logo of Ruth & Anselmo, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1011,10 +1011,10 @@ window.FESTIVAL_DATA = {
       "bio": "Perla Santana and Wilmer Rosario are from San Pedro de Macorís, a town where merengue and bachata share the same corner bars. They teach merengue-influenced Dominican footwork, and they bring a güira to class to teach the rhythm by ear. Their three classes run from an all-levels sunset class on Friday to advanced footwork combinations on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-b.svg",
-        "alt": "Illustrated avatar for Perla & Wilmer, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/perla-and-wilmer.svg",
+        "alt": "Logo of Perla & Wilmer, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1031,10 +1031,10 @@ window.FESTIVAL_DATA = {
       "bio": "Jimena Cruz teaches in Madrid and has taught the first-timers' class at every festival she has joined. She focuses on first steps and confidence, and she is known for making complete beginners laugh in the first five minutes. Her beach basics class for followers is a gentle way to start Saturday morning.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-c.svg",
-        "alt": "Illustrated avatar for Jimena Cruz, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/jimena-cruz.svg",
+        "alt": "Logo of Jimena Cruz, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1050,10 +1050,10 @@ window.FESTIVAL_DATA = {
       "bio": "Rafael Montilla is from Puerto Plata and, his family says, learned to dance before he learned to walk. He teaches traditional guitar rhythms and how to dance them, with real patience for shy beginners. He gives the first sand class on Saturday morning and the lead basics on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-a.svg",
-        "alt": "Illustrated avatar for Rafael Montilla, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/rafael-montilla.svg",
+        "alt": "Logo of Rafael Montilla, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1069,10 +1069,10 @@ window.FESTIVAL_DATA = {
       "bio": "Sanaa Benali teaches in Casablanca and is known for teaching leaders to lead with the whole body instead of the arm. She focuses on clear leading and floor craft, and her classes feel more like conversations than lessons. Her improvisation class on Saturday is for advanced dancers who want to stop planning and start listening.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-b.svg",
-        "alt": "Illustrated avatar for Sanaa Benali, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/sanaa-benali.svg",
+        "alt": "Logo of Sanaa Benali, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1088,10 +1088,10 @@ window.FESTIVAL_DATA = {
       "bio": "Tomasz Wrona teaches in Kraków and insists on a five-minute stretch before every class. His subject is lead technique and calm posture: how to send and receive weight through the frame at any speed. He teaches the Sunday class on partner connection and weight changes.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-c.svg",
-        "alt": "Illustrated avatar for Tomasz Wrona, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/tomasz-wrona.svg",
+        "alt": "Logo of Tomasz Wrona, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1107,10 +1107,10 @@ window.FESTIVAL_DATA = {
       "bio": "Ayelén Sosa teaches in Córdoba, Argentina, and coaches followers to choose, not just react. She focuses on follow technique, balance and styling, and her classes are calm and precise. At the festival she gives the Saturday starter on body movement, open to leaders and followers.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-a.svg",
-        "alt": "Illustrated avatar for Ayelén Sosa, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/ayelen-sosa.svg",
+        "alt": "Logo of Ayelén Sosa, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1126,10 +1126,10 @@ window.FESTIVAL_DATA = {
       "bio": "Mireia Planas teaches in Barcelona and comes from contemporary dance, so her classes put a lot of attention on flow and body movement for followers. She teaches the last-day basics on the sand on Sunday morning, a soft landing for anyone who started the weekend nervous.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-b.svg",
-        "alt": "Illustrated avatar for Mireia Planas, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/mireia-planas.svg",
+        "alt": "Logo of Mireia Planas, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1145,10 +1145,10 @@ window.FESTIVAL_DATA = {
       "bio": "Dominik Brandt teaches in Hamburg and dances in sneakers, and he will tell you why. His classes focus on footwork and rhythm for leaders, and on shine steps you can use between partner dances. He teaches shine steps and solo styling on Sunday afternoon, and you do not need a partner.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-c.svg",
-        "alt": "Illustrated avatar for Dominik Brandt, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dominik-brandt.svg",
+        "alt": "Logo of Dominik Brandt, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1165,10 +1165,10 @@ window.FESTIVAL_DATA = {
       "bio": "Luz Marina Echeverri teaches in Bogotá and brings a live clave on a wood block to every class. Her subject is solo styling, shines and rhythm. She teaches the Saturday class for advanced followers on spins and balance.",
       "featured": false,
       "image": {
-        "src": "images/avatars/instructor-a.svg",
-        "alt": "Illustrated avatar for Luz Marina Echeverri, instructor",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/luz-marina-echeverri.svg",
+        "alt": "Logo of Luz Marina Echeverri, instructor",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1186,10 +1186,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Kiko Mar built his first playlist for his cousin's wedding in Valencia and has not stopped since. His sets move easily between smooth sensual bachata and roots bachata, always with a warm bass. He opens the festival on the sand with the welcome social on Friday and plays the closing sunset social on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-a.svg",
-        "alt": "Illustrated avatar for DJ Kiko Mar, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-kiko-mar.svg",
+        "alt": "Logo of DJ Kiko Mar, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1206,10 +1206,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Lorena Vela keeps a notebook of every song that cleared a floor, and she never plays one of them twice. Based in Madrid, she plays bachata moderna that slips into salsa, in relaxed sets where beginners are welcome. She plays the pavilion práctica socials on Friday and Sunday evening.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-b.svg",
-        "alt": "Illustrated avatar for DJ Lorena Vela, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-lorena-vela.svg",
+        "alt": "Logo of DJ Lorena Vela, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1226,10 +1226,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Tarek Noor plays dark, slow bachata for late-night floors, and at home in Marseille he plays vinyl-only sets. He takes the main club floor on Friday night and plays a beach night set on the sand on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-c.svg",
-        "alt": "Illustrated avatar for DJ Tarek Noor, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-tarek-noor.svg",
+        "alt": "Logo of DJ Tarek Noor, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1246,10 +1246,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Ximena Flor from Guadalajara mixes classic and new bachata in the same set and always opens with a song from the 1990s. She plays the club after midnight on Friday night and the farewell club night on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-a.svg",
-        "alt": "Illustrated avatar for DJ Ximena Flor, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-ximena-flor.svg",
+        "alt": "Logo of DJ Ximena Flor, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1266,10 +1266,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Bautista from Buenos Aires plays emotional, melodic sets and talks to the room between songs. He plays the 01:30 club set on Friday night and the late farewell club night on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-b.svg",
-        "alt": "Illustrated avatar for DJ Bautista, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-bautista.svg",
+        "alt": "Logo of DJ Bautista, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1286,10 +1286,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Anouk Bell from Rotterdam plays bright, upbeat bachata for big floors and plays beach festivals every summer. She plays the last set of the night in the club on Friday and the very last set of the festival on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-c.svg",
-        "alt": "Illustrated avatar for DJ Anouk Bell, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-anouk-bell.svg",
+        "alt": "Logo of DJ Anouk Bell, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1307,10 +1307,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Oriol Pons from Barcelona is known for long, slow build-ups. He plays the sunset social on the sand on Saturday, as the evening light softens and the floor fills.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-a.svg",
-        "alt": "Illustrated avatar for DJ Oriol Pons, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-oriol-pons.svg",
+        "alt": "Logo of DJ Oriol Pons, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1346,10 +1346,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Rodion from Lviv plays high-energy sets with his own remixes and takes exactly one request per hour. He plays the beach night set on the sand on Saturday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-c.svg",
-        "alt": "Illustrated avatar for DJ Rodion, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-rodion.svg",
+        "alt": "Logo of DJ Rodion, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1367,10 +1367,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Yasmina Cole from Manchester blends bachata and salsa live with two controllers and a loop pedal, so no two sets are the same. She plays the main club night on Saturday at 22:00, with the singer Tamara Quiroga.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-a.svg",
-        "alt": "Illustrated avatar for DJ Yasmina Cole, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-yasmina-cole.svg",
+        "alt": "Logo of DJ Yasmina Cole, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1407,10 +1407,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Naia Cortés from Seville started as a dancer before she became a DJ, and it shows: she plays romantic bachata with Andalusian touches and watches the floor more than the screen. She plays Saturday night at 01:40.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-c.svg",
-        "alt": "Illustrated avatar for DJ Naia Cortés, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-naia-cortes.svg",
+        "alt": "Logo of DJ Naia Cortés, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1427,10 +1427,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Mateus Lobo from São Paulo plays danceable Latin mixes and often plays the final set at festivals back home. He plays at 03:10 on Saturday night, when the floor is at its most generous.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-a.svg",
-        "alt": "Illustrated avatar for DJ Mateus Lobo, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-mateus-lobo.svg",
+        "alt": "Logo of DJ Mateus Lobo, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1447,10 +1447,10 @@ window.FESTIVAL_DATA = {
       "bio": "DJ Selene Arce from San José plays warm, guitar-driven sets and finishes every one with the same slow song, so the regulars know the night is over. She plays the last dance set on Saturday night, from 04:40 until six.",
       "featured": false,
       "image": {
-        "src": "images/avatars/dj-b.svg",
-        "alt": "Illustrated avatar for DJ Selene Arce, DJ",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/dj-selene-arce.svg",
+        "alt": "Logo of DJ Selene Arce, DJ",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1486,10 +1486,10 @@ window.FESTIVAL_DATA = {
       "bio": "Los Faroleros del Puerto is a five-piece band from the port of Valencia that arranges Spanish ballads as bachata. Expect songs you half know in a rhythm you can dance. They play live at the pavilion showcase on Friday night.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-b.svg",
-        "alt": "Illustrated avatar for Los Faroleros del Puerto, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/los-faroleros-del-puerto.svg",
+        "alt": "Logo of Los Faroleros del Puerto, band",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1505,10 +1505,10 @@ window.FESTIVAL_DATA = {
       "bio": "Trío Güira y Sal is a trio from Puerto Plata built around guitar and güira. Their live sets always include one song the whole room can sing, and they play it last. They play live at the midnight show on Friday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-c.svg",
-        "alt": "Illustrated avatar for Trío Güira y Sal, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/trio-guira-y-sal.svg",
+        "alt": "Logo of Trío Güira y Sal, band",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1525,10 +1525,10 @@ window.FESTIVAL_DATA = {
       "bio": "Quinteto Cañaveral is a five-piece with a horn section from Cartagena, Colombia, that adds a Caribbean horn line to modern bachata. They play live at the sunset show on the Arena Stage on Saturday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-a.svg",
-        "alt": "Illustrated avatar for Quinteto Cañaveral, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/quinteto-canaveral.svg",
+        "alt": "Logo of Quinteto Cañaveral, band",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1544,10 +1544,10 @@ window.FESTIVAL_DATA = {
       "bio": "Costa Cuerda is a string-led quartet from Alicante that plays bachata on nylon guitars and a cajón. Their sound is soft and close, made for listening as much as dancing. They play live at the pavilion showcase on Saturday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-b.svg",
-        "alt": "Illustrated avatar for Costa Cuerda, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/costa-cuerda.svg",
+        "alt": "Logo of Costa Cuerda, band",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1564,10 +1564,10 @@ window.FESTIVAL_DATA = {
       "bio": "Son del Poniente is a six-piece sunset band from Valencia, built for open-air stages at golden hour. For the festival they move indoors and play the late show at Marea Club on Saturday night.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-c.svg",
-        "alt": "Illustrated avatar for Son del Poniente, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/son-del-poniente.svg",
+        "alt": "Logo of Son del Poniente, band",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1583,10 +1583,10 @@ window.FESTIVAL_DATA = {
       "bio": "Ledia Carrasco is a singer-songwriter from Valencia who writes her own lyrics in Valencian and Spanish. She sings at the closing gala show on Sunday evening.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-a.svg",
-        "alt": "Illustrated avatar for Ledia Carrasco, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/ledia-carrasco.svg",
+        "alt": "Logo of Ledia Carrasco, singer",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1602,10 +1602,10 @@ window.FESTIVAL_DATA = {
       "bio": "Néstor Almonte is a traditional bachata singer from Santo Domingo who sings the old repertoire with a lead guitar and very little else. He sings at the pavilion showcase on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-b.svg",
-        "alt": "Illustrated avatar for Néstor Almonte, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/nestor-almonte.svg",
+        "alt": "Logo of Néstor Almonte, singer",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1622,10 +1622,10 @@ window.FESTIVAL_DATA = {
       "bio": "Irene Valdés is a vocalist from Caracas who sings slow bachata with a jazz phrasing. She sings at the farewell show at Marea Club on Sunday night.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-c.svg",
-        "alt": "Illustrated avatar for Irene Valdés, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/irene-valdes.svg",
+        "alt": "Logo of Irene Valdés, singer",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1642,10 +1642,10 @@ window.FESTIVAL_DATA = {
       "bio": "Yeral Bonilla is a young Dominican singer from La Romana who mixes traditional lyrics with new rhythms. He joins DJ Tarek Noor on the club floor on Friday night.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-a.svg",
-        "alt": "Illustrated avatar for Yeral Bonilla, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/yeral-bonilla.svg",
+        "alt": "Logo of Yeral Bonilla, singer",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1661,10 +1661,10 @@ window.FESTIVAL_DATA = {
       "bio": "Tamara Quiroga is a pop-leaning bachata singer from Santiago de Chile who performs with only a guitarist and a cajón. She joins DJ Yasmina Cole at Marea Club on Saturday night.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-b.svg",
-        "alt": "Illustrated avatar for Tamara Quiroga, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/tamara-quiroga.svg",
+        "alt": "Logo of Tamara Quiroga, singer",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1680,10 +1680,10 @@ window.FESTIVAL_DATA = {
       "bio": "Abel Santoyo is a romantic singer from Monterrey who closes every show with an acoustic song. He joins DJ Ximena Flor for the farewell club night on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/music-c.svg",
-        "alt": "Illustrated avatar for Abel Santoyo, musician",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/abel-santoyo.svg",
+        "alt": "Logo of Abel Santoyo, singer",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1719,10 +1719,10 @@ window.FESTIVAL_DATA = {
       "bio": "Sal y Compás is a six-dancer team from Seville that mixes bachata with flamenco hand percussion: palmas, finger snaps and heel work. They share the opening show on Friday with Ola Brava Dance Company.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-b.svg",
-        "alt": "Illustrated avatar for Sal y Compás, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/sal-y-compas.svg",
+        "alt": "Logo of Sal y Compás, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1739,10 +1739,10 @@ window.FESTIVAL_DATA = {
       "bio": "Estudio Candela is a studio show team from Medellín that performs fast footwork routines to live drums. They share the pavilion showcase on Friday night with Navío Dance Crew.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-c.svg",
-        "alt": "Illustrated avatar for Estudio Candela, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/estudio-candela.svg",
+        "alt": "Logo of Estudio Candela, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1758,10 +1758,10 @@ window.FESTIVAL_DATA = {
       "bio": "Navío Dance Crew is a ten-dancer crew from Porto that choreographs for big open-air stages, so every formation reads from far away. They share the pavilion showcase on Friday night with Estudio Candela.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-a.svg",
-        "alt": "Illustrated avatar for Navío Dance Crew, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/navio-dance-crew.svg",
+        "alt": "Logo of Navío Dance Crew, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1777,10 +1777,10 @@ window.FESTIVAL_DATA = {
       "bio": "Cuerpo & Mar is a duo from Valencia that created a piece inspired by the local coastline: slow like a tide, then suddenly fast. They appear at the midnight show at Marea Club on Friday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-b.svg",
-        "alt": "Illustrated avatar for Cuerpo & Mar, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/cuerpo-and-mar.svg",
+        "alt": "Logo of Cuerpo & Mar, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1816,10 +1816,10 @@ window.FESTIVAL_DATA = {
       "bio": "Atlántico Show Team is a team of six from Cádiz that won a regional Latin dance competition in 2025. Their routines are tight and very clean. They share the sunset show on the Arena Stage on Saturday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-a.svg",
-        "alt": "Illustrated avatar for Atlántico Show Team, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/atlantico-show-team.svg",
+        "alt": "Logo of Atlántico Show Team, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1836,10 +1836,10 @@ window.FESTIVAL_DATA = {
       "bio": "Marea Alta Dance Collective is a collective of seven from Bordeaux that performs contemporary bachata with live lighting designed for each piece. They share the sunset show on Saturday with Atlántico Show Team.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-b.svg",
-        "alt": "Illustrated avatar for Marea Alta Dance Collective, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/marea-alta-dance-collective.svg",
+        "alt": "Logo of Marea Alta Dance Collective, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1855,10 +1855,10 @@ window.FESTIVAL_DATA = {
       "bio": "Duo Arrecife is a couple from Cancún whose show uses a single spotlight and a single chair, and nothing else. They share the pavilion showcase on Saturday with Luna Rota.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-c.svg",
-        "alt": "Illustrated avatar for Duo Arrecife, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/duo-arrecife.svg",
+        "alt": "Logo of Duo Arrecife, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1874,10 +1874,10 @@ window.FESTIVAL_DATA = {
       "bio": "Luna Rota is a trio from Gdańsk that blends bachata with contemporary dance in pieces that feel more like short films. They share the pavilion showcase on Saturday with Duo Arrecife.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-a.svg",
-        "alt": "Illustrated avatar for Luna Rota, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/luna-rota.svg",
+        "alt": "Logo of Luna Rota, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1893,10 +1893,10 @@ window.FESTIVAL_DATA = {
       "bio": "Fuego Lento Show Team is a team of eight from Naples known for slow, controlled partner work, where nothing is hurried and every lift is clean. They share the late show at Marea Club on Saturday night with Casa Tambora.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-b.svg",
-        "alt": "Illustrated avatar for Fuego Lento Show Team, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/fuego-lento-show-team.svg",
+        "alt": "Logo of Fuego Lento Show Team, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1912,10 +1912,10 @@ window.FESTIVAL_DATA = {
       "bio": "Casa Tambora is an ensemble of nine dancers from San Cristóbal that dances to a live tambora and güira, so the dancers and the drummers share the stage. They share the late show on Saturday night with Fuego Lento Show Team.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-c.svg",
-        "alt": "Illustrated avatar for Casa Tambora, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/casa-tambora.svg",
+        "alt": "Logo of Casa Tambora, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1931,10 +1931,10 @@ window.FESTIVAL_DATA = {
       "bio": "Mistral Dance Co. is a company of six from Montpellier whose show alternates group pieces and solo sections, like chapters in a book. They share the closing gala show on the Arena Stage on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-a.svg",
-        "alt": "Illustrated avatar for Mistral Dance Co., show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/mistral-dance-co.svg",
+        "alt": "Logo of Mistral Dance Co., show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1951,10 +1951,10 @@ window.FESTIVAL_DATA = {
       "bio": "Los Bailongos del Cabanyal is a neighbourhood group from Valencia and the festival's home-town favourite: no fancy costumes, a lot of heart, and an audience that knows half of them by name. They share the closing gala show on Sunday with Mistral Dance Co.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-b.svg",
-        "alt": "Illustrated avatar for Los Bailongos del Cabanyal, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/los-bailongos-del-cabanyal.svg",
+        "alt": "Logo of Los Bailongos del Cabanyal, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1971,10 +1971,10 @@ window.FESTIVAL_DATA = {
       "bio": "Compañía Sotavento is a company of five from Tarifa that choreographs on the beach at sunrise, and wind and sand are part of their vocabulary. They bring that feeling indoors for the pavilion showcase on Sunday.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-c.svg",
-        "alt": "Illustrated avatar for Compañía Sotavento, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/compania-sotavento.svg",
+        "alt": "Logo of Compañía Sotavento, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     },
     {
@@ -1990,10 +1990,10 @@ window.FESTIVAL_DATA = {
       "bio": "Tropic Nine is a crew of nine from Amsterdam that brings Caribbean carnival energy to bachata: bright costumes, drums and a lot of noise. They close the festival with the farewell show at Marea Club on Sunday night, with live music from Irene Valdés.",
       "featured": false,
       "image": {
-        "src": "images/avatars/team-a.svg",
-        "alt": "Illustrated avatar for Tropic Nine, show team",
-        "credit": "AI-generated vector illustration (Claude Code)",
-        "source": "scripts/make-images.py, 2026-11-17"
+        "src": "images/logos/tropic-nine.svg",
+        "alt": "Logo of Tropic Nine, show team",
+        "credit": "AI-generated vector logo (Claude Code)",
+        "source": "scripts/make-logos.py, 2026-12-25"
       }
     }
   ],

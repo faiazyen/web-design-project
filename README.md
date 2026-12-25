@@ -87,6 +87,7 @@ python3 scripts/make-flow-pack.py        # docs/flow-prompt-pack.md and assets-s
 python3 scripts/optimize-images.py       # assets-src/flow/*.png -> web/images/photos/*.webp, manifest, image fields in data.json (Pillow)
 python3 -I scripts/make-fonts.py <fraunces-normal.woff2> <fraunces-italic.woff2>   # cut the two Fraunces files (fonttools, brotli)
 sh scripts/make-icons.sh                 # favicon and app icons from web/images/logo.svg (headless Chrome)
+python3 scripts/make-logos.py            # one logo per performer without a photograph (writes web/images/logos and data.json)
 NODE_PATH=<node_modules> BASE=http://127.0.0.1:8765/web/ node scripts/e2e-scenarios.js   # key scenarios in WebKit, Chrome, Firefox (Playwright)
 NODE_PATH=<node_modules> BASE=http://127.0.0.1:8765/web/ node scripts/axe-all.js         # axe-core on every page, Day and Night, plus states
 NODE_PATH=<node_modules> BASE=http://127.0.0.1:8765/web/ node scripts/run-audit.js       # page audit of every page at 320, 375, 768 and 1280 px (runs scripts/audit-pages.js)

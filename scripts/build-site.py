@@ -274,11 +274,11 @@ def session_card(it, pfx, level="h3"):
     v = VEN[it["venueId"]]
     pl = ", ".join('<a href="%sperformers/%s.html">%s</a>' % (pfx, PER[p]["slug"], esc(PER[p]["name"])) for p in it["performerIds"])
     return ('<article class="session" data-id="%s" data-day="%s" data-venue="%s" data-type="%s" data-level="%s" data-role="%s" data-daypart="%s" data-start="%s" data-end="%s">'
-            '%s<div class="session-main"><%s class="session-title"><a href="%ssessions/%s.html">%s</a></%s>%s'
-            '<p class="meta"><a href="%svenues/%s.html">%s</a> · With %s</p></div>'
+            '%s<div class="session-main"><%s class="session-title"><a href="%ssessions/%s.html">%s</a></%s>'
+            '<p class="meta">%s · <a href="%svenues/%s.html">%s</a></p></div>'
             '<div class="session-actions"><button class="btn btn-2 btn-small" type="button" data-save="%s" data-title="%s" %s aria-pressed="false" hidden>Save</button></div></article>') % (
         it["id"], it["dayId"], it["venueId"], it["type"], it["level"], it["roleFocus"], it["dayPart"], esc(it["start"]), esc(it["end"]), time_html(it), level, pfx, it["slug"], esc(it["title"]), level,
-        tags_html(it), pfx, v["slug"], esc(v["name"]), pl, it["id"], esc(it["title"]), time_attrs(it))
+        pl, pfx, v["slug"], esc(v["name"]), it["id"], esc(it["title"]), time_attrs(it))
 
 
 def sessions_of(pid):
@@ -701,7 +701,7 @@ def build_performers():
         info = ('<p class="eyebrow">%s · %s</p><h1>%s</h1><ul class="tags" aria-label="About this performer"><li class="tag">%s</li><li class="tag">%s</li></ul><p class="lede">%s</p>%s<p><strong>Styles:</strong> %s</p>'
                 % (esc(label("performerTypes", p["type"])), esc(country(p["country"])), esc(p["name"]), esc(label("performerTypes", p["type"])), esc(country(p["country"])), esc(p["bio"]),
                    ("<p><strong>Dancers:</strong> %s</p>" % " and ".join(esc(m) for m in p["members"])) if p["members"] else "", esc(styles)))
-        top = '<header class="band person-hero"><div class="wrap person-grid"><figure class="person-photo%s">%s</figure><div class="person-info">%s</div></div></header>' % ("" if has_photo else " is-avatar", big, info)
+        top = '<header class="band person-hero"><div class="wrap person-grid"><figure class="person-photo%s">%s</figure><div class="person-info">%s</div></div></header>' % ("" if has_photo else " is-logo", big, info)
         low = band('<section aria-labelledby="s"><h2 id="s">%s</h2><div class="session-list">%s</div></section>' % ("Session" if len(its) == 1 else "All %d sessions" % len(its), sess))
         page(rel, p["name"], "%s, %s from %s at the Atardecer Bachata Festival. %s %d %s on the programme." % (
             p["name"], label("performerTypes", p["type"]).lower(), country(p["country"]), p["bio"], len(its), "session" if len(its) == 1 else "sessions"),

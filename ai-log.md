@@ -660,3 +660,13 @@ Format per entry: **Prompt → What AI did → How I checked → Accepted / Reje
 - Modified (what and why): the Lighthouse text now says that three phone pages paint after 2.6 to 2.7 s, above the 2.5 s of web.dev.
 - Rejected (what and why): changing site code on the upload day to gain 0.2 s of paint time, because a tested site is worth more.
 - Errors/limitations found: earlier documents had a wrong duration and stale lines; the sources were read as excerpts, not as whole pages.
+
+## 2026-12-25 – Last visual pass: teacher's three remarks of 2026-12-01 – Faiaz with Claude Code
+- Tool/model: Claude Code (Claude Sonnet 5.6).
+- Prompt (short): "Can we fix it, so we don't lose marks and we follow the teacher?", then "Yes, go ahead" to the plan: logos, no frames, slimmer programme list.
+- What AI produced: `scripts/make-logos.py` and 56 SVG logos in place of 12 shared avatars; CSS that removes frames around content blocks; a programme list entry with day and time, title, act and venue; updated documents.
+- How we verified it: screenshots of 14 page states read one by one; `validate-data.py`, `check-site.py`, `quality-gate.py` (first run 7 of 8: a max-width media query broke the mobile-first rule, rewritten, then 8 of 8); scenarios 62 of 62 (Chromium and WebKit, phone and desktop, `file://`); five cross-review fixes 36 + 36 + 37 steps; axe-core 449 scans, 0 violations; W3C validator 0 messages; page audit 0 problems at 320, 375, 768 and 1280 px.
+- Accepted: the logos, the open layout, the shorter list.
+- Modified (what and why): table styling on phones rewritten mobile first; the legend indent in the checkout removed.
+- Rejected (what and why): AI portraits for the 25 instructors and singers (25 new images to generate and check, and a change to the team's people policy).
+- Errors/limitations found: the first edit of `make-images.py` also removed a helper it still needed; a rerun showed the crash and it was repaired. The list no longer shows the level. The team's hand tests were done before this pass.
