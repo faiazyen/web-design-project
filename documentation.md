@@ -152,7 +152,9 @@ Final test round, after the five changes of rows 18 to 22:
 | Accessibility rules | axe-core (WCAG 2.0, 2.1 and 2.2 AA, best practices) on every page in Day and Night and in the interactive states | 449 scans, 0 violations (`docs/evidence/axe-final.json`) |
 | Layout, targets, metadata | `scripts/run-audit.js` at 320, 375, 768 and 1280 px | 142 pages, 0 problems at every width (`docs/evidence/page-audit-final.txt`) |
 | Site check and quality gate | `scripts/check-site.py` (links, assets, JSON-LD against visible text, contrast, image budgets); `scripts/quality-gate.py` | 0 problems; 8 of 8 checks passed |
-| Firefox | Playwright's Firefox does not start on our Mac | not tested by script. Group 188 used another browser and reported the Share problem, which was the only browser-specific finding |
+| Firefox | Playwright's Firefox does not start on our Mac | not tested by script; covered by the team's hand tests below. Group 188 used another browser and reported the Share problem, which was the only browser-specific finding |
+
+**Hand tests by the team.** After the scripted tests, Oscar (real iPhone and Android phone) and Sebastian (Firefox, VoiceOver in Safari, keyboard only) did the planned hand tests. The team reported on 2026-12-25 that they are complete and that no problems were found. Device models, browser versions and step-by-step results were not written down.
 
 Two things the test round taught us. The audit found map labels set at 11 px (our rule is 14 px), so the map text was enlarged. The checks `check-site.py` and `run-audit.js` flagged the new OpenStreetMap links as external references; we allowed this one address for links only, because nothing is loaded from it. One desktop run of the new script failed 8 of 9 steps when another test ran against the same single-thread test server at the same time; alone it passed, so this was a test set-up problem and not a site problem. The same happened once more at 375 px during the final audit.
 
@@ -191,7 +193,7 @@ The course asks to follow current practice for search engines, answer engines an
 - **What we could not verify:** how any search engine or AI assistant indexes or cites the site (the site is a coursework page on GitHub Pages, with no search console), whether Google's rich-result tester accepts every JSON-LD type, and whether any AI tool reads `llms.txt`. The numbers above are lab tests on a local server.
 
 ### 3.8 Team collaboration
-- **Roles:** Faiaz (A) leads, decides and works with Claude Code (repository, rules, generator, tests, deck, deployment). Oscar (B) checks texts and scenarios, was assigned the portraits of the 8 headliners in the Flow plan, reads samples of bios and session texts, and has the hand tests on real phones to do. Sebastian (C) checks the work against the brief, did the name check and the critique checklist, does Firefox, VoiceOver and keyboard tests, and uploads to Moodle.
+- **Roles:** Faiaz (A) leads, decides and works with Claude Code (repository, rules, generator, tests, deck, deployment). Oscar (B) checks texts and scenarios, was assigned the portraits of the 8 headliners in the Flow plan, reads samples of bios and session texts, and did the hand tests on real phones. Sebastian (C) checks the work against the brief, did the name check and the critique checklist, did the Firefox, VoiceOver and keyboard tests, and uploads to Moodle.
 - **Team size:** three people. The course brief says groups of four; the course assigned no fourth member (confirmed by the team on 2026-10-19).
 - **Decisions by the team, not by AI:** the concept and the name (from options the AI proposed), the people policy for photographs, keeping and refining the font pair, which extras to build in Seminar 5, what to defer in the final round.
 - **Working rules:** one public GitHub repository; every change is committed and pushed, so the local folder and GitHub are identical; specification changes are limited to about 15% and recorded in the change table; every AI-assisted step gets an entry in `ai-log.md` and a quality gate runs after each task.
@@ -235,7 +237,7 @@ Shortened, from `ai-log.md` and `docs/flow-prompt-pack.md`:
 - **Bios:** generic, formulaic performer bios (Oscar noticed) were kept for Seminar 2 and rewritten in Seminar 5, 64 bios and 65 session texts. They still follow a pattern.
 - **Content errors:** a text review against the data found 33 false statements, for example sessions described as "at sunset" at 18:30 when the sunset in Valencia is about 21:32, and a quiet space claimed at a venue that has none.
 - **Contrast:** axe-core could not see the contrast problems of text over images (hero text 1.9:1 to 2.8:1, portrait names 2.3:1 to 3.1:1). We did not trust axe alone for these and measured them by pixels, then fixed them.
-- **Firefox:** Playwright's Firefox does not start on our Mac. We did not report Firefox as tested; it is a hand test.
+- **Firefox:** Playwright's Firefox does not start on our Mac. We did not report Firefox as tested by script; it was left to a hand test (section 3.5).
 - **Static Search and My Programme:** rebuilding them as static pages was rejected, because their content depends on the query and the account.
 - **Replacing the font pair, stock photos and a hero loop video:** rejected or dropped.
 - **JSON-LD:** the first generated JSON-LD did not match the visible text on three page types. Only the checker found it; we removed the fields.
@@ -244,11 +246,11 @@ Shortened, from `ai-log.md` and `docs/flow-prompt-pack.md`:
 ### 4.5 Our own assessment
 - **Benefits:** speed and breadth. One person with Claude Code built a 142-page site, ten functions and a set of repeatable checks in about six weeks, and ran checks (449 axe scans, four widths on every page) that we would not have done by hand.
 - **Costs:** AI output looked right and was often wrong in a way that only a check showed: layouts tested on desktop only, JSON-LD that did not match the page, texts with false facts, a review finding that was false. Verification took as much care as writing. Texts and images stay formulaic or flawed in places.
-- **Limits:** AI cannot replace real devices, a screen reader or real users; those are still hand tests. Some work was lost once when a temporary working folder was cleared (a deck builder script, 2026-11-03); builder scripts such as `scripts/make-deck-5.js` are now kept in the repository.
+- **Limits:** AI cannot replace real devices, a screen reader or real users. The first two were hand tests by the team (section 3.5); we did no study with real users. Some work was lost once when a temporary working folder was cleared (a deck builder script, 2026-11-03); builder scripts such as `scripts/make-deck-5.js` are now kept in the repository.
 - **Responsibility:** the team decides, and answers for the result. The AI log exists so that each step can be explained.
 
 ## 5. Known shortcomings and what is still open
-- **Hand tests not recorded:** Scenarios on a real iPhone and an Android phone (Oscar), Firefox, VoiceOver in Safari and a keyboard-only run (Sebastian) are planned in `progress-04.md` and are not recorded as done. Safari was tested only through the WebKit engine, Firefox not at all by script.
+- **Hand tests without detailed records:** the hand tests on real phones, in Firefox, with VoiceOver and with the keyboard are reported as passed (section 3.5), but device models, browser versions and steps were not written down, so they cannot be repeated exactly. By script, Safari was tested through the WebKit engine and Firefox not at all.
 - **Teacher's visual remarks of 2026-12-01 are deferred:** fewer frames and borders, pictures or logos for all performers, a slimmer programme list (section 2.1).
 - **Speed is a lab result:** Lighthouse ran on our own computer against a local server (performance 96 to 100). Real phones and networks were not measured. The Seminar 5 build scored 89 to 91 on some phone pages; the causes (content jumping while loading) were fixed in the final audit (row 25).
 - **Everything personal is simulated:** accounts, saved sessions, orders and the newsletter live in the browser; another browser or device starts empty. The venue map is a drawing, the walking times come from invented coordinates.

@@ -640,3 +640,13 @@ Format per entry: **Prompt → What AI did → How I checked → Accepted / Reje
 - Modified (what and why): the panel is scrolled clear of the floating Tickets button, which covered Copy link on a phone.
 - Rejected (what and why): catching only the comma key, because a value can also be pasted.
 - Errors/limitations found: the earlier scripted test set the field values directly and replaced the share functions, so it could not see either gap; "all five points solved" had been reported too early. The real share menus of Safari, Android and Windows cannot be seen by script, and Firefox is still untested.
+
+## 2026-12-25 – Record the team's hand tests – Faiaz
+- Tool/model: Claude Code (Claude Sonnet 5.6)
+- Prompt (short): the manual tests by Oscar and Sebastian are all done and everything is okay.
+- What AI produced: updated the test results, team roles and known shortcomings in documentation.md and the two Seminar 5 status lines in project-specification.md; rebuilt the final package.
+- How we verified it (concrete check, script, tool, manual review, with result): the hand-test result itself comes from the team's report and was not checked by AI. The package was checked with scripts/make-final-submission.sh (copies identical) and scripts/audit-final.py.
+- Accepted: the team's report that the planned hand tests passed.
+- Modified (what and why): written as a team report, with a note that devices, browser versions and steps were not recorded, because no such notes were given.
+- Rejected (what and why): listing device models or browser versions, because none were provided.
+- Errors/limitations found: the hand tests have no step-by-step record.

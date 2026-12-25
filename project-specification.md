@@ -257,8 +257,8 @@ Slides 1 and 2 of the Seminar 4 deck are presented by Faiaz.
 | Person | Part | Status |
 |---|---|---|
 | Faiaz Hossain Mazumder Yen (A) | Build with Claude Code (new look, timetable, checkout, content, checks), image generation in Google Flow (heroes and venues), `progress-04.md`, deck, submission | Done (tag `seminar-5`) |
-| Oscar Muz (B) | Portraits of the 8 featured artists in Google Flow, reads a sample of bios and sessions, tests on a real iPhone and an Android phone | Portraits delivered 2026-12-01; the team reports the seminar tasks done; hand-test results are not recorded |
-| Sebastian Betancur (C) | Gallery and Roots images in Google Flow, VoiceOver and keyboard-only run, hand check in Firefox and Safari, submission upload | Images delivered 2026-12-01; the team reports the seminar tasks done; hand-test results are not recorded |
+| Oscar Muz (B) | Portraits of the 8 featured artists in Google Flow, reads a sample of bios and sessions, tests on a real iPhone and an Android phone | Portraits delivered 2026-12-01; hand tests reported done with no problems (2026-12-25), no detailed record |
+| Sebastian Betancur (C) | Gallery and Roots images in Google Flow, VoiceOver and keyboard-only run, hand check in Firefox and Safari, submission upload | Images delivered 2026-12-01; hand tests reported done with no problems (2026-12-25), no detailed record |
 
 ### Oscar's part (B)
 - **Checked:** Oscar read the spec sections 1 to 6 (identity, purpose, target groups, sitemap, interactive functions, scenarios), checked the scenarios against the data files, looked through `data.json`, and checked slides 2 and 3, which he presents.
