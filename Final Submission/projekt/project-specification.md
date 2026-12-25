@@ -1,8 +1,8 @@
 # Project Specification — Atardecer Bachata Festival
 
-CZU Web Design course. Fictional festival. This file is sent with the website in `web/` for the Seminar 5 cross-review.
+CZU Web Design course. Fictional festival. This file is part of the final submission, together with the website in `web/` (it was also sent to the other team for the Seminar 5 cross-review).
 **Team:** Faiaz Hossain Mazumder Yen (A), Oscar Muz (B), Sebastian Betancur (C).
-**Status:** updated for Seminar 5 (2026-12): this specification matches the review-ready website in `web/`. After Seminar 2 only about 15% may change, each change with a written justification (see section 8 and `documentation.md`).
+**Status:** final version (2026-12): this specification matches the website in `web/`, including the refinements after Seminar 6. After Seminar 2 only about 15% may change, each change with a written justification (see section 8 and `documentation.md`).
 
 ## 1. Festival Identity
 
@@ -233,7 +233,7 @@ Claude Code (Sonnet 5.5) was used for the specification draft, the data schema, 
 |---|---|---|---|
 | **A** | Faiaz Hossain Mazumder Yen | Claude Code work: repo, `CLAUDE.md`, skills, concept options and name check, schema, `data.json`, `validate-data.py`, `build-data.py`, `ai-log.md`, commits | Done: repo, rules, skills, name check, spec draft, data schema, `data.json` (64 performers, 65 items), `data.xml`, `validate-data.py`, `build-data.py`, `json-to-xml.py`, the 5-slide presentation file, log entries. |
 | **B** | Oscar Muz | Spec text and scenarios: review and edit sections 1–6 | 🟢 Done (2026-10-19): read sections 1–6 and the scenarios, checked them against the data and the slides he presents, no changes needed. The performer bios stay as they are for Seminar 2. |
-| **C** | Sebastian Betancur | Critique of the spec and data against the brief, name check, Moodle upload | 🟢 Done (2026-10-19): checked every item of the critique checklist by hand, searched the name and found a similar festival, asked for the name change and for 65 programme items. To do: Moodle upload. |
+| **C** | Sebastian Betancur | Critique of the spec and data against the brief, name check, Moodle upload | 🟢 Done (2026-10-19): checked every item of the critique checklist by hand, searched the name and found a similar festival, asked for the name change and for 65 programme items. The Seminar 2 files were submitted (the teacher's feedback came on 2026-11-03). |
 
 ### Presentation split
 Team size is three (confirmed by the team on 2026-10-19; the course has not assigned a fourth member). Each person presents one or two slides.

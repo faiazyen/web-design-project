@@ -650,3 +650,13 @@ Format per entry: **Prompt → What AI did → How I checked → Accepted / Reje
 - Modified (what and why): written as a team report, with a note that devices, browser versions and steps were not recorded, because no such notes were given.
 - Rejected (what and why): listing device models or browser versions, because none were provided.
 - Errors/limitations found: the hand tests have no step-by-step record.
+
+## 2026-12-25 – Last check of the final package against the brief – Faiaz
+- Tool/model: Claude Code (Claude Sonnet 5.6)
+- Prompt (short): I am the one who submits it; make sure everything checks the box.
+- What AI produced: a line-by-line check of the unzipped zip against the final brief; fixes in the documents (Faiaz named as submitter, "six weeks" corrected to ten, change-table row order, unclear Seminar 3 row, a stale "To do" and stale status line in the specification, a statement of what was accepted, a table of published sources for performance, accessibility and search); new Lighthouse evidence; a README section.
+- How we verified it (concrete check, script, tool, manual review, with result): a grader script on the unzipped zip (links, metadata, headings, semantic elements, data files, privacy, tables); Playwright 62/62, 72/72 and 37/37 steps; axe-core 449 scans, 0 violations; W3C validator 0 errors; page audit 0 problems; Lighthouse on 12 pages (performance 96 to 100); source statements read in search excerpts of web.dev, w3.org, developers.google.com and llmstxt.org.
+- Accepted: the fixes above.
+- Modified (what and why): the Lighthouse text now says that three phone pages paint after 2.6 to 2.7 s, above the 2.5 s of web.dev.
+- Rejected (what and why): changing site code on the upload day to gain 0.2 s of paint time, because a tested site is worth more.
+- Errors/limitations found: earlier documents had a wrong duration and stale lines; the sources were read as excerpts, not as whole pages.

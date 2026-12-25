@@ -4,6 +4,15 @@ CZU Web Design course project: a website for a fictional bachata festival in Val
 
 **Team:** Faiaz Hossain Mazumder Yen (A), Oscar Muz (B), Sebastian Betancur (C).
 
+## Final submission
+
+| File | What it is |
+|---|---|
+| `Final Submission.zip` | The upload file: one folder `projekt/` with `project-specification.md`, `documentation.md`, `data.json`, `data.xml`, `prototype/`, `web/` and `review/received-review.md`. Build with `sh scripts/make-final-submission.sh`, check with `python3 scripts/audit-final.py` |
+| `documentation.md` | Development and changes, cross-review, work process, use of AI |
+
+The site: https://faiazyen.github.io/web-design-project/web/ , or open `web/index.html` by double-click. Our Seminar 6 review of the assigned project is `review/review.md`.
+
 ## Seminar 2 deliverables
 
 | File | What it is |
