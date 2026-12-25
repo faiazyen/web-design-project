@@ -317,17 +317,17 @@ mark { background: var(--highlight); color: #1B2A41; padding: 0 2px; border-radi
 .faq summary { font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: var(--s2) 0; }
 .faq[open] summary { margin-bottom: var(--s2); }
 
-table { border-collapse: collapse; width: 100%; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; background: transparent; }
 caption { text-align: left; font-family: var(--font-head); font-weight: 700; font-size: var(--fs-l); padding: var(--s3) 0; }
-th, td { text-align: left; vertical-align: top; padding: var(--s3); border-bottom: 1px solid var(--border); }
+th, td { text-align: left; vertical-align: top; padding: var(--s3) 0; border-bottom: 1px solid var(--border); }
 thead th { background: var(--tag-bg); }
 td ul { margin: 0; padding-left: var(--s4); }
 /* Mobile first: on a phone every table row is a stacked card (the header row stays for screen readers). From 600 px the real table layout returns. */
 table, caption, tbody, tr, th, td { display: block; }
 thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-tr { border: 1px solid var(--border); border-radius: var(--r-lg); margin-bottom: var(--s3); overflow: hidden; }
+tr { margin-bottom: var(--s6); }
 td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; display: block; }
-th[scope="row"] { background: var(--tag-bg); font-family: var(--font-head); font-size: var(--fs-m); }
+th[scope="row"] { font-family: var(--font-head); font-size: var(--fs-m); }
 td { border-bottom: 0; }
 @media (min-width: 600px) {
   table { display: table; }
@@ -335,10 +335,10 @@ td { border-bottom: 0; }
   thead { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   tbody { display: table-row-group; }
   tr { display: table-row; border: 0; border-radius: 0; margin-bottom: 0; overflow: visible; }
-  th, td { display: table-cell; }
+  th, td { display: table-cell; padding: var(--s3); }
   td { border-bottom: 1px solid var(--border); }
   td[data-label]::before { content: none; }
-  th[scope="row"] { background: transparent; font-family: inherit; font-size: inherit; }
+  th[scope="row"] { font-family: inherit; font-size: inherit; }
 }
 
 /* ---------------------------------------------------------------- level quiz */
@@ -622,3 +622,22 @@ td { border-bottom: 0; }
 
 /* Session pages: the Save, Add to calendar and Share buttons are revealed by JavaScript. Keep their place from the first paint, so the page does not jump. */
 .js .btn-row > [data-save][hidden], .js .btn-row > [data-ics-title][hidden], .js .btn-row > [data-share][hidden] { display: inline-flex !important; visibility: hidden; }
+
+/* ---------- No frames around content (teacher's remark, 2026-12-01) ----------
+   Content is grouped by space and headings (Gestalt: proximity). Borders stay only where they carry meaning:
+   form fields, buttons, chips, warnings, the timetable's colour blocks and the demo tickets. */
+.stats li, .day-col, .venue-tile, .pass, .plan-card, .card, .session, .faq, .filters, .filters.has-active, .quiz,
+.co-step, .order-summary, .order-confirmation, .empty { background: transparent; border: 0; box-shadow: none; }
+.day-col, .pass, .card, .session, .co-step, .order-summary, .order-confirmation, .empty, .filters, .quiz, .faq { border-radius: 0; padding-left: 0; padding-right: 0; }
+.plan-card { border-radius: 0; padding: var(--s2) 0; }
+.plan-card:hover h3 { text-decoration: underline; }
+.venue-tile { border-radius: 0; overflow: visible; }
+.venue-tile .tile-img { border-radius: var(--r-lg); }
+.venue-tile-copy { padding-left: 0; padding-right: 0; background: transparent; }
+.hl-list li { border-top: 0; }
+.session-list { gap: var(--s6); }
+.session { padding-top: 0; padding-bottom: 0; }
+.grid, .pass-grid, .plan-grid, .day-cols { gap: var(--s8); }
+.person-photo.is-logo { aspect-ratio: 1 / 1; max-width: 16rem; background: transparent; box-shadow: none; border-radius: 50%; }
+.person-photo.is-logo .person-img { width: 100%; height: auto; }
+.co-step legend { padding-left: 0; }
